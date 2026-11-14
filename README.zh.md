@@ -1,6 +1,6 @@
 # QuoteMind — AI RFQ→Quotation Agent
 
-> IndustrialMind.ai Solution Design Challenge · Option B 原型
+> 方案设计挑战 · 原型
 > 场景：PrecisionMotion GmbH（虚拟客户）· 完整方案设计见 [docs/solution-design.zh.md](docs/solution-design.zh.md)
 > English: [README.md](README.md)
 

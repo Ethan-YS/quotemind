@@ -27,11 +27,12 @@ Return JSON:
 }}"""
 
 
-def run(card: dict, matches: dict) -> dict:
+def run(card: dict, matches: dict, cache_key: str | None = None) -> dict:
     return call_llm(
         "bom",
         PROMPT.format(
             card=json.dumps(card, ensure_ascii=False, indent=1),
             matches=json.dumps(matches["matches"], ensure_ascii=False, indent=1),
         ),
+        cache_key=cache_key,
     )

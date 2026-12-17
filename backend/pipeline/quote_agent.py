@@ -36,7 +36,8 @@ Return JSON:
 }}"""
 
 
-def run(rfq_text: str, card: dict, bom: dict, routing: dict, matches: dict) -> dict:
+def run(rfq_text: str, card: dict, bom: dict, routing: dict, matches: dict,
+        cache_key: str | None = None) -> dict:
     return call_llm(
         "quote",
         PROMPT.format(
@@ -46,4 +47,5 @@ def run(rfq_text: str, card: dict, bom: dict, routing: dict, matches: dict) -> d
             routing=json.dumps(routing, ensure_ascii=False, indent=1),
             matches=json.dumps(matches["matches"], ensure_ascii=False, indent=1),
         ),
+        cache_key=cache_key,
     )

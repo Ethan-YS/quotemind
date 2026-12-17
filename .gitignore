@@ -4,3 +4,5 @@ __pycache__/
 .env
 .DS_Store
 backend/data/uploads/
+backend/data/quotemind.db
+backend/data/*.db

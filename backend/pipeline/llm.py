@@ -5,7 +5,8 @@ Backend is chosen by QUOTEMIND_BACKEND, or auto-detected:
 - "gemini"     : Google Gemini API (needs GEMINI_API_KEY).
 - "claude-cli" : shells out to a locally authenticated Claude Code CLI
                  (`claude -p`, headless). No API key ever touches this
-                 codebase — auth lives in the CLI.
+                 codebase — auth lives in the CLI. QUOTEMIND_CLAUDE_MODEL
+                 pins the model (otherwise the CLI's default).
 - "codex-cli"  : same idea via OpenAI Codex CLI (`codex exec`), model set
                  with QUOTEMIND_CODEX_MODEL (default gpt-5.5).
 - "demo"       : replays the bundled demo cache, so reviewers can run the
@@ -30,6 +31,7 @@ from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 CACHE_DIR = DATA_DIR / "demo_cache"
+DEFAULT_RFQ = "2026-0847"
 GEMINI_MODEL = os.getenv("QUOTEMIND_MODEL", "gemini-2.5-pro")
 
 
@@ -43,18 +45,29 @@ def backend() -> str:
 
 
 CODEX_MODEL = os.getenv("QUOTEMIND_CODEX_MODEL", "gpt-5.5")
+CLAUDE_MODEL = os.getenv("QUOTEMIND_CLAUDE_MODEL")   # optional: pin the CLI's model
+
+
+def demo_ready(rfq_id: str) -> bool:
+    d = CACHE_DIR / rfq_id
+    return all((d / f"{s}.json").exists() for s in ("drawing", "bom", "process", "quote"))
 
 
 def backend_label() -> str:
     return {
         "gemini": GEMINI_MODEL,
-        "claude-cli": "claude-cli",
+        "claude-cli": f"claude-cli · {CLAUDE_MODEL}" if CLAUDE_MODEL else "claude-cli",
         "codex-cli": f"codex · {CODEX_MODEL}",
     }.get(backend(), "demo")
 
 
-def call_llm(stage: str, prompt: str, image_path: str | None = None) -> dict:
-    """Run one pipeline stage. Returns parsed JSON."""
+def call_llm(stage: str, prompt: str, image_path: str | None = None,
+             cache_key: str | None = None) -> dict:
+    """Run one pipeline stage. Returns parsed JSON.
+
+    `cache_key` is the RFQ id: the demo backend replays that RFQ's snapshot
+    (data/demo_cache/<rfq id>/<stage>.json). Live backends ignore it.
+    """
     b = backend()
     if b == "gemini":
         return _gemini_json(prompt, image_path)
@@ -62,10 +75,11 @@ def call_llm(stage: str, prompt: str, image_path: str | None = None) -> dict:
         return _claude_cli_json(prompt, image_path)
     if b == "codex-cli":
         return _codex_cli_json(prompt, image_path)
-    cached = CACHE_DIR / f"{stage}.json"
+    cached = CACHE_DIR / (cache_key or DEFAULT_RFQ) / f"{stage}.json"
     if not cached.exists():
         raise RuntimeError(
-            f"Demo cache missing for stage '{stage}' and no live backend configured."
+            f"Demo cache missing for RFQ '{cache_key or DEFAULT_RFQ}', stage '{stage}', "
+            "and no live backend configured."
         )
     return json.loads(cached.read_text())
 
@@ -95,6 +109,8 @@ def _gemini_json(prompt: str, image_path: str | None = None) -> dict:
 def _claude_cli_json(prompt: str, image_path: str | None = None) -> dict:
     full = prompt + "\n\nReturn ONLY the JSON object — no markdown fences, no commentary."
     cmd = ["claude", "-p", "--output-format", "text"]
+    if CLAUDE_MODEL:
+        cmd += ["--model", CLAUDE_MODEL]
     if image_path:
         full = (
             "First, use the Read tool to view the engineering drawing image at:\n"

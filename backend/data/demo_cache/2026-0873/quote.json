@@ -1,0 +1,70 @@
+{
+  "scenarios": [
+    {
+      "qty": 400,
+      "unit_cost_eur": 62.98,
+      "cost_breakdown_eur": {
+        "material": 9.8,
+        "machining": 29.1,
+        "heat_treatment": 6.8,
+        "grinding": 10.53,
+        "overhead": 6.75
+      },
+      "unit_price_eur": 80.74,
+      "margin_pct": 22.0
+    },
+    {
+      "qty": 1000,
+      "unit_cost_eur": 62.23,
+      "cost_breakdown_eur": {
+        "material": 9.8,
+        "machining": 28.59,
+        "heat_treatment": 6.8,
+        "grinding": 10.37,
+        "overhead": 6.67
+      },
+      "unit_price_eur": 79.78,
+      "margin_pct": 22.0
+    }
+  ],
+  "tooling_cost_eur": {
+    "amount": 5800,
+    "note": "One-time, ENGINEERING PLACEHOLDER, not taken from cost history or supplier quotes. It consists of an induction inductor for the W28 x 1.25 x 21 spline (approx. 2,500 EUR, unproven on any reference part), a spline hob for the DIN 5480 W28 x 1.25 profile if not in stock (approx. 1,800 EUR), and gauges and fixtures (spline ring gauge or over-pins set-up, M18x1.5 thread gauge, runout stand and grinding driver, approx. 1,500 EUR). The reviewing engineer must confirm each item against stock and supplier quotes. Not included in the unit prices. Offer it as a separate line, or amortise it over the first 400 pcs if sales prefers."
+  },
+  "lead_time": {
+    "first_batch_weeks": 9,
+    "note": "The 9 weeks requested are achievable but tight. Assumed plan: bar stock with 3.1 certificate 2-3 weeks, inductor and gauges 3-4 weeks in parallel, first-article approval of hardening, case depth and 0.02 runout 1-2 weeks, then batch production and inspection of 400 pcs (about 220 machine hours on the routing times) 3-4 weeks. The 9 weeks run from receipt of the order, tooling release and written answers to the open drawing questions. Open queries on the spline class, keyway and runout surface delay the start one-for-one. No capacity check was made. Planning must confirm lead times for steel, tooling and induction hardening before this is committed."
+  },
+  "assumptions": [
+    "Plant: Germany. Reason: the two cost-transferable splined references (PM-SH-2350 and PM-SH-1998, both won) were made there, and the 0.02 runout, hardened spline and three ground diameters put the risk on grinding and distortion control. Rate: 78 EUR/h = 1.30 EUR/min, as instructed. Poland (52 EUR/h) is not used because no costed splined reference exists there.",
+    "Labour and machine cost = routing times (BOM/routing draft) x 1.30 EUR/min. Setup minutes are spread over the lot (400 or 1,000 pcs). Cycle times are back-calculated engineering estimates, not recorded shop times. Most are medium confidence. Keyway milling, tempering, straightening, demagnetizing and packing are low confidence.",
+    "Grouping into the five cost lines: machining = ops 10-80 (saw, centring, 2 turning ops, thread, hobbing, keyway, deburr) plus ops 150-160 (final inspection, packing) plus 0.30 EUR/pc of 3.1 certificate handling. Heat treatment = ops 90-120. Grinding = op 130 plus demagnetizing (op 140).",
+    "Heat treatment is priced at 6.80 EUR/pc (BOM pos. 3, referenced to PM-SH-2350 at 6.6 and PM-SH-1998 at 7.0). The pure time x rate figure is only 5.44 EUR at 400 pcs and 5.14 EUR at 1,000 pcs. It leaves out energy, inductor wear and test consumables, so the reference value is used as a floor. No lot-size reduction is taken in either scenario.",
+    "Raw material is 9.80 EUR/pc (BOM pos. 1): Ø40 bar, about 170 mm cut, 1.68 kg gross, 42CrMo4 +QT, 3.1 certificate. No volume discount at 1,000 pcs. No chip scrap credit (about 54% of the bar becomes chips) and no bar-end remnant loss are included. The 2026 alloy surcharge has not been re-checked against a current supplier offer.",
+    "Overhead is 12% of manufacturing cost (material + machining + heat treatment + grinding), as instructed. The reference parts carry about 19.5-20.4% overhead. At 20% the unit cost would rise by about 4.5 EUR (about 67.5 EUR at 400 pcs) and the price by about 5.8 EUR. The reviewing engineer should confirm 12% is the intended basis for this quote.",
+    "Margin is 22% on selling price: price = unit cost / (1 - 0.22). margin_pct = 22.0 in both scenarios. This is a target, not a tested win probability.",
+    "The 1,000 pcs scenario assumes one production lot of 1,000 pcs, so setup is spread over 1,000. The customer wants about 1,000 pcs/yr in call-offs. If call-off lots are smaller, say 250 pcs, setup per piece rises towards the 400-pc case. Setup effect is small here (about 0.75 EUR/pc between the scenarios). No reference part is above 500 pcs, so this scale effect is not evidenced.",
+    "Certificate 3.1 handling is kept at 0.30 EUR/pc in both scenarios, as one certificate per delivery is assumed.",
+    "Scope follows drawing Rev. C (a PNG was reviewed, the PDF was not): Ø30 m6 section, Ra 0.4 on seats, DIN 332 D M6 centre holes, case depth 1.0-2.0 mm, 54-58 HRC, demagnetizing (100%). The e-mail says only 'approx. 55 HRC' and omits these items. All are priced.",
+    "Hardening applies to the 40 mm spline section only. The seats, Ø30 and the Ø38 collar stay unhardened. Sequence: turn, thread, hob, keyway, deburr, harden, temper, test, straighten, grind in one setup between centres, demagnetize, inspect. The spline is hobbed or rolled with no flank finishing after hardening. The thread is cut, not rolled. The keyway is 8 P9 x 4, with '4' taken as depth. Its length and position are assumed similar to PM-SH-2350.",
+    "'Pinion shaft' is taken to mean a splined shaft with no gear teeth, as drawn. No integral pinion (hobbing plus gear grinding) is priced.",
+    "Not priced: magnetic particle (crack) inspection, special packaging beyond oil preservation and standard packing, freight, customs, customer-specific testing or PPAP documentation, and a hardness/case-depth sampling plan above first-off plus periodic checks.",
+    "Commercial terms not given in the data and to be set by sales: payment 30 days net, prices EXW Germany excl. VAT, offer valid 30 days, 3.1 certificate with every delivery. The currency is EUR.",
+    "Tooling cost is shown separately and is not included in unit prices. It is a placeholder (see tooling note)."
+  ],
+  "risks": [
+    "Grinding (op 130) is the likely bottleneck: three diameters (2x Ø25 h6 Ra 0.4, Ø30 m6) with 0.02 runout in one setup after induction hardening. The keyway makes the Ø30 grind an interrupted cut. Rework or scrap here would reduce the 22% margin quickly.",
+    "Hardening distortion: only 40 mm of a 165 mm shaft is hardened, with 0.02 runout after grinding. Straightening is not separately priced beyond a low-confidence 1.2 min/pc. If most parts need straightening, or the plant cannot hold the runout, machining and grinding cost go up.",
+    "Case depth 1.0-2.0 mm on a m1.25 spline (tooth height about 2 mm) may run through the whole tooth, giving brittle teeth. An inductor trial is needed first. No reference part has a spline this fine, so the 6.80 EUR heat-treatment price and the 5,800 EUR tooling figure are unproven.",
+    "Overhead basis: 12% is lower than the roughly 20% in the won references. If the reviewing engineer judges that 20% applies, price rises by about 5.8 EUR/pc and margin at the quoted price falls to about 17%.",
+    "Rate basis: routing times were back-calculated from reference costs at about 1.2-1.3 EUR/min. Real shop rates and real times may differ. The demagnetizing BOM line implies a much lower rate (24 EUR/h).",
+    "Spline class, inspection method (over pins), keyway length and position, thread class and runout surface are undefined on the drawing. Any tighter answer (finish-ground spline, rolled thread, longer or tighter keyway) increases cost, and the price is only valid for the assumptions listed.",
+    "Drawing and e-mail mismatch: the e-mail omits several drawing requirements and gives 'approx. 55 HRC' against 54-58 HRC on the drawing. The PDF was not reviewed, only a PNG. Confirm the PDF equals Rev. C before the offer is issued.",
+    "The 1,000 pcs price is extrapolated, since references are at 200-500 pcs. It is also exposed to small call-off lots and to any steel price change over the year. A price-adjustment clause for the alloy surcharge is recommended for the annual volume.",
+    "Lead time of 9 weeks is tight. The inductor, the hob and the induction hardening capacity are the critical path. First-article failure on hardening or runout could add 2-4 weeks.",
+    "'Pinion shaft' wording: if the customer intends gear teeth, the estimate is invalid. Reference PM-SH-2087 shows roughly +15 EUR machining and +5 EUR grinding on a larger part.",
+    "Quote deadline: the customer wants the offer by Friday 21 August 2026 and is out of office the week after. This is time-critical. Sign-off and clarification of the open questions must happen before that date.",
+    "Competitive position: this is a second-source request, so the price will be compared against the incumbent. No win-probability data exists for this customer. The reference parts were won at 58.9-63.8 EUR/pc at cost (not at price)."
+  ],
+  "quote_letter_draft": "Subject: Quotation for pinion shaft PS-3105 Rev. C - your RFQ 2026-0873\n\nDear Mr. Aigner,\n\nThank you for your enquiry and for considering PrecisionMotion as a second source for the PS-3105 pinion shaft (AG-140 PTO gearbox). Our offer is based on drawing Rev. C: 42CrMo4 +QT, Ø38 x 165 mm, two ground bearing seats Ø25 h6 (Ra 0.4), Ø30 m6 section with keyway 8 P9, spline DIN 5480 W28 x 1.25 x 21 induction hardened to 54-58 HRC (case depth 1.0-2.0 mm), thread M18 x 1.5, runout 0.02 A-B, demagnetized after grinding, general tolerances ISO 2768-mK, and a 3.1 certificate per EN 10204 with every delivery.\n\nUnit prices (EUR, EXW Germany, excl. VAT):\n- 400 pcs (first order): 80.74 EUR/pc\n- 1,000 pcs (annual call-off lot): 79.78 EUR/pc\n\nOne-time tooling (spline inductor, hob if required, gauges and fixtures): 5,800 EUR, quoted separately and subject to confirmation.\n\nLead time: 9 weeks for the first batch of 400 pcs from receipt of order, provided the open drawing points below are clarified at order placement.\n\nPayment terms: 30 days net. This offer is valid for 30 days.\n\nTo confirm the price we need your answers on these points:\n1. Is the runout 0.02 A-B to be measured on the Ø30 m6 section?\n2. Keyway 8 P9 x 4: is 4 the depth, and what are the keyway length and position?\n3. What are the tolerance class and inspection method (e.g. measurement over pins) for the spline? Should the flanks be finished after hardening?\n4. Which tolerance class applies to thread M18 x 1.5?\n5. Please confirm that only the 40 mm spline section is hardened, and that no gear teeth are intended on this part.\n\nThe prices assume the answers match our current reading of the drawing. Different requirements may change the price. The 1,000 pcs price assumes production in a single lot of 1,000 pcs, and steel price changes are subject to review for annual call-offs.\n\nWe would be glad to discuss the details by phone.\n\nBest regards,\n[Name]\nQuotation Engineering\nPrecisionMotion GmbH\n\n[DRAFT - for review and sign-off by the reviewing engineer before sending]"
+}

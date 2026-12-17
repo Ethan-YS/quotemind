@@ -1,0 +1,68 @@
+{
+  "scenarios": [
+    {
+      "qty": 150,
+      "unit_cost_eur": 85.28,
+      "cost_breakdown_eur": {
+        "material": 16.51,
+        "machining": 40.13,
+        "heat_treatment": 8.02,
+        "grinding": 11.48,
+        "overhead": 9.14
+      },
+      "unit_price_eur": 109.33,
+      "margin_pct": 22.0
+    },
+    {
+      "qty": 600,
+      "unit_cost_eur": 81.27,
+      "cost_breakdown_eur": {
+        "material": 16.51,
+        "machining": 38.11,
+        "heat_treatment": 7.27,
+        "grinding": 10.67,
+        "overhead": 8.71
+      },
+      "unit_price_eur": 104.19,
+      "margin_pct": 22.0
+    }
+  ],
+  "tooling_cost_eur": {
+    "amount": 5500,
+    "note": "One-off, not included in the unit prices. Engineering estimate only, with no supplier quotes behind it: spline hob W35x2x16 about EUR 1,800 (omit if a suitable hob is in stock), induction inductor for the spline about EUR 2,200, and DIN 5480 spline gauge plus runout/centre-hole inspection fixture about EUR 1,500. Routine machine setups are already amortised in the unit prices (see assumptions). Reviewer to confirm each item before the figure goes out. The hob and inductor items could instead be absorbed into the piece price, which adds about EUR 22/pc at 150 pcs."
+  },
+  "lead_time": {
+    "first_batch_weeks": 8,
+    "note": "Offered at 8 weeks. The customer's 7 weeks is feasible only if (a) the order is placed promptly, (b) the 3.1-certified bar is on hand or delivered within about 1-2 weeks, (c) the hob and inductor are ordered at once and proven during the first lot (about 3-4 weeks lead time, in parallel with turning), and (d) a grinding slot of about 21 h plus setup is reserved up front, because grinding is the bottleneck. Treat the 8 weeks as an estimate: the actual hob and inductor lead times and the grinding schedule are not confirmed. Reviewer to decide whether to commit to 7 after checking capacity."
+  },
+  "assumptions": [
+    "Plant: Germany at 78 EUR/h machine+labor for every operation (Poland at 52 EUR/h not used). Reason: all cost-transferable references are German plants, and the Poland reference PM-SH-2466 has no cost data. The Poland line is a possible cost option, and it has spare grinding capacity per PM-SH-1876.",
+    "Labor and machine cost = (setup_min / lot qty + cycle_min per piece) x 78/60 EUR/min, taken from the reviewed routing (ops 10-160). Lot = quantity quoted (150 or 600). The routing minutes were themselves converted from reference costs at assumed rates of 60-80 EUR/h, so they are not measured standards.",
+    "Material = 3.48 kg Ø50 x 226 mm bar at EUR 4.60/kg = EUR 16.01, plus EUR 0.50 for the 3.1 certificate = EUR 16.51 per part. The price per kg is estimated from reference costs, not a supplier quote. No volume discount at 600 and no chip scrap credit. The 3.1 certificate cost may already be inside the bar price (possible double count of EUR 0.5).",
+    "Cost buckets: 'machining' = ops 10-80 plus final inspection (150) and packing (160). 'heat_treatment' = induction hardening, tempering, hardness/case-depth sampling and the post-hardening runout check/straightening (ops 90-120). 'grinding' = op 130 plus demagnetizing (140). Induction hardening is assumed in-house at the same 78 EUR/h rate. If it is outsourced, the heat-treatment cost changes.",
+    "Overhead is 12% of manufacturing cost (material plus labor), as instructed. This is lower than the 16-18% seen in the references. Margin is 22% on selling price (price = cost / 0.78), not a markup on cost.",
+    "The 600-pc scenario differs from 150 only through setup amortisation (setup minutes divided by 600). The earlier '8-10% lower' estimate is not applied on top of that, to avoid double counting. The annual 600 pcs is assumed to run as 1-2 call-off lots of at least 300-600. Smaller lots would move costs back toward the 150 figure.",
+    "Scope assumed: the Ø36 m6 section is ground in the same setup as both Ø30 h6 seats (op 130), with the keyway milled before grinding. Spline hobbed before hardening, then induction hardened on the spline only. The M24x1.5 thread is turned before hardening. Ra 3.2 on all non-specified surfaces.",
+    "The routing includes steps that are not in any reference routing or in the reviewed BOM: tempering (op 100), a 100% runout check with straightening (op 120), deburring (op 80), hardness/case-depth sampling (op 110) and oil/pack (op 160). They add about EUR 4-6 per part. If the reviewer removes them, the price drops accordingly.",
+    "Cross-check: the BOM draft (reference-based, lower rates, without those extra steps) gives about EUR 80.7 at 150 pcs. The routing-based cost of EUR 85.28 is about 5.7% higher. The main drivers are the 78 EUR/h rate against the 60-70 EUR/h used to derive the minutes, and the added operations. Both are plausible against the German references (EUR 58.9-94.7 for smaller or simpler parts).",
+    "Tooling and fixtures are not in the unit price (see tooling note). Machine setups (hob setup 90 min, inductor setup 60 min, grinding setup 120 min) are included only as per-lot amortisation. If the customer places several lots per year, setup is incurred each time.",
+    "Freight and packaging transport are not costed. The customer normally buys DAP Wels, so the freight charge for Germany to Wels must be added or quoted separately. The letter draft states prices as FCA plant until the reviewer decides.",
+    "Payment terms (30 days net) and offer validity (30 days) are my proposed defaults. No company terms were supplied. Reviewer to confirm.",
+    "Currency EUR, excluding VAT. No raw-material price escalation clause is included in the figures. The alloy surcharge is built into the EUR 4.6/kg estimate.",
+    "Cost references: PM-SH-2214, PM-SH-1998, PM-SH-2087 and PM-SH-2350 are used for calibration. PM-SH-1433 (2021, stale) and PM-SH-2466 (no cost) were not used for any cost figure."
+  ],
+  "risks": [
+    "Runout 0.02 A-B: the e-mail says the bearing seats, the drawing says the Ø36 m6 section. If only the bearing seats are controlled and the Ø36 is fine-turned, cost falls by about EUR 2-3 per part. If the drawing is wrong the other way, the grinding setup may need rethinking. Confirm with the customer before the offer is released.",
+    "Spline major/minor diameters are not dimensioned beyond the DIN 5480 designation. The hobbing allowance, the inductor design and the distortion allowance depend on them. Risk of extra cost and of a longer hardening proving phase.",
+    "Induction hardening of a W35x2x16 spline, with a case depth window of 1.5-2.5 mm on a 2 mm module spline, needs a dedicated inductor and process proving. Scrap or rework on the first lot is possible. No scrap allowance is in the price.",
+    "Distortion after local hardening on a 220 mm shaft could threaten the 0.02 runout. The straightening and tempering steps are my additions with low-confidence times (no reference data). If distortion rates are high, grinding allowance and cost rise.",
+    "Grinding is the bottleneck (about 21 h for 150 pcs, about 83 h for 600 pcs, plus setup). The 7-week delivery depends on a free grinding slot, a hob in stock or a short delivery, and the inductor lead time. None of these is confirmed.",
+    "Many routing times are low-confidence estimates (ops 20, 50, 60, 80, 90, 100, 110, 120, 140, 150, 160), converted from reference costs at assumed rates. Real machine-hour rates and setup standards could move the price by several percent either way.",
+    "Material price is not backed by a supplier quote. Availability of Ø50 (or Ø48) 42CrMo4 +QT with 3.1 certificate within the lead time is unconfirmed. A Ø48 bar would lower material cost by about EUR 1 per part but needs confirming against the Ø45 collar allowance.",
+    "Tooling EUR 5,500 is a rough estimate. The customer may not accept a separate tooling charge, or may expect it to be spread over the 150-pc order.",
+    "The quantity scenarios assume that 600 pcs/yr will actually be ordered. The yearly volume is not committed by the customer. Any 600-pc price should be tied to a call-off agreement.",
+    "Freight (DAP Wels), payment terms and validity are not set by company policy. Offer them only after review.",
+    "The deadline for the offer is 14 August 2026. Reviewer sign-off is needed before sending, since several assumptions above change the price."
+  ],
+  "quote_letter_draft": "Subject: Quotation for RFQ 2026-0861 – Drive shaft DS-2290 Rev. A\n\nDear Ms Leitner,\n\nThank you for your enquiry of 4 August 2026. Please find our offer for drive shaft DS-2290, Rev. A (42CrMo4 +QT, 1.7225), manufactured to the drawing, with a 3.1 material certificate per EN 10204 and demagnetizing after grinding.\n\nUnit prices (EUR, excluding VAT):\n- 150 pcs (initial order): EUR 109.33 per piece\n- 600 pcs per year (annual call-off volume): EUR 104.19 per piece\n\nOne-off tooling and fixtures (spline hob, induction hardening inductor, spline gauge and runout fixture): approx. EUR 5,500, invoiced once with the first order. [Reviewer to confirm before sending.]\n\nDelivery: first batch approx. 8 weeks after order and receipt of the clarifications below. We will confirm whether 7 weeks is achievable once material and grinding capacity are reserved.\n\nTerms: prices are FCA our plant; delivery DAP Wels can be quoted with freight added. Payment 30 days net. This offer is valid for 30 days. [Terms to be confirmed by the reviewer.]\n\nBefore we finalise the offer, we ask you to confirm the following points:\n1. Runout 0.02 A-B: your e-mail refers to the bearing seats, while the drawing applies the callout to the Ø36 m6 section. Which surface is controlled?\n2. Is the induction hardening limited to the spline section only?\n3. The spline major and minor diameters are not dimensioned beyond the DIN 5480 W35 x 2 x 16 designation. Please send the spline data.\n4. Is magnetic particle inspection of the hardened spline required? We have not included it.\n5. Surface finish for the non-specified surfaces: we assumed Ra 3.2.\n6. Is the 600 pcs per year a committed annual volume, or an estimate?\n\nPrices are based on the information in drawing DS-2290 Rev. A and the points above. We would be glad to discuss alternatives, for example the surface finish of the Ø36 m6 section, if cost optimisation is wanted.\n\nBest regards,\n\n[Name]\nQuotation Engineering\nPrecisionMotion GmbH"
+}

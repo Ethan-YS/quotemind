@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,1.5 L10,5 L0,8.5 z" fill="#111"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="850" fill="#fdfdfb"/>
+  <rect x="25" y="25" width="1150" height="800" fill="none" stroke="#111" stroke-width="2.5"/>
+  <rect x="35" y="35" width="1130" height="780" fill="none" stroke="#111" stroke-width="1"/>
+
+  <!-- ================= Notes ================= -->
+  <g font-size="15" fill="#111">
+    <text x="60" y="75" font-weight="bold">NOTES:</text>
+    <text x="60" y="98">1. Induction harden spline section 54-58 HRC, case depth 1.0-2.0 mm</text>
+    <text x="60" y="121">2. Centre holes DIN 332 - D M6 both ends</text>
+    <text x="60" y="144">3. Undimensioned chamfers 1 x 45&#176;, fillet radii R0.6 max</text>
+    <text x="60" y="167">4. Demagnetize after grinding. Bearing seats ground, Ra 0.4</text>
+    <text x="60" y="190">5. Material certificate 3.1 per EN 10204</text>
+  </g>
+
+  <!-- ================= Shaft outline ================= -->
+  <!-- scale 2.8 px/mm, centreline y=440, x from 300; lengths 22 / 24 / 41 / 14 / 40 / 24 mm; diameters 18 / 25 / 30 / 38 / 28 / 25 mm -->
+  <g stroke="#111" stroke-width="2.5" fill="none">
+    <path d="M300,414.8 H361.6 V405 H428.8 V398 H543.6 V386.8 H582.8 V400.8 H694.8 V405 H762 V475 H694.8 V479.2 H582.8 V493.2 H543.6 V482 H428.8 V475 H361.6 V465.2 H300 Z"/>
+  </g>
+  <!-- section boundaries (light) -->
+  <g stroke="#111" stroke-width="1">
+    <line x1="361.6" y1="405" x2="361.6" y2="475"/>
+    <line x1="428.8" y1="398" x2="428.8" y2="482"/>
+    <line x1="543.6" y1="386.8" x2="543.6" y2="493.2"/>
+    <line x1="582.8" y1="386.8" x2="582.8" y2="493.2"/>
+    <line x1="694.8" y1="400.8" x2="694.8" y2="479.2"/>
+  </g>
+  <!-- spline hatching hint -->
+  <g stroke="#111" stroke-width="0.8">
+    <line x1="590.8" y1="400.8" x2="590.8" y2="479.2"/><line x1="602.8" y1="400.8" x2="602.8" y2="479.2"/>
+    <line x1="614.8" y1="400.8" x2="614.8" y2="479.2"/><line x1="626.8" y1="400.8" x2="626.8" y2="479.2"/>
+    <line x1="638.8" y1="400.8" x2="638.8" y2="479.2"/><line x1="650.8" y1="400.8" x2="650.8" y2="479.2"/>
+    <line x1="662.8" y1="400.8" x2="662.8" y2="479.2"/><line x1="674.8" y1="400.8" x2="674.8" y2="479.2"/>
+    <line x1="686.8" y1="400.8" x2="686.8" y2="479.2"/>
+  </g>
+  <!-- keyway on hub seat -->
+  <rect x="454" y="398" width="78.4" height="11.2" fill="none" stroke="#111" stroke-width="1.6"/>
+  <!-- thread hint -->
+  <g stroke="#111" stroke-width="0.9">
+    <line x1="306" y1="417.8" x2="355.6" y2="417.8"/>
+    <line x1="306" y1="462.2" x2="355.6" y2="462.2"/>
+  </g>
+  <!-- centreline -->
+  <line x1="270" y1="440" x2="798" y2="440" stroke="#111" stroke-width="0.8" stroke-dasharray="14,4,3,4"/>
+
+  <!-- ================= Datums ================= -->
+  <g font-size="14" font-weight="bold">
+    <line x1="395.2" y1="475" x2="395.2" y2="530" stroke="#111" stroke-width="1"/>
+    <rect x="383.2" y="530" width="24" height="22" fill="none" stroke="#111" stroke-width="1.4"/>
+    <path d="M389.2,530 L395.2,520 L401.2,530" fill="#111"/>
+    <text x="395.2" y="547" text-anchor="middle">A</text>
+    <line x1="728.4" y1="475" x2="728.4" y2="530" stroke="#111" stroke-width="1"/>
+    <rect x="716.4" y="530" width="24" height="22" fill="none" stroke="#111" stroke-width="1.4"/>
+    <path d="M722.4,530 L728.4,520 L734.4,530" fill="#111"/>
+    <text x="728.4" y="547" text-anchor="middle">B</text>
+  </g>
+
+  <!-- runout FCF on hub seat (attached below the diameter callout) -->
+  <g font-size="14">
+    <line x1="444" y1="398" x2="444" y2="320" stroke="#111" stroke-width="1" marker-start="url(#arr)"/>
+    <rect x="432" y="296" width="136" height="24" fill="none" stroke="#111" stroke-width="1.4"/>
+    <line x1="462" y1="296" x2="462" y2="320" stroke="#111" stroke-width="1.4"/>
+    <line x1="512" y1="296" x2="512" y2="320" stroke="#111" stroke-width="1.4"/>
+    <line x1="540" y1="296" x2="540" y2="320" stroke="#111" stroke-width="1.4"/>
+    <line x1="440" y1="316" x2="454" y2="302" stroke="#111" stroke-width="1.3" marker-end="url(#arr)"/>
+    <text x="487" y="314" text-anchor="middle">0.02</text>
+    <text x="526" y="314" text-anchor="middle">A</text>
+    <text x="554" y="314" text-anchor="middle">B</text>
+  </g>
+
+  <!-- ================= Diameter callouts ================= -->
+  <g font-size="15" fill="#111">
+    <text x="432" y="271">&#216;30 m6</text>
+    <text x="432" y="288" font-size="12">keyway 8 P9 x 4</text>
+
+    <line x1="326.8" y1="414.8" x2="262" y2="338" stroke="#111" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="262" y="331" text-anchor="middle">M18 x 1.5</text>
+
+    <line x1="391.2" y1="405" x2="350" y2="292" stroke="#111" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="350" y="267" text-anchor="middle">&#216;25 h6</text>
+    <text x="350" y="285" text-anchor="middle" font-size="12">bearing seat</text>
+
+    <line x1="563.2" y1="386.8" x2="604" y2="356" stroke="#111" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="604" y="349" text-anchor="middle">&#216;38</text>
+
+    <line x1="650.8" y1="400.8" x2="648" y2="262" stroke="#111" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="648" y="237" text-anchor="middle">Spline DIN 5480</text>
+    <text x="648" y="255" text-anchor="middle">W28 x 1.25 x 21</text>
+
+    <line x1="732.4" y1="405" x2="772" y2="300" stroke="#111" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="772" y="275" text-anchor="middle">&#216;25 h6</text>
+    <text x="772" y="293" text-anchor="middle" font-size="12">bearing seat</text>
+  </g>
+
+  <!-- ================= Length dimensions ================= -->
+  <g font-size="15" fill="#111" stroke-width="1">
+    <!-- overall 165 -->
+    <line x1="300" y1="465.2" x2="300" y2="638" stroke="#111" stroke-width="0.8"/>
+    <line x1="762" y1="475" x2="762" y2="638" stroke="#111" stroke-width="0.8"/>
+    <line x1="300" y1="628" x2="762" y2="628" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="531" y="620" text-anchor="middle">165</text>
+
+    <!-- 22 / 24 / 41 / 14 / 40 / 24 -->
+    <line x1="361.6" y1="475" x2="361.6" y2="598" stroke="#111" stroke-width="0.8"/>
+    <line x1="428.8" y1="482" x2="428.8" y2="598" stroke="#111" stroke-width="0.8"/>
+    <line x1="543.6" y1="493.2" x2="543.6" y2="598" stroke="#111" stroke-width="0.8"/>
+    <line x1="582.8" y1="493.2" x2="582.8" y2="598" stroke="#111" stroke-width="0.8"/>
+    <line x1="694.8" y1="479.2" x2="694.8" y2="598" stroke="#111" stroke-width="0.8"/>
+    <line x1="300" y1="588" x2="361.6" y2="588" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="330.8" y="580" text-anchor="middle">22</text>
+    <line x1="361.6" y1="588" x2="428.8" y2="588" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="395.2" y="580" text-anchor="middle">24</text>
+    <line x1="428.8" y1="588" x2="543.6" y2="588" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="486.2" y="580" text-anchor="middle">41</text>
+    <line x1="543.6" y1="588" x2="582.8" y2="588" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="563.2" y="580" text-anchor="middle">14</text>
+    <line x1="582.8" y1="588" x2="694.8" y2="588" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="638.8" y="580" text-anchor="middle">40</text>
+    <line x1="694.8" y1="588" x2="762" y2="588" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="728.4" y="580" text-anchor="middle">24</text>
+  </g>
+
+  <!-- ================= Title block ================= -->
+  <g stroke="#111" fill="none">
+    <rect x="640" y="655" width="525" height="160" stroke-width="2"/>
+    <line x1="640" y1="695" x2="1165" y2="695" stroke-width="1"/>
+    <line x1="640" y1="735" x2="1165" y2="735" stroke-width="1"/>
+    <line x1="640" y1="775" x2="1165" y2="775" stroke-width="1"/>
+    <line x1="900" y1="655" x2="900" y2="775" stroke-width="1"/>
+    <line x1="1030" y1="655" x2="1030" y2="775" stroke-width="1"/>
+  </g>
+  <g font-size="12" fill="#555">
+    <text x="648" y="670">Material</text>
+    <text x="908" y="670">Scale</text>
+    <text x="1038" y="670">Weight</text>
+    <text x="648" y="710">General tolerances</text>
+    <text x="908" y="710">Drawn</text>
+    <text x="1038" y="710">Date</text>
+    <text x="648" y="750">Company</text>
+    <text x="908" y="750">Drawing No.</text>
+    <text x="1038" y="750">Rev.</text>
+  </g>
+  <g font-size="16" fill="#111" font-weight="bold">
+    <text x="648" y="689">42CrMo4 +QT (1.7225)</text>
+    <text x="908" y="689">1:1</text>
+    <text x="1038" y="689">~0.75 kg</text>
+    <text x="648" y="729">ISO 2768 - mK</text>
+    <text x="908" y="729" font-weight="normal">T. Brandl</text>
+    <text x="1038" y="729" font-weight="normal">2026-05-27</text>
+    <text x="648" y="768">Rottal Getriebebau GmbH</text>
+    <text x="908" y="768">PS-3105</text>
+    <text x="1038" y="768">C</text>
+  </g>
+  <text x="648" y="802" font-size="18" font-weight="bold" fill="#111">PINION SHAFT AG-140 PTO GEARBOX</text>
+
+  <!-- first angle projection symbol -->
+  <g stroke="#111" stroke-width="1.2" fill="none">
+    <circle cx="90" cy="770" r="12"/>
+    <circle cx="90" cy="770" r="4"/>
+    <path d="M115,758 L155,758 L155,782 L115,782 z"/>
+    <line x1="122" y1="758" x2="122" y2="782"/>
+  </g>
+  <text x="60" y="812" font-size="11" fill="#555">Projection: first angle (DIN ISO 128)</text>
+</svg>

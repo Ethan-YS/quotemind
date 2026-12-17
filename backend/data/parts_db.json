@@ -221,5 +221,59 @@
     "routing_summary": ["saw cut", "CNC turning (low speed)", "keyway milling", "cylindrical grinding", "CMM full report"],
     "quote_outcome": "won",
     "notes": "Geometry near-identical to GS-4032 but exotic material — cost NOT transferable. Good retrieval trap example."
+  },
+  {
+    "part_no": "PM-SH-2466",
+    "name": "Drive shaft, palletizer gearbox PZ-400",
+    "family": "gear_shaft",
+    "material": "42CrMo4 +QT",
+    "features": {
+      "max_dia_mm": 44, "length_mm": 210, "bearing_seats": "2x Ø30 h6",
+      "spline": "DIN 5480 W35x2x16", "keyway": "10 P9", "thread": "M24x1.5",
+      "hardening": "induction, 54-58 HRC", "tightest_grade": "IT6", "grinding": true
+    },
+    "plant": "Poland", "qty_produced_total": 1600,
+    "last_order": { "year": 2024, "qty": 400, "unit_cost_eur": null },
+    "cost_breakdown_eur": { "material": null, "machining": null, "heat_treatment": null, "grinding": null, "overhead": null },
+    "routing_summary": ["saw cut", "CNC turning (2 ops)", "hobbing spline", "keyway milling", "induction hardening", "cylindrical grinding", "final inspection"],
+    "quote_outcome": "won",
+    "notes": "Actual cost was not migrated from the Poland plant's legacy ERP; the routing record is complete.",
+    "data_quality": "actual_cost_missing"
+  },
+  {
+    "part_no": "PM-SH-1433",
+    "name": "Splined output shaft, bevel gearbox BG-125",
+    "family": "gear_shaft",
+    "material": "42CrMo4 +QT",
+    "features": {
+      "max_dia_mm": 40, "length_mm": 175, "bearing_seats": "2x Ø25 h6",
+      "spline": "DIN 5480 W30x1.25x22", "keyway": "8 P9", "thread": "M20x1.5",
+      "hardening": "induction, 54-58 HRC", "tightest_grade": "IT6", "grinding": true
+    },
+    "plant": "Germany", "qty_produced_total": 2900,
+    "last_order": { "year": 2021, "qty": 450, "unit_cost_eur": 44.9 },
+    "cost_breakdown_eur": { "material": 6.3, "machining": 19.8, "heat_treatment": 4.4, "grinding": 6.9, "overhead": 7.5 },
+    "routing_summary": ["saw cut", "CNC turning (2 ops)", "hobbing spline", "keyway milling", "induction hardening", "cylindrical grinding", "final inspection"],
+    "quote_outcome": "won",
+    "notes": "Last run was in 2021, before the energy and alloy surcharge increases; cost basis has not been updated since.",
+    "data_quality": "cost_stale"
+  },
+  {
+    "part_no": "PM-WL-2240",
+    "name": "Welle verzahnt, Planetengetriebe PG-220",
+    "family": "Welle, verzahnt",
+    "material": "1.7225 QT",
+    "features": {
+      "max_dia_mm": 42, "length_mm": 195, "bearing_seats": "2x Ø25 h6",
+      "spline": "DIN 5480 W30x1.5x18", "keyway": "12 P9", "thread": "M20x1.5",
+      "hardening": "induction, 54-58 HRC", "tightest_grade": "IT6", "grinding": true
+    },
+    "plant": "China", "qty_produced_total": 900,
+    "last_order": { "year": 2025, "qty": 450, "unit_cost_eur": 55.6 },
+    "cost_breakdown_eur": { "material": 10.4, "machining": 20.9, "heat_treatment": 6.3, "grinding": 8.1, "overhead": 9.9 },
+    "routing_summary": ["saw cut", "CNC turning (2 ops)", "hobbing spline", "keyway milling", "induction hardening", "cylindrical grinding", "final inspection"],
+    "quote_outcome": "won",
+    "notes": "Duplicate of PM-SH-2214, created at the China plant under local naming (family and material not in the controlled vocabulary).",
+    "data_quality": "naming_inconsistent"
   }
 ]

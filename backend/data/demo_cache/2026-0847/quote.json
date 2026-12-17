@@ -2,60 +2,68 @@
   "scenarios": [
     {
       "qty": 250,
-      "unit_cost_eur": 76.98,
+      "unit_cost_eur": 63.82,
       "cost_breakdown_eur": {
-        "material": 10.1,
-        "machining": 43.08,
-        "heat_treatment": 5.51,
+        "material": 10.12,
+        "machining": 29.8,
+        "heat_treatment": 7.02,
         "grinding": 10.04,
-        "overhead": 8.25
+        "overhead": 6.84
       },
-      "unit_price_eur": 98.69,
-      "margin_pct": 22
+      "unit_price_eur": 81.82,
+      "margin_pct": 22.0
     },
     {
       "qty": 500,
-      "unit_cost_eur": 75.96,
+      "unit_cost_eur": 62.33,
       "cost_breakdown_eur": {
-        "material": 10.1,
-        "machining": 42.47,
-        "heat_treatment": 5.36,
-        "grinding": 9.89,
-        "overhead": 8.14
+        "material": 10.12,
+        "machining": 29.0,
+        "heat_treatment": 6.7,
+        "grinding": 9.83,
+        "overhead": 6.68
       },
-      "unit_price_eur": 97.38,
-      "margin_pct": 22
+      "unit_price_eur": 79.91,
+      "margin_pct": 22.0
     }
   ],
   "tooling_cost_eur": {
-    "amount": 0,
-    "note": "No separate tooling cost assumed because existing DIN 5480 W30 x 1.5 x 18 spline capability, M20 x 1.5 thread tooling, h6 grinding setup, and inspection gauges are assumed available from comparable PM-SH-2214 production. Any dedicated customer gauge or special fixture would require engineering review before release."
+    "amount": 5500,
+    "note": "Engineering placeholder, NOT derived from reference data (no reference part records tooling cost). Indicative split: spline ring gauge W30x1.5x18 about 1,800; runout/grinding fixture about 1,200; dedicated induction inductor for the 45 mm spline zone about 2,500. Excluded from unit prices and quoted as one-off. Reviewer must replace with supplier quotes and strike any item already in stock (standard inductor, existing gauges). If all items are on hand, tooling is 0."
   },
   "lead_time": {
     "first_batch_weeks": 8,
-    "note": "8 weeks after order is accepted as feasible in this draft, subject to material availability, heat-treatment slot confirmation, and engineering sign-off of the original GS-4032 Rev. B drawing."
+    "note": "8 weeks is feasible but not confirmed. It assumes the open drawing points (runout surface, spline sequence) are clarified within about 1 week of order. It also assumes bar stock is available in 1-2 weeks and any new gauges or inductor are ordered at once. Grinding is the bottleneck at the German plant (PM-SH-2214), and induction hardening capacity is unchecked. Fallback: grinding at the Poland plant (spare capacity per PM-SH-1876), costed separately at 52 EUR/h. Reviewer must check German grinding and induction capacity before committing."
   },
   "assumptions": [
-    "Recommended plant is Germany, using the stated 78 EUR/h machine plus labor rate.",
-    "Material cost is EUR 10.10/pc for 42CrMo4 +QT / 1.7225 round bar with EN 10204 3.1 certificate, based on the reviewed BOM draft.",
-    "Routing times are taken from the reviewed routing draft; setup time is amortized over each quoted quantity scenario.",
-    "Direct manufacturing cost equals material plus rate-based routing cost. The 12% overhead is applied to that direct manufacturing cost.",
-    "Quoted unit price is calculated from total unit cost including overhead using a 22% target margin: price = unit cost / 0.78.",
-    "250 pcs and 500 pcs are treated as separate order quantity price breaks, not as a binding annual blanket agreement.",
-    "Spline is assumed to be machined before induction hardening with no post-hardening spline grinding or corrective rolling required.",
-    "M20 x 1.5 thread length is assumed to be the 27 mm right-end section shown in the feature card, pending drawing confirmation.",
-    "Bearing seats are ground after heat treatment to Ø25 h6, Ra 0.4, with runout 0.02 relative to datum A-B controlled at final inspection.",
-    "No scrap or yield adder beyond the provided routing and material allowance has been added.",
-    "Prices exclude VAT, freight, special packaging beyond protective oiling and standard packing, and any customer-specific PPAP or capability study not stated in the RFQ.",
-    "This is an internal quotation draft only; reviewing engineer approval and original PDF verification are required before release to Nordwind."
+    "Plant: Germany, machine+labor rate 78 EUR/h (1.30 EUR/min), as recommended in the routing. Poland (52 EUR/h) is not used for the base price.",
+    "Conversion cost = routing minutes x rate. Per-piece cost = cycle min + setup min / quantity, with one setup per quantity scenario. All minutes are the routing draft's own estimates (low/medium confidence), not plant actuals.",
+    "Overhead is 12% of manufacturing cost (material + conversion), as instructed. This is lower than the 19.5-20% in the reference parts and the BOM draft (19.7%). The reviewer should check that 12% covers inspection, scrap and admin, since the references embed inspection in machining and overhead.",
+    "Margin is 22% on selling price (price = unit cost / 0.78), read as the 'target margin'. A 22% markup on cost would give 77.86 (250) and 76.05 (500).",
+    "Material: Ø45 bar, 184 mm cut, 2.30 kg gross at 4.40 EUR/kg = 10.12 EUR/pc. The price is back-calculated from 2025-26 references, with the 3.1 certificate included and no chip-scrap credit. The current 42CrMo4 bar price and alloy surcharge are not verified.",
+    "Bucket mapping (the output schema has five cost lines): machining = ops 10-80 plus final inspection (150) and packing (160); heat treatment = ops 90-120 (induction, temper, hardness/case-depth check, straightening); grinding = op 130 plus demagnetizing (140). This is my allocation, not a reference split.",
+    "Resulting 250-pc cost lines: machining 29.80 (22.92 min), heat treatment 7.02 (5.40 min), grinding 10.04 (7.72 min). The 500-pc lines are 29.00, 6.70 and 9.83.",
+    "Cross-check: unit cost of 63.82 (250) sits next to PM-SH-1998 (63.8, 2026, simpler part) and below PM-SH-2214 (68.4, 2025, larger). The lower overhead rate offsets higher conversion minutes, so the base is plausible but not independently validated.",
+    "The 500-pc price assumes the 500 pcs/yr are produced in one run per year, so setup halves per piece. If the customer calls off in 250-pc batches, the setup share stays at the 250-pc level. A price break of 1.91 EUR/pc (2.3%) is shown, and the reviewer may flatten it.",
+    "Spline is hobbed soft before induction hardening. Hardening is limited to the 45 mm spline zone with a standard inductor, and 1.5-2.5 mm case depth is assumed to hold over the whole 45 mm.",
+    "Runout 0.02 A-B is assumed achievable with both seats and the Ø40 m6 ground in one setup between centres. The routing includes a low-temperature temper (op 100), which is a conservative addition and removable if the plant's standard route skips it.",
+    "Weight/stock: dimensions are used (net ~1.05 kg), not the title-block ~1.9 kg. If a hidden dimension makes 1.9 kg real, stock size, turning times and material cost all rise.",
+    "No MPI/crack testing, no customer packing specification, no residual-magnetism limit are priced. Packing is oil preservation with individual wrap (0.3 min).",
+    "Prices are EUR, ex works, excluding VAT, freight and packaging beyond standard. Standard payment terms are not in the data supplied and must be inserted by sales. Price validity and surcharge clauses are not defined and are left to the reviewer.",
+    "Reference cost use: PM-SH-1998, PM-SH-2214 and PM-SH-2350 (2025-26, Germany) used as cross-checks. PM-SH-1433 (2021, stale) and PM-SH-2466 (no cost) not used. PM-SH-1876/2087 are different parts."
   ],
   "risks": [
-    "Original GS-4032 Rev. B PDF must be checked to verify the GD&T feature control frame and exact controlled feature for the 0.02 runout requirement.",
-    "The M20 x 1.5 thread length and any undercut or relief detail must be confirmed on the drawing.",
-    "Localized induction hardening of the spline may distort the shaft; post-hardening runout check and possible straightening are included but remain a quality risk.",
-    "Case depth 1.5-2.5 mm verification may require destructive sample sectioning or supplier certificate agreement; inspection plan must be approved.",
-    "The 8-week lead time depends on bar stock availability, heat-treatment capacity, and grinder capacity.",
-    "If Nordwind requires customer-specific gauges, PPAP, first article report, or special packaging, additional cost and lead time may apply."
+    "Runout callout is ambiguous (datums A-B are the bearing seats, but the leader points at Ø40 m6). The grinding datum, fixture and inspection cost depend on the answer, and a wrong reading could add grinding time and tooling.",
+    "Title-block weight (~1.9 kg) conflicts with the dimension-based ~1.05 kg. Resolve before sending the quote, since it could raise material (~+0.8 kg bar) and turning time.",
+    "Spline cut sequence (before or after hardening), quality grade and measurement method are undefined. Cutting or finishing after hardening would add a hard-finishing step and raise cost.",
+    "Time estimates are weakly grounded: no reference gives setup or cycle minutes, and the 78 EUR/h implied-rate split is inferred. Low-confidence ops (threading, deburring, hardening, temper, checks, straightening, demagnetizing, inspection, packing) carry about 8.3 min/pc, roughly 11 EUR.",
+    "Overhead of 12% is well below the references' ~20%. If true overhead is nearer 20%, unit cost rises by about 4.4 EUR and the 22% margin shrinks to about 17% at the quoted prices.",
+    "Straightening a case-hardened zone risks cracking and scrap, and the cost of that scrap is not priced. The customer may require MPI, which is not included.",
+    "Tooling (5,500 EUR) is an unsupported placeholder. A dedicated inductor or special gauges could change it materially.",
+    "Material price volatility (42CrMo4 alloy surcharge) since the 2025-26 reference costs. A re-check is needed before sending.",
+    "Capacity: German grinding is the bottleneck and the 8-week first-batch date is unconfirmed. A Poland split changes cost and needs separate validation.",
+    "Drawing revision risk: only the PNG of Rev B was reviewed, not the PDF named in the e-mail. Unspecified M20x1.5 tolerance and Ra on Ø40 m6/shoulders/spline could add cost.",
+    "The prototype has no price history for this exact part. Nordwind predecessor PM-SH-2350 won at 58.9 EUR, and the customer may expect pricing near that level."
   ],
-  "quote_letter_draft": "Dear Mr. Keller,\n\nThank you for your RFQ 2026-0847 for gear shaft GS-4032 Rev. B for the NW-350 conveyor drive series.\n\nBased on the supplied requirements, we can offer the part in 42CrMo4 +QT with EN 10204 3.1 material certificate, induction hardened spline section 54-58 HRC, and ground Ø25 h6 bearing seats as follows:\n\n250 pcs initial order: EUR 98.69 per pc\n500 pcs order / annual quantity scenario: EUR 97.38 per pc\nTooling cost: EUR 0.00, assuming existing spline, thread, grinding, and inspection tooling can be used.\nLead time: first batch 8 weeks after order confirmation.\nPayment terms: 30 days net from invoice date.\n\nThe quotation assumes spline machining before induction hardening, no post-hardening spline grinding, standard protective oiling and packaging, and no customer-specific PPAP or special gauge requirement. Final release is subject to confirmation of the original GS-4032 Rev. B drawing, especially the runout control frame and the M20 x 1.5 thread detail.\n\nBest regards,\nPrecisionMotion GmbH"
+  "quote_letter_draft": "DRAFT - for engineering review and sign-off before release\n\nSubject: Quotation for RFQ 2026-0847 - Gear shaft GS-4032 Rev. B\n\nDear Mr. Keller,\n\nThank you for your inquiry. We are pleased to offer the gear shaft GS-4032 (Rev. B, 42CrMo4 +QT, with EN 10204 3.1 certificate) as follows:\n\n- 250 pcs (initial order): EUR 81.82 per piece\n- 500 pcs/year (follow-up volume): EUR 79.91 per piece\n- One-off tooling and gauges (spline ring gauge, runout fixture, induction inductor): EUR 5,500, to be confirmed once we have agreed the points below\n- First batch: 8 weeks after order, subject to clarification of the points below\n- Payment terms: [standard PrecisionMotion terms to be inserted]\n\nPrices are in EUR, ex works, excluding VAT and freight. They are based on the following assumptions:\n- Spline DIN 5480 W30 x 1.5 x 18 is cut before induction hardening (54-58 HRC, 1.5-2.5 mm case depth, 45 mm zone).\n- Bearing seats Ø25 h6 (Ra 0.4) and Ø40 m6 are ground in one setup, and the shaft is demagnetized after grinding.\n- Material is based on current bar prices and may be adjusted for alloy surcharges at order.\n\nTo finalize the offer, we would appreciate your confirmation of:\n1. Which surface the runout 0.02 A-B controls. The drawing's datums are the bearing seats themselves, and the callout points at the Ø40 m6.\n2. The title-block weight of ~1.9 kg, which does not match the dimensions (about 1.05 kg).\n3. Spline quality grade, inspection method, and whether it is cut before or after hardening.\n4. Tolerance class for the M20 x 1.5 thread, and roughness requirements for the Ø40 m6 surface.\n\nWe would also like to confirm that the PDF attachment matches Rev. B of the drawing.\n\nPlease let us know if you have any questions.\n\nBest regards,\n[Name]\nPrecisionMotion GmbH"
 }

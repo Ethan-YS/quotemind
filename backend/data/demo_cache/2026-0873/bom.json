@@ -1,0 +1,87 @@
+{
+  "bom_lines": [
+    {
+      "pos": 1,
+      "item": "Raw material: round bar, 42CrMo4 +QT (1.7225), cut to length",
+      "spec": "Ø40 mm bar, cut length approx. 170 mm (165 mm part + saw kerf and facing allowance), EN 10204 3.1 certificate",
+      "qty": 1,
+      "unit": "pc",
+      "est_unit_cost_eur": 9.8,
+      "basis": "PM-SH-2350 (material 9.2 EUR, same 165 mm length, Ø36 vs Ø38) scaled by gross weight (1.68 kg vs approx. 1.5 kg) gives approx. 10.2 EUR. PM-SH-1998 (2026 basis, 10.4 EUR for a larger Ø40 x 185 mm part) gives approx. 8.4 EUR at this weight. Blended to 9.8 EUR. Material price per kg should be re-checked against the current 42CrMo4 alloy surcharge."
+    },
+    {
+      "pos": 2,
+      "item": "Machining: saw cut, CNC turning (2 ops), centre holes DIN 332 D M6, M18x1.5 thread, spline hobbing (DIN 5480 W28x1.25x21), keyway milling 8 P9 x 4, edge breaks",
+      "spec": "Ø38 collar, Ø30, Ø25 seats rough-turned with grinding allowance, thread, spline, keyway; centre holes machined before heat treatment",
+      "qty": 1,
+      "unit": "pc",
+      "est_unit_cost_eur": 25.5,
+      "basis": "PM-SH-2350 (24.8 EUR, same 165 mm length, spline + keyway + M18x1.5, same routing) and PM-SH-1998 (26.9 EUR, 2026 basis). This part has a finer spline (21 teeth, m1.25) plus thread and keyway, so it is placed slightly above 2350. PM-SH-2214 (28.6 EUR) is a larger part and was used only as an upper bound."
+    },
+    {
+      "pos": 3,
+      "item": "Heat treatment: local induction hardening of the spline section",
+      "spec": "54-58 HRC, case depth 1.0-2.0 mm, spline section (40 mm) only; includes hardness and case-depth testing and straightening allowance",
+      "qty": 1,
+      "unit": "pc",
+      "est_unit_cost_eur": 6.8,
+      "basis": "PM-SH-2350 (6.6 EUR, identical 54-58 HRC induction route) and PM-SH-1998 (7.0 EUR). A small increment was added for the case-depth test on a shaft with a 0.02 runout requirement."
+    },
+    {
+      "pos": 4,
+      "item": "Cylindrical grinding between centres: 2x Ø25 h6 (Ra 0.4) and Ø30 m6, runout 0.02 A-B",
+      "spec": "Three ground diameters after hardening, one setup between centres, Ra 0.4 on seats",
+      "qty": 1,
+      "unit": "pc",
+      "est_unit_cost_eur": 9.4,
+      "basis": "PM-SH-2350 (8.3 EUR, 2x Ø22 h6) and PM-SH-1998 (9.1 EUR, 2x Ø25 h6). PM-SH-2214 (9.8 EUR) names grinding as the bottleneck. This part adds a third ground diameter (Ø30 m6) with a 0.02 runout, so it is placed above 2350 and 1998."
+    },
+    {
+      "pos": 5,
+      "item": "Demagnetizing and residual-magnetism check after grinding",
+      "spec": "Per drawing note; 100% of parts",
+      "qty": 1,
+      "unit": "pc",
+      "est_unit_cost_eur": 0.4,
+      "basis": "Engineering rule (no reference part has this step in its routing). About 1 minute of handling and checking at the shop rate."
+    },
+    {
+      "pos": 6,
+      "item": "Final inspection and material certificate 3.1 (EN 10204) handling",
+      "spec": "Dimensional check of ground seats, runout 0.02, spline and keyway, hardness; certificate with every delivery",
+      "qty": 1,
+      "unit": "lot-share per pc",
+      "est_unit_cost_eur": 0.3,
+      "basis": "Engineering rule. The 3.1 certificate handling per delivery is spread over the lot of 400 pcs; the routine final inspection step itself is carried by overhead as in PM-SH-2350 and PM-SH-1998."
+    },
+    {
+      "pos": 7,
+      "item": "Overhead (plant overhead, tooling wear, setup spread)",
+      "spec": "approx. 20% of direct cost, Germany plant",
+      "qty": 1,
+      "unit": "pc",
+      "est_unit_cost_eur": 10.4,
+      "basis": "PM-SH-2350 (10.0 EUR on 48.9 EUR direct = 20.4%) and PM-SH-1998 (10.4 EUR on 53.4 EUR direct = 19.5%). Applied at 20% to the direct lines 1-5 (51.9 EUR). Indicative total: approx. 62.6 EUR/pc at 400 pcs, in line with PM-SH-2350 (58.9 EUR, won, 2025) and PM-SH-1998 (63.8 EUR, won, 2026)."
+    }
+  ],
+  "raw_material": {
+    "spec": "42CrMo4 +QT (1.7225), round bar, EN 10204 3.1 certificate",
+    "stock_size": "Ø40 mm x approx. 170 mm cut length (smallest standard bar above the Ø38 collar)",
+    "gross_weight_kg": 1.68,
+    "net_weight_kg": 0.77,
+    "scrap_note": "Net volume approx. 98.7 cm3 from the stepped sections (Ø18x22, 2x Ø25x24, Ø30x41, Ø38x14, spline approx. Ø28x40) at 7.85 kg/dm3. Gross approx. 213.6 cm3 (Ø40 x 170 mm). Roughly 54% of the bar becomes chips (turning of the Ø38-to-Ø18 steps, kerf, facing). Chips are credited at scrap value, which is not included in the material price. Bar-end remnants on a multi-part bar length are not included."
+  },
+  "open_questions": [
+    "Cost basis: PM-SH-1433 (last costed 2021, cost_stale) and PM-SH-2466 (no actual cost, Poland) were not used for any cost. They were used only for geometry and routing confirmation (spline + keyway + induction + grinding). PM-SH-1876 and PM-SH-2087 were not used for cost lines: 1876 has no spline, and 2087 has an integral pinion with gear grinding.",
+    "Pinion shaft naming: the part is called a pinion shaft, but the drawing shows no gear teeth, only the spline. If an integral pinion is intended, hobbing and gear grinding would be added (PM-SH-2087 shows approx. +15 EUR machining and +5 EUR grinding on a larger part) and this estimate is invalid.",
+    "Spline quality class and inspection method (measurement over pins) are not given. A finish-ground spline after hardening, or a tighter class, would add cost. This estimate assumes hobbed or rolled spline with no flank finishing after induction hardening.",
+    "Sequence of hardening and grinding for the 0.02 runout: this estimate assumes spline hobbed, keyway milled, then induction hardening, then grinding of all three diameters in one setup between centres, as in PM-SH-2350. A straightening step after hardening is not priced separately. Confirm the plant can hold the 0.02 runout without it.",
+    "Keyway '8 P9 x 4': confirm that 4 is the depth, and obtain keyway length and position. They are needed to confirm the milling time and whether the keyway is milled before or after grinding. It is currently priced as in PM-SH-2350 (10 P9 keyway, same route).",
+    "M18x1.5 thread has no tolerance class: confirm cut or rolled. It is priced as a turned/cut thread as in PM-SH-2350 (same M18x1.5).",
+    "Hardened zone: confirm that the Ø25 seats, Ø30 section and Ø38 collar remain unhardened, as the drawing implies. Confirm that all e-mail omissions (Ra 0.4, Ø30 m6, DIN 332 D M6, case depth, demagnetizing) are in scope for the quote.",
+    "Runout 0.02 A-B is attached to the Ø30 m6 section on the drawing. Confirm this with the customer, because a different surface would change the grinding setup.",
+    "Quantity effect: the lines above are priced as a single basis (400 pcs). The 1,000 pcs price is not derivable from the references, which are at 200-500 pcs. A lot-size reduction on setup and overhead should be confirmed by planning, not assumed here.",
+    "Material price per kg: the 2026 alloy surcharge should be checked against the current supplier offer. PM-SH-1998 (2026) and PM-SH-2350 (2025) give different implied prices per kg (approx. 5.0 and 6.1 EUR/kg).",
+    "The e-mail refers to a PDF while a PNG of Rev. C was reviewed. Confirm the PDF matches Rev. C."
+  ]
+}

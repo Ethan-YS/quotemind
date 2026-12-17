@@ -1,0 +1,97 @@
+{
+  "part_name": "Pinion shaft",
+  "drawing_no": "PS-3105",
+  "revision": "C",
+  "customer": "Rottal Getriebebau GmbH",
+  "quantities": [
+    400,
+    1000
+  ],
+  "material": "42CrMo4 +QT (1.7225)",
+  "general_tolerances": "ISO 2768-mK",
+  "part_type": "gear_shaft",
+  "max_dia_mm": 38,
+  "length_mm": 165,
+  "features": [
+    {
+      "feature": "Threaded end stub",
+      "spec": "M18 x 1.5, 22 mm long (left end)",
+      "manufacturing_implication": "Turned step with a fine thread cut or rolled. The drawing gives no thread tolerance class. This end is supported on a DIN 332 centre hole."
+    },
+    {
+      "feature": "Bearing seat, left (datum A)",
+      "spec": "Ø25 h6, 24 mm long, ground, Ra 0.4",
+      "manufacturing_implication": "Cylindrical grinding is required for the h6 fit and Ra 0.4. It is a runout datum, so it must be ground between centres in the same setup as, or concentric to, the other datum and the Ø30 section."
+    },
+    {
+      "feature": "Keyed shaft section",
+      "spec": "Ø30 m6, 41 mm long, with keyway 8 P9 x 4; runout 0.02 A-B",
+      "manufacturing_implication": "Ground to m6, with the 0.02 total runout checked against the two Ø25 seats. The keyway is milled (or slotted) to a P9 width tolerance, and the sequence relative to grinding must be set. Keyway length and position are not dimensioned."
+    },
+    {
+      "feature": "Collar / shoulder",
+      "spec": "Ø38, 14 mm long, general tolerance ISO 2768-mK only",
+      "manufacturing_implication": "Turned only. This is the largest diameter and sets the minimum bar stock size."
+    },
+    {
+      "feature": "Involute spline",
+      "spec": "DIN 5480 W28 x 1.25 x 21 (module 1.25, 21 teeth), 40 mm long; induction hardened 54-58 HRC, case depth 1.0-2.0 mm",
+      "manufacturing_implication": "Hobbed or rolled, then locally induction hardened, which needs an inductor and a hardness and case-depth test. Heat-treat distortion must be controlled so the 0.02 runout and the ground seats can still be met. No spline tolerance class is given."
+    },
+    {
+      "feature": "Bearing seat, right (datum B)",
+      "spec": "Ø25 h6, 24 mm long, ground, Ra 0.4 (right end)",
+      "manufacturing_implication": "Same as the left seat. It sits next to the induction-hardened spline, so it is ground after hardening."
+    },
+    {
+      "feature": "Centre holes",
+      "spec": "DIN 332 - D M6, both ends",
+      "manufacturing_implication": "Needed as the turning and grinding datum between centres. They must be machined before heat treatment and grinding, and kept undamaged."
+    },
+    {
+      "feature": "Edge breaks",
+      "spec": "Undimensioned chamfers 1 x 45°, fillet radii R0.6 max",
+      "manufacturing_implication": "Tool nose radius and chamfer tooling must respect R0.6 max. Chamfers are applied at all unspecified edges."
+    },
+    {
+      "feature": "Demagnetizing",
+      "spec": "Demagnetize after grinding",
+      "manufacturing_implication": "An extra process step and residual-magnetism check after grinding. This is only needed because the part is ground on magnetic workholding."
+    }
+  ],
+  "critical_requirements": [
+    "Two bearing seats Ø25 h6, ground, Ra 0.4, serving as datums A and B",
+    "Runout 0.02 A-B, shown on the drawing against the Ø30 m6 section",
+    "Ø30 m6 shaft section with keyway 8 P9 x 4",
+    "Spline DIN 5480 W28 x 1.25 x 21 over 40 mm",
+    "Induction hardening of the spline section to 54-58 HRC with case depth 1.0-2.0 mm",
+    "Demagnetize after grinding",
+    "Material 42CrMo4 +QT (1.7225)",
+    "Material certificate 3.1 per EN 10204 with every delivery",
+    "General tolerances ISO 2768-mK"
+  ],
+  "field_confidence": {
+    "part_name": "high",
+    "drawing_no": "high",
+    "revision": "high",
+    "customer": "high",
+    "quantities": "high",
+    "material": "high",
+    "general_tolerances": "high",
+    "part_type": "high",
+    "max_dia_mm": "high",
+    "length_mm": "high",
+    "features": "medium",
+    "critical_requirements": "medium"
+  },
+  "review_flags": [
+    "The e-mail omits several drawing items: the Ø30 m6 section, DIN 332 D M6 centre holes, Ra 0.4 on the seats, the case depth 1.0-2.0 mm, and demagnetizing. The drawing (Rev. C) was used for these. Confirm all of them are in scope for the quote.",
+    "The e-mail gives runout 0.02 A-B without saying which surface. On the drawing the frame is attached to the Ø30 m6 section. Confirm this is the intended surface.",
+    "Hardening: the e-mail says 'approx. 55 HRC', while the drawing says 54-58 HRC, case depth 1.0-2.0 mm, spline section only. The drawing was used. Confirm the seats and the rest of the shaft stay unhardened. Also confirm the sequence of hardening and grinding needed to hold 0.02 runout.",
+    "The keyway callout '8 P9 x 4' does not say what the '4' is (probably depth). Keyway length and position are not dimensioned. Confirm both with the customer.",
+    "The spline designation DIN 5480 W28 x 1.25 x 21 has no tolerance or quality class and no inspection method (for example measurement over pins). It also does not say whether the flanks are finished after hardening. This affects the process choice and cost.",
+    "The M18 x 1.5 thread has no tolerance class on the drawing.",
+    "The part is called a pinion shaft, but no gear teeth are shown, only the spline. It was classed gear_shaft because of the spline. Confirm no pinion teeth are intended.",
+    "The drawing is a single view with no sections, so tooth form, keyway depth and thread run-out cannot be checked from it. The e-mail refers to a PDF, while a PNG was reviewed."
+  ]
+}

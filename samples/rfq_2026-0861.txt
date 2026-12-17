@@ -1,0 +1,33 @@
+From: k.leitner@almbach-packtechnik.at
+To: sales@precisionmotion.de
+Subject: RFQ 2026-0861 — Drive shaft DS-2290, 150 + 600 pcs/yr
+Date: Tue, 04 Aug 2026 10:32:00 +0200
+Attachments: DS-2290_RevA.pdf
+
+Dear Sir or Madam,
+
+we are sourcing a drive shaft for the main drive of our KM-420 cartoning
+machine and would like to invite you to quote. Please find the drawing
+attached (DS-2290, Rev. A).
+
+Key requirements:
+
+  - Quantity:       150 pcs initial order, approx. 600 pcs/year afterwards
+  - Material:       42CrMo4 +QT (1.7225), per drawing
+  - Critical:       bearing seats Ø30 h6, ground (Ra 0.4), runout 0.02 A-B
+                    as specified
+  - Surface:        spline DIN 5480 W35 x 2 x 16 induction hardened,
+                    54-58 HRC, case depth 1.5-2.5 mm
+  - Delivery:       first batch 7 weeks after order
+  - Certificates:   3.1 material certificate per EN 10204
+
+Please quote the unit price for both quantities, one-off tooling or fixture
+costs if any, and your payment and delivery terms (we normally buy DAP
+Wels). We need your offer by 14 August at the latest.
+
+Mit freundlichen Grüßen / Best regards,
+
+Ing. Katharina Leitner
+Purchasing
+Almbach Packtechnik GmbH
+Industriestraße 18, 4600 Wels, Austria

@@ -1,0 +1,191 @@
+{
+  "routing": [
+    {
+      "op": 10,
+      "operation": "Incoming material check (3.1 certificate) and saw cut Ø40 bar to approx. 170 mm",
+      "op_type": "incoming",
+      "workcenter": "Band saw",
+      "setup_min": 20,
+      "cycle_min_per_pc": 1.2,
+      "basis": "Saw cut is a routing step in every reference but none gives times. Cycle is an engineering estimate for Ø40 42CrMo4 +QT. Its cost sits inside the machining line (25.5 EUR) calibrated on PM-SH-2350 and PM-SH-1998. Lot-level 3.1 certificate check is carried by BOM pos. 6.",
+      "confidence": "medium"
+    },
+    {
+      "op": 20,
+      "operation": "Face both ends to 165 mm and machine DIN 332 D M6 centre holes at both ends",
+      "op_type": "centring",
+      "workcenter": "Facing and centring machine (or CNC lathe)",
+      "setup_min": 25,
+      "cycle_min_per_pc": 1.4,
+      "basis": "Same step as in all splined references, but no reference times. Estimate covers facing 2 x approx. 2.5 mm, centre drilling and tapping M6 on both ends. Centre holes are the turning and grinding datum, so they must be done before heat treatment.",
+      "confidence": "medium"
+    },
+    {
+      "op": 30,
+      "operation": "CNC turning op 1 (between centres / chuck and tailstock): rough and semi-finish left end (thread stub blank Ø18, Ø25 seat, Ø30 section, Ø38 collar) with grinding allowance on seats and Ø30, 1x45° chamfers, R0.6 max",
+      "op_type": "turning",
+      "workcenter": "CNC lathe",
+      "setup_min": 50,
+      "cycle_min_per_pc": 5.0,
+      "basis": "PM-SH-2350 (same 165 mm length, same 2-op turning route, machining 24.8 EUR) and PM-SH-1998 (26.9 EUR). This part has more steps (Ø38 to Ø18, roughly 54% of the bar becomes chips). Cycle time was back-calculated from the machining cost at an assumed rate of approx. 1.2-1.3 EUR/min; no reference gives actual minutes.",
+      "confidence": "medium"
+    },
+    {
+      "op": 40,
+      "operation": "CNC turning op 2 (reverse): spline blank (approx. Ø28 x 40), right Ø25 seat blank with grinding allowance, chamfers, edge breaks",
+      "op_type": "turning",
+      "workcenter": "CNC lathe",
+      "setup_min": 40,
+      "cycle_min_per_pc": 4.5,
+      "basis": "As op 30, cost-derived. Second clamping with soft jaws or driver on the Ø30 or Ø38 section is an assumption. Spline blank diameter is not given on the card and must be set from the spline data.",
+      "confidence": "medium"
+    },
+    {
+      "op": 50,
+      "operation": "Cut thread M18 x 1.5, 22 mm long, left end (before hardening)",
+      "op_type": "threading",
+      "workcenter": "CNC lathe",
+      "setup_min": 10,
+      "cycle_min_per_pc": 0.9,
+      "basis": "PM-SH-2350 has the same M18x1.5 and the thread is priced inside its machining cost. Separated here only because of the one-type-per-operation rule. Thread tolerance class is missing from the drawing, and cut versus rolled is not decided, so the time is only an estimate.",
+      "confidence": "medium"
+    },
+    {
+      "op": 60,
+      "operation": "Hob spline DIN 5480 W28 x 1.25 x 21, 40 mm long (before hardening, no flank finishing after hardening)",
+      "op_type": "spline_cutting",
+      "workcenter": "Hobbing machine",
+      "setup_min": 60,
+      "cycle_min_per_pc": 3.6,
+      "basis": "PM-SH-2350 (W26x1.5x16) and PM-SH-1998 (W28x1.5x16) hob the spline in the same route. This spline is finer, with 21 teeth at m1.25, so more teeth are cut per part and the cycle is placed above the references. No actual hobbing minutes are on record. Spline tolerance class, flank finishing and rolling versus hobbing are open, which could move this up.",
+      "confidence": "medium"
+    },
+    {
+      "op": 70,
+      "operation": "Mill keyway 8 P9 x 4 on Ø30 section (before hardening)",
+      "op_type": "milling",
+      "workcenter": "Milling machine (keyway / horizontal)",
+      "setup_min": 30,
+      "cycle_min_per_pc": 1.8,
+      "basis": "PM-SH-2350 (10 P9) and PM-SH-1433 (8 P9, geometry only, cost stale). The keyway width is the same class as in 1433, so 1433 was used only as a geometry check. Keyway length and position are not dimensioned, so the milling time is a guess. P9 width may need a finishing pass or a slot cutter.",
+      "confidence": "low"
+    },
+    {
+      "op": 80,
+      "operation": "Deburr keyway, spline ends and unspecified edges (1x45° breaks)",
+      "op_type": "deburring",
+      "workcenter": "Deburring bench / brushing station",
+      "setup_min": 5,
+      "cycle_min_per_pc": 0.8,
+      "basis": "Engineering estimate. The references do not list deburring as a separate step, so it is assumed to sit inside their machining cost. Included here so the sharp edges of the spline and keyway are removed before hardening.",
+      "confidence": "medium"
+    },
+    {
+      "op": 90,
+      "operation": "Local induction hardening of spline section (40 mm) to 54-58 HRC, case depth 1.0-2.0 mm",
+      "op_type": "heat_treatment",
+      "workcenter": "Induction hardening unit",
+      "setup_min": 90,
+      "cycle_min_per_pc": 1.5,
+      "basis": "PM-SH-2350 (6.6 EUR, identical 54-58 HRC induction route) and PM-SH-1998 (7.0 EUR). BOM pos. 3 (6.8 EUR) is a total for hardening, testing and straightening allowance, so the sub-times in ops 90-120 were split from that cost. Inductor for a W28 m1.25 spline is not proven on any reference.",
+      "confidence": "medium"
+    },
+    {
+      "op": 100,
+      "operation": "Tempering / stress relief after induction hardening (low temperature, batch)",
+      "op_type": "stress_relief",
+      "workcenter": "Tempering furnace (batch)",
+      "setup_min": 20,
+      "cycle_min_per_pc": 0.6,
+      "basis": "Not listed in any reference routing, so the references give no time. It is normally done after induction hardening, and the cost is assumed to be inside the BOM heat-treatment line (6.8 EUR). Per-piece time is a batch share (several hours in the furnace, large load). Confirm whether the plant tempers in-line or in a furnace.",
+      "confidence": "low"
+    },
+    {
+      "op": 110,
+      "operation": "Hardness and case-depth check (first-off, periodic sampling, spline section)",
+      "op_type": "in_process_inspection",
+      "workcenter": "Hardness test / metallography lab",
+      "setup_min": 30,
+      "cycle_min_per_pc": 0.5,
+      "basis": "BOM pos. 3 states the test is included in the heat-treatment cost, with a small increment for case depth. Per-piece time is an average over the lot (first-off section plus sampling). The 400 versus 1,000 pcs sampling plan is not defined.",
+      "confidence": "medium"
+    },
+    {
+      "op": 120,
+      "operation": "Runout check after hardening and straighten if needed (between centres, dial indicator)",
+      "op_type": "straightening",
+      "workcenter": "Straightening press with runout stand",
+      "setup_min": 15,
+      "cycle_min_per_pc": 1.2,
+      "basis": "No reference routing has this step, and the BOM says straightening is not priced separately but is in the 'straightening allowance'. 100% runout check is assumed and an unknown share of parts needs straightening. If most parts need it, this time and cost will be higher.",
+      "confidence": "low"
+    },
+    {
+      "op": 130,
+      "operation": "Cylindrical grinding between centres, one setup: 2x Ø25 h6 (Ra 0.4) and Ø30 m6, runout 0.02 A-B",
+      "op_type": "grinding",
+      "workcenter": "Cylindrical grinder (between centres, CNC)",
+      "setup_min": 75,
+      "cycle_min_per_pc": 7.5,
+      "basis": "PM-SH-2350 (8.3 EUR, 2x Ø22 h6), PM-SH-1998 (9.1 EUR, 2x Ø25 h6), PM-SH-2214 (9.8 EUR, grinding is the bottleneck). This part adds a third ground diameter and the 0.02 runout, so it is placed at 9.4 EUR. Time is derived from the cost, not from a recorded grinding time. Rough and finish grinding with a truing of the wheel for three diameters is assumed in one clamping.",
+      "confidence": "medium"
+    },
+    {
+      "op": 140,
+      "operation": "Demagnetize after grinding and check residual magnetism (100%)",
+      "op_type": "demagnetizing",
+      "workcenter": "Demagnetizing coil / cleaning station",
+      "setup_min": 5,
+      "cycle_min_per_pc": 0.4,
+      "basis": "Engineering rule only, no reference has this step. Note: BOM pos. 5 says approx. 1 min at the shop rate costs 0.4 EUR, which implies 24 EUR/h, far below the approx. 75 EUR/h implied by the machining and grinding lines. The time here (0.4 min) matches the 0.4 EUR at the higher rate. Rate needs checking.",
+      "confidence": "low"
+    },
+    {
+      "op": 150,
+      "operation": "Final inspection: seat diameters, runout 0.02 A-B, spline (over pins), keyway, hardness records, certificate 3.1 handling",
+      "op_type": "inspection",
+      "workcenter": "Measuring room / CMM and runout stand",
+      "setup_min": 15,
+      "cycle_min_per_pc": 1.8,
+      "basis": "PM-SH-2350 and PM-SH-1998 carry final inspection in overhead, so their cost gives no time. Time is an engineering estimate for 100% check of the critical features and sampling of the spline. Inspection method for the spline is not defined by the drawing.",
+      "confidence": "medium"
+    },
+    {
+      "op": 160,
+      "operation": "Preservation (oil) and packing",
+      "op_type": "packing",
+      "workcenter": "Packing station",
+      "setup_min": 5,
+      "cycle_min_per_pc": 0.5,
+      "basis": "Not in any reference routing or in the BOM. Estimate only. Customer packing requirements are not stated.",
+      "confidence": "low"
+    }
+  ],
+  "recommended_plant": {
+    "plant": "Germany",
+    "why": "The two cost-transferable splined references that match this route (PM-SH-2350 and PM-SH-1998, both won) were produced in Germany, and 1998 is the freshest 2026 basis. The Poland plant has no costed splined shaft: PM-SH-1876 has no spline and PM-SH-2466 has no actual cost. The 0.02 runout, a hardened spline and three ground diameters put the risk on grinding and distortion control, where Germany has proven data. Poland has spare grinding capacity and could be considered for the 1,000 pcs option after a German first lot, but this cannot be shown from the data."
+  },
+  "critical_ops_notes": [
+    "Grinding (op 130) is the likely bottleneck, as in PM-SH-2214: three diameters (2x Ø25 h6 Ra 0.4, Ø30 m6) with 0.02 runout must be ground in one setup between centres after hardening. Centre holes must be undamaged by hardening and handling, and may need re-cleaning or lapping before grinding.",
+    "Hardening distortion: induction hardening of only 40 mm on a 165 mm shaft with 0.02 runout after grinding. The grinding allowance must cover the distortion. A straightening step is not priced separately in the BOM and is shown here as a low-confidence op 120. The plant must confirm it can hold the runout without it.",
+    "Case depth 1.0-2.0 mm on a W28 x 1.25 spline: the tooth height of a m1.25 spline is of the order of 2 mm, so the case may run through the whole tooth (very hard, brittle teeth). An inductor trial and frequency setting are needed before quoting a fixed price. No reference has this fine a spline.",
+    "Sequence assumed: turn, thread, hob, keyway, deburr, harden, temper, test, straighten, grind, demagnetize, inspect. The keyway is milled before grinding, so the Ø30 m6 grinding is an interrupted cut. This is normal but needs care with Ra and m6 near the keyway.",
+    "Demagnetizing is needed because the part is ground on magnetic workholding. No reference routing has this step, so it has no calibration.",
+    "Costs are calibrated on the references: machining 25.5 EUR, hardening 6.8 EUR, grinding 9.4 EUR per BOM. The references give cost, not minutes, so all times were back-calculated at an assumed rate of approx. 1.2-1.3 EUR/min (approx. 75 EUR/h). The actual shop rates were not given and should be checked.",
+    "Setup times are for the 400 pcs lot. The references are at 200-500 pcs, so the effect at 1,000 pcs (setup spread, tool wear) cannot be derived from them.",
+    "Weakest grounded operations: keyway milling (length and position unknown), tempering, straightening, demagnetizing and packing (no reference), and the hobbing time for the finer spline (21 teeth)."
+  ],
+  "open_questions": [
+    "Which surface does runout 0.02 A-B refer to? The drawing attaches it to the Ø30 m6 section. A different surface would change the grinding setup.",
+    "Keyway 8 P9 x 4: is 4 the depth? What are the keyway length and position? These drive the milling time (op 70).",
+    "Spline DIN 5480 W28 x 1.25 x 21: what are the tolerance class and the inspection method (measurement over pins)? Are flanks finished after hardening? This estimate assumes no flank finishing.",
+    "Thread M18 x 1.5: what is the tolerance class, and is it cut or rolled?",
+    "Is the hardened zone only the 40 mm spline? Confirm the seats, Ø30 and collar stay unhardened, and confirm the case depth 1.0-2.0 mm is achievable on a m1.25 tooth.",
+    "Does the plant temper after induction hardening, and what share of parts needs straightening? Neither is shown in the reference routings.",
+    "Is magnetic particle (crack) inspection required after grinding? It is not on the drawing and is not in the routing. If added, it must come before demagnetizing.",
+    "Is 'pinion shaft' meant to have gear teeth? The drawing shows none. If teeth are intended, hobbing and gear grinding are added and this routing is invalid.",
+    "Do the shop rates match the approx. 1.2-1.3 EUR/min implied here? The BOM demagnetizing line implies a much lower rate.",
+    "Quantity: the 1,000 pcs routing cannot be derived from the references (200-500 pcs). Planning should confirm setup spread and any change in hardening or grinding batch sizes.",
+    "Packing and preservation requirements of the customer are not stated. The e-mail refers to a PDF, while a PNG of Rev. C was reviewed. Confirm the PDF matches Rev. C."
+  ]
+}

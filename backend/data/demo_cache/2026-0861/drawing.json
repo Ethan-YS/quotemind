@@ -1,0 +1,88 @@
+{
+  "part_name": "Drive shaft KM-420 cartoner main drive",
+  "drawing_no": "DS-2290",
+  "revision": "A",
+  "customer": "Almbach Packtechnik GmbH",
+  "quantities": [
+    150,
+    600
+  ],
+  "material": "42CrMo4 +QT (1.7225)",
+  "general_tolerances": "ISO 2768-mK",
+  "part_type": "gear_shaft",
+  "max_dia_mm": 45,
+  "length_mm": 220,
+  "features": [
+    {
+      "feature": "Bearing seat 1 (left end, datum A)",
+      "spec": "Ø30 h6, ground, Ra 0.4, length 28 mm",
+      "manufacturing_implication": "Cylindrical grinding to h6 after heat treatment; datum feature A for the runout callout"
+    },
+    {
+      "feature": "Spline section",
+      "spec": "DIN 5480 W35 x 2 x 16, length 50 mm, induction hardened 54-58 HRC, case depth 1.5-2.5 mm",
+      "manufacturing_implication": "Spline cutting (hobbing or rolling) before induction hardening; hardness and case-depth verification; check distortion after hardening"
+    },
+    {
+      "feature": "Shoulder",
+      "spec": "Ø45, length 20 mm",
+      "manufacturing_implication": "Turned collar (largest diameter, defines bar stock size); undimensioned chamfers 1 x 45°, fillet radii R0.6 max"
+    },
+    {
+      "feature": "Keyed shaft section",
+      "spec": "Ø36 m6, length 62 mm, keyway 10 P9 x 5, runout 0.02 to A-B",
+      "manufacturing_implication": "Fine turning or grinding to m6; keyway milling; runout control relative to the A-B bearing datum axis"
+    },
+    {
+      "feature": "Bearing seat 2 (datum B)",
+      "spec": "Ø30 h6, ground, Ra 0.4, length 28 mm",
+      "manufacturing_implication": "Cylindrical grinding to h6; datum feature B; both seats ground in one setup between centres to hold coaxiality"
+    },
+    {
+      "feature": "Threaded end",
+      "spec": "M24 x 1.5, length 32 mm",
+      "manufacturing_implication": "Thread turning or rolling; thread length is the 32 mm end section"
+    },
+    {
+      "feature": "Centre holes",
+      "spec": "DIN 332 - D M8, both ends",
+      "manufacturing_implication": "Needed for turning and grinding between centres"
+    },
+    {
+      "feature": "Demagnetization",
+      "spec": "Demagnetize after grinding",
+      "manufacturing_implication": "Demagnetizing step after grinding and before final inspection"
+    }
+  ],
+  "critical_requirements": [
+    "Bearing seats Ø30 h6, ground, Ra 0.4 (both)",
+    "Runout 0.02 relative to datums A-B, applied to the Ø36 m6 section",
+    "Spline DIN 5480 W35 x 2 x 16 induction hardened 54-58 HRC, case depth 1.5-2.5 mm",
+    "Ø36 m6 fit with keyway 10 P9 x 5",
+    "Material certificate 3.1 per EN 10204 (42CrMo4 +QT, 1.7225)",
+    "Demagnetize after grinding"
+  ],
+  "field_confidence": {
+    "part_name": "high",
+    "drawing_no": "high",
+    "revision": "high",
+    "customer": "high",
+    "quantities": "high",
+    "material": "high",
+    "general_tolerances": "high",
+    "part_type": "high",
+    "max_dia_mm": "high",
+    "length_mm": "high",
+    "features": "medium",
+    "critical_requirements": "high"
+  },
+  "review_flags": [
+    "E-mail says the runout is 0.02 A-B on the bearing seats; the drawing applies the 0.02 A-B runout callout to the Ø36 m6 section. Confirm which surface it controls.",
+    "E-mail lists the spline hardening under 'Surface'; the drawing treats it as note 1 (induction harden spline section). No conflict, but confirm hardening is limited to the spline.",
+    "Ø36 m6 section is not mentioned in the e-mail; it carries a keyway and the runout tolerance and should be included in the quote scope.",
+    "Spline end diameters (major/minor) are not dimensioned on the drawing beyond the DIN 5480 designation; verify the spline data.",
+    "Ra values for surfaces other than the bearing seats are not specified.",
+    "Drawing weight ~1.5 kg is approximate; not used for the extraction.",
+    "Customer requested the quote by 14 August; first batch delivery is 7 weeks after order. Check capacity against the delivery date."
+  ]
+}

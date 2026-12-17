@@ -1,0 +1,31 @@
+From: j.aigner@rottal-getriebebau.de
+To: sales@precisionmotion.de
+Subject: RFQ 2026-0873 — Pinion shaft PS-3105, 400 + 1000 pcs/yr
+Date: Fri, 07 Aug 2026 16:41:00 +0200
+Attachments: PS-3105_RevC.pdf
+
+Hello,
+
+our current supplier for the pinion shaft PS-3105 cannot cover the volume
+we need from Q4 onwards, so we are looking for a second source. The part
+goes into our AG-140 PTO gearbox. Drawing is attached, Rev. C is the valid
+revision.
+
+In short: 42CrMo4 +QT, Ø38 x 165, two bearing seats Ø25 h6 ground, runout
+0.02 A-B, spline DIN 5480 W28 x 1.25 x 21 over 40 mm, induction hardened
+to approx. 55 HRC, keyway 8 P9, thread M18 x 1.5. General tolerances are
+ISO 2768 - mK. We need a 3.1 certificate per EN 10204 with every delivery.
+
+Quantities: 400 pcs for the first order, afterwards approx. 1000 pcs per
+year in call-offs. We would need the first batch 9 weeks after order.
+
+Please send unit prices for both quantities, tooling costs if applicable,
+and your payment terms. An offer by Friday 21 August would be good, I am
+out of the office the week after.
+
+Mit freundlichen Grüßen / Best regards,
+
+Johannes Aigner
+Einkauf / Purchasing
+Rottal Getriebebau GmbH
+Gewerbering 7, 84347 Pfarrkirchen

@@ -1,0 +1,15 @@
+{
+  "rfq_id": "2026-0861",
+  "backend": "claude-cli",
+  "model": "claude-cli \u00b7 claude-sonnet-5-5",
+  "generated_on": "2026-12-17",
+  "reference_set": [
+    "PM-SH-2466",
+    "PM-SH-2214",
+    "PM-SH-1998",
+    "PM-SH-1433",
+    "PM-SH-2087",
+    "PM-SH-2350",
+    "PM-SH-1876"
+  ]
+}

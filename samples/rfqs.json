@@ -1,0 +1,5 @@
+[
+  {"id": "2026-0847", "rfq_file": "rfq_email.txt", "drawing_png": "GS-4032_RevB.png", "drawing_svg": "GS-4032_RevB.svg", "drawing_no": "GS-4032", "revision": "B", "customer": "Nordwind Antriebstechnik GmbH", "title": "Gear shaft, NW-350 conveyor drive"},
+  {"id": "2026-0861", "rfq_file": "rfq_2026-0861.txt", "drawing_png": "DS-2290_RevA.png", "drawing_svg": "DS-2290_RevA.svg", "drawing_no": "DS-2290", "revision": "A", "customer": "Almbach Packtechnik GmbH", "title": "Drive shaft, KM-420 cartoner main drive"},
+  {"id": "2026-0873", "rfq_file": "rfq_2026-0873.txt", "drawing_png": "PS-3105_RevC.png", "drawing_svg": "PS-3105_RevC.svg", "drawing_no": "PS-3105", "revision": "C", "customer": "Rottal Getriebebau GmbH", "title": "Pinion shaft, AG-140 PTO gearbox"}
+]

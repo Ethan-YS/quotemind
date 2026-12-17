@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuoteMind — Feedback loops &amp; pilot scoreboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ee; --paper-2:#efece2; --ink:#191813; --line:#b9b3a0; --line-soft:#d8d3c4;
+  --blue:#1e50b3; --blue-soft:#e8edf8; --red:#a92419; --red-soft:#f8ebe8;
+  --green:#2f6b3a; --amber:#9a6b0a;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Archivo','PingFang SC','Hiragino Sans GB',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#dedacd;scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  max-width:1240px;margin:18px auto;border:2px solid var(--ink);
+  box-shadow:0 2px 0 var(--ink), 8px 10px 0 rgba(25,24,19,.12);
+  min-height:calc(100vh - 36px);display:flex;flex-direction:column;
+  background-image:radial-gradient(rgba(25,24,19,.028) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+/* ============ title block header (same as the workbench) ============ */
+header{display:grid;grid-template-columns:1fr auto auto auto;border-bottom:2px solid var(--ink)}
+header>div{padding:14px 18px;border-right:1px solid var(--ink)}
+header>div:last-child{border-right:none}
+.brand h1{font-weight:800;font-size:26px;letter-spacing:.5px;font-stretch:80%;text-transform:uppercase}
+.brand h1 span{color:var(--blue)}
+.brand p{font-family:var(--mono);font-size:11px;color:#5b5748;margin-top:2px}
+.tb-label{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:#7a7562;display:block}
+.tb-value{font-family:var(--mono);font-size:14px;font-weight:600;margin-top:4px;white-space:nowrap}
+#modeBadge .tb-value{color:var(--red)}
+#modeBadge .tb-value.live{color:var(--green)}
+#reviewerIn{font-family:var(--mono);font-size:14px;font-weight:600;border:none;border-bottom:1px dashed var(--line);
+  background:none;width:150px;padding:0 2px 1px;color:var(--ink)}
+#reviewerIn:focus{outline:none;border-bottom-color:var(--blue)}
+#reviewerIn.need{border-bottom:1.5px solid var(--red);background:var(--red-soft)}
+#reviewerIn::placeholder{color:#b3aa96;font-weight:400}
+.nav-link{font-family:var(--mono);color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);white-space:nowrap}
+/* section strip */
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding:7px 18px;background:var(--paper-2)}
+.legend b{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7562;font-weight:500}
+.legend a{font-family:var(--mono);font-size:11px;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line)}
+.legend a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.legend .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.lang-btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  background:none;border:1.5px solid var(--ink);padding:3px 10px;cursor:pointer;color:var(--ink)}
+.lang-btn:hover{background:var(--ink);color:var(--paper)}
+.lang-btn b{font-weight:600;color:inherit;font-size:10.5px;text-transform:none;letter-spacing:.08em}
+/* ============ layout ============ */
+main{padding:26px 30px 44px;flex:1;min-width:0}
+section{margin-bottom:34px;scroll-margin-top:12px}
+section:last-child{margin-bottom:0}
+.stage-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px;flex-wrap:wrap}
+.stage-head h2{font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-stretch:85%}
+.stage-head .mono{font-family:var(--mono);font-size:11px;color:#7a7562}
+.stage-desc{font-size:13px;color:#4c483a;margin-bottom:16px;max-width:128ch;line-height:1.5}
+.panel{border:1.5px solid var(--ink);background:#fffdf8;margin-bottom:18px;min-width:0}
+.panel-cap{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 12px;border-bottom:1px solid var(--line-soft);color:#5b5748;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-cap span:last-child{text-align:right}
+.panel-body{padding:14px 16px}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#7a7562;
+   text-align:left;padding:6px 10px;border-bottom:1.5px solid var(--ink);font-weight:500;vertical-align:bottom}
+td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th.num{text-align:right}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+td.mono{font-family:var(--mono);font-size:12px}
+.mono{font-family:var(--mono)}
+.muted{color:#7a7562}
+.neg{color:var(--red)}
+.pos{color:var(--green)}
+.src-note{font-family:var(--mono);font-size:10px;color:#7a7562;line-height:1.65;max-width:118ch}
+.src-note + .src-note{margin-top:4px}
+.chip{font-family:var(--mono);font-size:9px;letter-spacing:.08em;border:1px solid;padding:1px 5px;border-radius:2px;white-space:nowrap;text-transform:uppercase;display:inline-block;line-height:1.5}
+.chip.high,.chip.ok{color:var(--green);border-color:var(--green)}
+.chip.medium,.chip.warn{color:var(--amber);border-color:var(--amber)}
+.chip.low,.chip.bad{color:var(--red);border-color:var(--red)}
+.chip.off{color:#7a7562;border-color:var(--line)}
+.chip.scope{color:var(--ink);border-color:var(--line);text-transform:none;letter-spacing:.02em;font-size:10px;margin:0 4px 3px 0}
+.flag-box{border:1.5px dashed var(--red);background:var(--red-soft);padding:12px 16px;margin-bottom:18px}
+.flag-box .panel-cap{border:none;padding:0 0 6px;color:var(--red)}
+.flag-box li{font-size:12.5px;margin-left:18px;padding:2px 0;color:#6b1710}
+.flag-box.inline{margin:10px 0 0;padding:8px 12px;font-size:12px;color:#6b1710}
+.stamp-btn{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:8px 16px;cursor:pointer;
+  transition:transform .08s, background .2s}
+.stamp-btn:hover{background:var(--blue);border-color:var(--blue)}
+.stamp-btn:active{transform:scale(.96)}
+.stamp-btn:disabled{opacity:.4;cursor:not-allowed;background:var(--ink);border-color:var(--ink)}
+.act-btn{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line);background:none;
+  padding:2px 7px;cursor:pointer;color:#5b5748;white-space:nowrap}
+.act-btn:hover{border-color:var(--red);color:var(--red)}
+.act-btn.neutral:hover{border-color:var(--blue);color:var(--blue)}
+.in{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:#fff;padding:4px 7px;color:var(--ink);min-width:0}
+.in.draft{color:var(--blue)}
+.in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}
+.in:disabled{background:var(--paper-2);color:#7a7562}
+.in.w-num{width:84px;text-align:right}
+.in.w-wide{width:100%}
+.lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#7a7562;display:block;margin-bottom:3px}
+label.ck{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;padding:2px 0;cursor:pointer}
+label.ck input{margin-top:2px;accent-color:var(--ink)}
+label.ck.dis{color:#7a7562;cursor:default}
+/* provenance */
+.prov{display:grid;grid-template-columns:repeat(6,auto);gap:10px 28px;justify-content:start;font-family:var(--mono);font-size:11px;margin-bottom:12px}
+.prov .k{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#7a7562}
+.prov .v{font-size:13px;font-weight:600;margin-top:2px}
+.prov-claim{font-size:13.5px;line-height:1.5;border-left:3px solid var(--amber);padding:2px 0 2px 12px;max-width:128ch}
+.empty{font-family:var(--mono);font-size:11px;color:#7a7562;padding:4px 0;line-height:1.6}
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{border:1.5px solid var(--ink);background:#fffdf8;padding:12px 14px;display:flex;flex-direction:column;min-width:0}
+.kpi .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#5b5748;line-height:1.45;min-height:2.9em}
+.kpi .v{font-size:32px;font-weight:800;font-stretch:85%;margin:4px 0 6px;line-height:1.05;white-space:nowrap}
+.kpi .v small{font-size:13px;font-weight:500;color:#4c483a}
+.kpi .v.ok{color:var(--green)} .kpi .v.bad{color:var(--red)} .kpi .v.none{color:#a9a390}
+.kpi .s{font-family:var(--mono);font-size:10.5px;color:#4c483a;line-height:1.6;flex:1}
+.kpi .n{font-family:var(--mono);font-size:10.5px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink)}
+/* per-quote table */
+.qt{min-width:1100px;font-size:12px}
+.qt th,.qt td{padding:6px 5px}
+.qt th:first-child,.qt td:first-child{padding-left:10px}
+.qt th:last-child,.qt td:last-child{padding-right:10px}
+.qt th{white-space:normal;line-height:1.35;font-size:9px;letter-spacing:.05em}
+.qt td.nw{white-space:nowrap}
+.qt th.grp{text-align:center;border-bottom:1px solid var(--line);color:#5b5748}
+.qt .sep{border-left:1px solid var(--line-soft)}
+.qt tr.open td{color:#a09a86;background:var(--paper-2)}
+.qt tr.sum td{border-top:1.5px solid var(--ink);font-weight:600;background:var(--paper-2)}
+.qt td small{font-size:9.5px;color:#7a7562;font-weight:400;margin-left:3px}
+/* charts */
+.charts{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.charts .panel{margin-bottom:18px}
+.ch-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:10px;color:#4c483a;margin-bottom:8px}
+.ch-legend em{font-style:normal;display:flex;align-items:center;gap:5px}
+.ch-legend i{width:10px;height:10px;display:inline-block}
+.ch-legend i.ref{width:16px;height:0;border-top:1.5px dashed var(--ink)}
+svg.chart{display:block;width:100%}
+svg.chart text{font-family:var(--mono);font-size:10.5px;fill:var(--ink)}
+svg.chart .ax{fill:#7a7562;font-size:9.5px}
+svg.chart .tot{font-weight:600;font-size:11px}
+svg.chart .seg{font-size:9.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plain-list{list-style:none;font-size:12.5px}
+.plain-list li{padding:6px 0;border-bottom:1px solid var(--line-soft);display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+.plain-list li:last-child{border-bottom:none}
+.plain-list .r{font-family:var(--mono);font-size:11px;color:#4c483a;white-space:nowrap;text-align:right}
+/* loop B cards */
+.cand{border:1.5px solid var(--ink);background:#fffdf8;margin-bottom:18px}
+.cand.emerging{border-style:dashed}
+.cand-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line-soft)}
+.cand-head h3{font-size:15px;font-weight:700}
+.cand-head .fam{font-family:var(--mono);font-size:11px;color:#4c483a}
+.cand-head .sup{font-family:var(--mono);font-size:11px;margin-left:auto;text-align:right}
+.cand-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:0}
+.cand-grid>div{padding:12px 14px;min-width:0}
+.cand-grid>div+div{border-left:1px solid var(--line-soft)}
+.tpl{display:grid;grid-template-columns:1fr 1fr 92px 92px;gap:8px 10px;margin-bottom:12px}
+.tpl .full{grid-column:1/-1}
+.cand-foot{padding:12px 14px;border-top:1px solid var(--line-soft);display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.cand .bt{font-size:12.5px;line-height:1.55}
+.cand-foot .bt{font-family:var(--mono);font-size:10.5px;color:#7a7562;line-height:1.6;max-width:86ch;flex:1;min-width:260px}
+.bt-warn{font-family:var(--mono);font-size:10.5px;color:var(--amber);margin-top:6px;line-height:1.6}
+.bt-warn.red{color:var(--red)}
+.bt-stale{color:#a9a390;transition:color .15s}
+.fixed-note{font-family:var(--mono);font-size:11px;line-height:1.65;border-left:3px solid var(--ink);padding:2px 0 2px 12px;color:#4c483a;max-width:100ch}
+tr.struck td{color:#8d8773}
+tr.struck td.strike{text-decoration:line-through;text-decoration-color:var(--red)}
+td.hot{background:var(--red-soft);color:#6b1710;font-weight:600}
+.revoke-row{display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap}
+/* loop C */
+.oc{display:grid;grid-template-columns:236px 1fr;border-bottom:1px solid var(--line-soft)}
+.oc:last-child{border-bottom:none}
+.oc>div{padding:12px 14px;min-width:0}
+.oc>div+div{border-left:1px solid var(--line-soft)}
+.oc .qid{font-family:var(--mono);font-size:14px;font-weight:600}
+.oc .meta{font-family:var(--mono);font-size:10.5px;color:#4c483a;line-height:1.7;margin-top:4px}
+.oc-form{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-start}
+.oc-form .grp{min-width:0}
+.radios{display:flex;gap:14px;font-size:12.5px;padding-top:3px}
+.radios label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.radios input{accent-color:var(--ink)}
+.costs{display:grid;grid-template-columns:repeat(5,minmax(84px,1fr));gap:6px 8px}
+.costs .est{font-family:var(--mono);font-size:9.5px;color:#7a7562;margin-top:3px;line-height:1.5}
+.costs .est b{color:#4c483a;font-weight:500;display:block}
+.oc-table{max-width:560px}
+.oc-table td,.oc-table th{padding:4px 10px}
+.oc-table tr.tot td{border-top:1.5px solid var(--ink);font-weight:600}
+.oc-line{font-size:12.5px;margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+footer{border-top:2px solid var(--ink);padding:10px 18px;display:flex;justify-content:space-between;gap:12px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:#7a7562;text-transform:uppercase}
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(6,1fr)}
+  .kpi{grid-column:span 2}
+  .kpi:nth-child(n+4){grid-column:span 3}
+  .kpi .k{min-height:0}
+  .prov{grid-template-columns:repeat(3,auto)}
+}
+@media (max-width:900px){
+  header{grid-template-columns:1fr 1fr}
+  header>div{border-bottom:1px solid var(--ink)}
+  header>div:nth-child(2n){border-right:none}
+  header>div:nth-last-child(-n+2){border-bottom:none}
+  main{padding:20px 16px 36px}
+  .charts,.two,.cand-grid{grid-template-columns:1fr}
+  .cand-grid>div+div{border-left:none;border-top:1px solid var(--line-soft)}
+  .oc{grid-template-columns:1fr}
+  .oc>div+div{border-left:none;padding-top:0}
+  .tpl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .kpi,.kpi:nth-child(n+4){grid-column:span 6}
+  .prov{grid-template-columns:repeat(2,auto)}
+  .costs{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Quote<span>Mind</span></h1>
+    <p id="tagline">Feedback loops &amp; pilot scoreboard</p>
+  </div>
+  <div><span class="tb-label" data-i18n="tb_wb">Workbench</span><div class="tb-value"><a class="nav-link" href="/" data-i18n="wb_link">← RFQ review</a></div></div>
+  <div><label class="tb-label" for="reviewerIn" data-i18n="who_lab">Reviewer</label><div class="tb-value"><input id="reviewerIn" maxlength="40" autocomplete="off"></div></div>
+  <div id="modeBadge"><span class="tb-label" data-i18n="tb_mode">Mode</span><div class="tb-value">…</div></div>
+</header>
+
+<div class="legend">
+  <b data-i18n="nav_lab">Sections</b>
+  <a href="#prov" data-i18n="nav_prov">Provenance</a>
+  <a href="#board" data-i18n="nav_board">Scoreboard</a>
+  <a href="#loopB" data-i18n="nav_b">Loop B · rules</a>
+  <a href="#loopA" data-i18n="nav_a">Loop A · notes</a>
+  <a href="#loopC" data-i18n="nav_c">Loop C · outcomes</a>
+  <div class="right">
+    <button class="act-btn neutral" id="reloadBtn" data-i18n="reload">Reload data</button>
+    <button class="lang-btn" id="langBtn" title="切换到中文界面"><b>EN</b> / 中</button>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  <span data-i18n="footer_l">PrecisionMotion GmbH — quotation engineering</span>
+  <span>QuoteMind prototype · IndustrialMind.ai solution design challenge</span>
+</footer>
+
+<script>
+/* ================= i18n (same pattern as the workbench) ================= */
+const L = {
+en:{
+  tagline:'Feedback loops & pilot scoreboard',
+  tb_wb:'Workbench', wb_link:'← RFQ review', who_lab:'Reviewer', who_ph:'your name', tb_mode:'Mode', mode_demo:'DEMO REPLAY',
+  nav_lab:'Sections', nav_prov:'Provenance', nav_board:'Scoreboard', nav_b:'Loop B · rules', nav_a:'Loop A · notes', nav_c:'Loop C · outcomes',
+  reload:'Reload data', footer_l:'PrecisionMotion GmbH — quotation engineering',
+  err:'⚑ Backend not reachable', err_start:'Start it with:', err_net:'network error — the backend did not answer',
+  err_action:'⚑ Not saved',
+  need_reviewer:'Enter your name in the Reviewer field at the top of the page first. Approvals, revocations and outcomes are recorded under a named person.',
+  dash:'—', min:'min', pcs:'pcs', quotes_n:n=>`${n} quote${n===1?'':'s'}`,
+
+  /* 1 provenance */
+  prov_t:'Provenance', prov_sub:'read before the numbers',
+  prov_released:'Released quotes', prov_open:'Open (not counted)', prov_reviewers:'Reviewers', prov_backend:'Model backend',
+  prov_base:'Baseline source', prov_hist:'Part history data',
+  demo_replay:'demo replay', base_estimate:'estimate', base_measured:'measured', base_none:'none entered',
+  prov_claim:(n,r)=>`With ${n} released quote${n===1?'':'s'} from ${r} reviewer${r===1?'':'s'}, this board demonstrates the measuring instrument, not a proven effect.`,
+  prov_demo:'Demo replay: the model drafts are cached snapshots of earlier real model runs, not fresh model calls.',
+  prov_computed:'Every figure below is computed from the archive at page load. Nothing is pre-filled.',
+  empty_t:'No released quote yet',
+  empty_d:'The scoreboard is computed from released quotes only and shows no numbers until one exists. Take an RFQ through all five stages in the workbench and give the final sign-off at OP 50.',
+  empty_link:'Open the workbench →',
+  empty_open:n=>`${n} quote${n===1?' is':'s are'} open in the workbench and not counted.`,
+  empty_refused:n=>`Release attempts refused by the server (approval missing): ${n}.`,
+
+  /* 2 scoreboard */
+  board_t:'Scoreboard', board_sub:'released quotes only',
+  board_d:'Touch time is the engineer\'s active review time (tab visible, stage on screen) and includes rework after reopening an approved stage. AI wait is elapsed time, not engineer time; it is reported separately and not subtracted.',
+  board_empty:'No figures yet: the tiles, charts and totals appear with the first released quote.',
+  k_net:'Net time saved', k_net_s:(b,tt)=>`manual baseline ${b} min − touch time ${tt} min`,
+  k_net_none:'No released quote carries a manual baseline, so no saving can be computed.',
+  k_net_n:(n,N)=>`n = ${n} of ${N} released quote${N===1?'':'s'} (those with a baseline)`,
+  k_base_src:'baseline is',
+  k_edit:'Edit rate', k_edit_s:(e,s)=>`${e} fields edited ÷ ${s} fields shown`, k_edit_none:'no AI fields shown yet',
+  k_miss:'Missing information', k_miss_u:'lines', k_miss_s:'BOM lines and routing operations the engineer had to add',
+  k_miss_per:x=>`${x} per quote`,
+  k_mape:'Cost estimate error (MAPE)', k_mape_none:'n = 0 — no post-calculation yet',
+  k_mape_s:'mean absolute error of unit cost, estimate vs post-calculation', k_mape_by:'by element',
+  k_mape_n:n=>`n = ${n} quote${n===1?'':'s'} with post-calculation`,
+  k_ctl:'Control: released without full sign-off', k_ctl_s:'must be 0', k_ctl_ref:n=>`release attempts refused by the server: ${n}`,
+  n_eq:n=>`n = ${n} quote${n===1?'':'s'}`,
+  qt_t:'Per quote, in release order', qt_n:(r,o)=>`${r} released · ${o} open`,
+  th_seq:'#', th_quote:'Quote', th_drawing:'Drawing', th_backend:'Backend',
+  th_touch:'Touch time by stage, min', st_intake:'Intake', st_drawing:'Drawing', st_retrieve:'Retrieval', st_bom_routing:'BOM & routing', st_quote:'Quotation',
+  th_total:'Total', th_rework:'of which rework', th_wait:'AI wait', th_base:'Baseline', th_net:'Net saving',
+  th_edit:'Edit rate', th_added:'Added', th_removed:'Removed', th_notes:'Notes applied', th_rules:'Rules applied', th_gates:'Gate blocks',
+  open_chip:'open', sum_row:n=>`Σ released (n = ${n})`, est_s:'est.', meas_s:'meas.',
+  qt_note:'Times in minutes. Open quotes are greyed and excluded from every total. Gate blocks: approvals the workbench refused until the engineer resolved a flagged item.',
+  ch1_t:'Touch time per quote, by stage', ch2_t:'Engineer changes per quote',
+  ch_n:n=>`n = ${n} released`, ch_need:'Needs at least 2 released quotes.',
+  ch_base:'manual baseline', ch_base_s:'baseline', ch_base_none:'no baseline', ch_axis_min:'minutes of active review', ch_axis_cnt:'count per quote',
+  ch_edited:'fields edited', ch_added:'lines added',
+  ch_note:'Rows are quotes in release order, oldest first. No trend line is fitted.',
+  cal_t:'Confidence calibration', cal_n:n=>`n = ${n} items`,
+  th_conf:'Model confidence', th_items:'Items', th_changed:'Changed by engineer', th_rate:'Rate',
+  conf_high:'high', conf_medium:'medium', conf_low:'low',
+  cal_read:'How to read: a useful confidence label means "low" items are changed far more often than "high" ones. If "high" items get changed as often as "low", the label carries no information.',
+  cal_pop:'Counted over the approved stages of released quotes only.',
+  cal_small:'n < 10 — indicative only',
+  cal_none:'Fills when a stage with model confidence labels has been approved.',
+  cal_flat:'In this sample "high" items were changed at least as often as "low" ones.',
+  rec_t:'Recurring corrections', rec_sub:'same correction on ≥ 2 quotes',
+  rec_none:'Fills when the same kind of correction appears on at least two quotes.',
+  rec_times:(n,q)=>`${n}× on ${q} quote${q===1?'':'s'}`,
+  rec_edit:'edited', rec_added:'added', rec_removed:'removed', rec_excl:'excluded reference',
+  rec_rt:'routing operation', rec_bom:'BOM line',
+  bias_t:'Time-estimate bias', bias_sub:'routing times corrected by the engineer',
+  bias_none:'Fills when engineers correct the setup or cycle time of the same operation type at least twice.',
+  bias_line:(f,p,n)=>`${f} corrected ${p} on average, n = ${n}`,
+  f_cycle_min_per_pc:'cycle time', f_setup_min:'setup time',
+  rec_pop:'Counted over released quotes only.',
+
+  /* 3 loop B */
+  b_t:'Loop B — rule candidates and rules', b_sub:'recurring corrections → approved routing rules',
+  b_d:th=>`A routing operation that engineers add by hand on at least ${th} quotes of the same part family becomes a rule candidate. A named person approves it; from then on it is added to every matching draft, labelled with the rule id, and can be revoked.`,
+  b_fixed:'Rules are plain code applied after the model has produced its draft. Engineer feedback does not change model weights or prompts.',
+  cand_cap:'Rule candidates', cand_none:'No candidates. One appears when an engineer adds a routing operation of a catalogued operation type in the workbench.',
+  cand_ready:'ready', cand_emerging:'emerging',
+  cand_family:'part family', cand_support:(n,th)=>`supporting quotes: ${n} of ${th} required`,
+  cand_prev:(id,by,at)=>`A rule for this operation type and part family was revoked before (${id}, ${by}, ${at}). Only corrections on quotes released after that revocation are counted here. Reason given for the revocation:`,
+  cand_obs:'Observed corrections', th_op_text:'Operation as written', th_wc:'Workcenter', th_setup:'Setup min', th_cycle:'Cycle min/pc',
+  cand_tpl:'Proposed rule template — editable before approval',
+  cand_tpl_src:'Setup and cycle are the medians of the observations, the workcenter is the most frequent one, the text is the latest observation.',
+  f_operation:'Operation', f_workcenter:'Workcenter', f_setup:'Setup min', f_cycle:'Cycle min/pc',
+  cand_scope:'Conditions', cand_scope_d:f=>`Applies to part family ${f} when every ticked condition holds.`,
+  cand_scope_hint:'These are the conditions every supporting quote shares: the narrowest scope the evidence covers. None can be added. Unticking one widens the rule — it then applies to more parts.',
+  cand_scope_none:'The supporting quotes share no further feature: the rule would apply to the whole part family.',
+  cand_bt:(n,m,a,e,r)=>`Checked against ${n} released quote${n===1?'':'s'}: would apply to ${m}; the AI draft already had it in ${a}; the engineer added it by hand in ${e}; the engineer removed such an operation in ${r}.`,
+  cand_bt_noop:'On every matching released quote the draft already contained an operation of this type. A rule only adds the operation when the draft has none, so it would have changed nothing there.',
+  cand_bt_removed:'Engineers have removed such an operation before. Check those quotes before approving.',
+  cand_bt_wide:'Unticking a condition widens the rule beyond what the supporting quotes share. The check above reflects the conditions currently ticked.',
+  cand_bt_loading:'recomputing for the ticked conditions…', cand_bt_failed:'The check could not be recomputed; the greyed numbers are from the previous selection.',
+  cand_bt_lab:'Check against the archive — conditions currently ticked',
+  cand_approve_hint:'Approval is recorded under the name in the Reviewer field. From then on the operation is added to every matching draft and labelled with the rule id.',
+  cand_emerging_hint:'Shown for information. A candidate can be approved once enough quotes support it.',
+  cand_approve:'Approve rule', cand_more:n=>`Needs ${n} more supporting quote${n===1?'':'s'}`,
+  cand_confirm:(op,fam,tags,by)=>`Approve this rule?\n\nFrom now on the operation "${op}" is added to every matching routing draft (part family ${fam}; conditions: ${tags}) and labelled with the rule id. The rule can be revoked at any time.\n\nApproved by: ${by}`,
+  cand_no_tags:'none — whole part family',
+  v_operation:'The operation text must not be empty.', v_num:'Setup and cycle time must be numbers of 0 or more.',
+  rules_cap:'Active rules', rules_none:'No approved rules yet.',
+  th_rule:'Rule', th_scope:'Scope', th_template:'Template', th_approved:'Approved', th_derived:'Derived from', th_applied:'Applied on', th_overridden:'Overridden on', th_action:'Action',
+  rule_setup:'setup', rule_cycle:'cycle', per_pc:'min/pc',
+  rule_over_hint:'Overridden = an engineer struck the operation this rule had added. One override is a reason to review the rule.',
+  revoke:'Revoke', revoke_ph:'reason for revoking (required)', revoke_go:'Confirm revoke', cancel:'Cancel',
+  v_reason:'State why the rule is revoked. The reason is kept with the rule.',
+  revoked_cap:'Revoked rules', th_revoked:'Revoked', th_reason:'Reason',
+  by_at:(by,at)=>`${by} · ${at}`,
+
+  /* 4 loop A */
+  a_t:'Loop A — standing notes on reference parts', a_sub:'an exclusion reason that stays with the part',
+  a_d:'When an engineer excludes a reference part in the workbench and marks the reason as standing, the note stays on that part. On later RFQs the part is still shown, flagged with the note and held back from the cost basis; the engineer can re-include it, which is counted as an override.',
+  notes_cap:'Standing notes', notes_none:'No standing notes. One is created when an engineer excludes a reference part at OP 30 and keeps the reason as a standing note.',
+  th_part:'Part no.', th_note_reason:'Reason', th_author:'Author', th_source:'Source quote', th_date:'Created', th_until:'Valid until', th_status:'Status',
+  until_open:'no end date', n_total:n=>`${n} total`,
+  note_active:'active', note_retired:'retired', note_expired:'expired',
+  note_expired_hint:'past its end date — no longer applied to new RFQs',
+  retire:'Retire', retire_confirm:(pn,by)=>`Retire the standing note on ${pn}?\n\nThe part is then offered as a normal reference again on later RFQs. This cannot be undone here.\n\nRetired by: ${by}`,
+
+  /* 5 loop C */
+  c_t:'Loop C — outcomes and post-calculation', c_sub:'won / lost and actual cost',
+  c_d:'Record whether a released quote was won and, once the job has been produced, its actual cost per piece (post-calculation; in German plants: Nachkalkulation). The cost estimate error on the scoreboard is computed from these entries only.',
+  oc_cap:'Released quotes', oc_none:'No released quotes yet.',
+  oc_released:'released', oc_est:(c,q)=>`estimate ${c}/pc @ ${q} pcs`, oc_est_none:'no estimate in the archive',
+  oc_outcome:'Outcome', oc_won:'Won', oc_lost:'Lost', oc_qty:'Quantity, pcs', oc_qty_opt:'Quantity, pcs (optional)',
+  oc_actual:'Actual cost per piece, EUR — post-calculation',
+  oc_est_ref:v=>`est. ${v}`, oc_scn:(q)=>`Compared against the quoted scenario of ${q} pcs (the scenario nearest to the quantity entered).`,
+  oc_lib:'Add this job to the part history as a reference',
+  oc_lib_hint:'Needs the actual cost. The part then appears in similar-part retrieval with its actual cost, not the quoted one.',
+  oc_later:'Leave the cost fields empty if the job has not been produced yet; they can be added later.',
+  oc_save:'Save outcome', oc_edit:'Correct entry', oc_add_pc:'Add post-calculation',
+  v_qty:'Quantity must be a whole number greater than 0, or empty.',
+  v_cost_all:'Enter all five cost elements or leave all five empty. Use 0 for an element that did not occur.',
+  v_cost_num:'Costs must be numbers of 0 or more, and their sum greater than 0.',
+  v_lib:'A job can only be added to the part history together with its actual cost.',
+  oc_won_chip:'won', oc_lost_chip:'lost',
+  oc_rec:(by,at)=>`recorded by ${by} · ${at}`,
+  oc_won_nopc:'Post-calculation not recorded yet.', oc_lost_line:'No post-calculation for a lost quote.',
+  th_element:'Cost element', th_est:'Estimate €/pc', th_act:'Actual €/pc', th_err:'Error',
+  cb_material:'Material', cb_machining:'Machining', cb_heat_treatment:'Heat treatment', cb_grinding:'Grinding', cb_overhead:'Overhead',
+  oc_total:'Unit cost total',
+  oc_err_note:'Error = (estimate − actual) ÷ actual. Negative: the estimate was below the actual cost.',
+  oc_libpart:pn=>`Added to the part history as ${pn}.`, oc_nolib:'Not added to the part history.',
+  optypes:{}, tags:{}, families:{}, matclass:{},
+  tag_mat:c=>`material class ${c}`,
+},
+zh:{
+  tagline:'反馈回路与试点计分表',
+  tb_wb:'审核台', wb_link:'← 询价单审核', who_lab:'审核人', who_ph:'填写姓名', tb_mode:'模式', mode_demo:'演示回放',
+  nav_lab:'分区', nav_prov:'数据来源', nav_board:'计分表', nav_b:'回路 B · 规则', nav_a:'回路 A · 备注', nav_c:'回路 C · 结果',
+  reload:'重新加载', footer_l:'PrecisionMotion GmbH — 报价工程部',
+  err:'⚑ 后端未连接', err_start:'启动命令：', err_net:'网络错误——后端未响应',
+  err_action:'⚑ 未保存',
+  need_reviewer:'请先在页面顶部的「审核人」栏填写姓名。批准、撤销与结果记录均须署名。',
+  dash:'—', min:'分钟', pcs:'件', quotes_n:n=>`${n} 张报价单`,
+
+  prov_t:'数据来源', prov_sub:'阅读数字前请先确认',
+  prov_released:'已签发报价单', prov_open:'未签发（不计入）', prov_reviewers:'审核人', prov_backend:'模型后端',
+  prov_base:'基线来源', prov_hist:'零件历史数据',
+  demo_replay:'演示回放', base_estimate:'估计值', base_measured:'实测值', base_none:'未填写',
+  prov_claim:(n,r)=>`当前样本为 ${n} 张已签发报价单、${r} 名审核人。在此样本量下，本计分表展示的是计量方法本身，而非已获证明的效果。`,
+  prov_demo:'演示回放：模型草稿为此前真实模型运行的缓存快照，并非本次重新调用模型的结果。',
+  prov_computed:'以下所有数字均在页面加载时由归档数据计算得出，无任何预填值。',
+  empty_t:'尚无已签发的报价单',
+  empty_d:'计分表仅依据已签发的报价单计算，在首张报价单签发之前不显示任何数字。请在审核台中将一张询价单走完全部五个阶段，并在 OP 50 完成最终签发。',
+  empty_link:'打开审核台 →',
+  empty_open:n=>`审核台中有 ${n} 张报价单尚未签发，未计入。`,
+  empty_refused:n=>`因缺少审核批准而被服务端拒绝的签发请求：${n} 次。`,
+
+  board_t:'计分表', board_sub:'仅统计已签发的报价单',
+  board_d:'有效审核时间指工程师的实际审核用时（页面可见且当前阶段处于显示状态），已包含重新打开已批准阶段后的返工时间。模型等待为流逝时间，不属于工程师用时，单独列示，不从基线中扣除。',
+  board_empty:'暂无数字：首张报价单签发后，此处显示指标、图表与合计。',
+  k_net:'净节省时间', k_net_s:(b,tt)=>`手工基线 ${b} 分钟 − 有效审核时间 ${tt} 分钟`,
+  k_net_none:'已签发的报价单均未填写手工基线，无法计算节省时间。',
+  k_net_n:(n,N)=>`n = ${n}（已签发 ${N} 张，其中 ${n} 张填写了基线）`,
+  k_base_src:'基线为',
+  k_edit:'修改率', k_edit_s:(e,s)=>`修改字段 ${e} 个 ÷ 展示字段 ${s} 个`, k_edit_none:'尚无展示的 AI 字段',
+  k_miss:'缺失信息', k_miss_u:'行', k_miss_s:'工程师补入的 BOM 行与工序',
+  k_miss_per:x=>`平均每张 ${x} 行`,
+  k_mape:'成本估算偏差（MAPE）', k_mape_none:'n = 0——尚无后算数据',
+  k_mape_s:'单件成本估算值与后算值的平均绝对百分比误差', k_mape_by:'按成本项',
+  k_mape_n:n=>`n = ${n} 张已回填后算的报价单`,
+  k_ctl:'控制项：未经完整签发即发出的报价单', k_ctl_s:'必须为 0', k_ctl_ref:n=>`被服务端拒绝的签发请求：${n} 次`,
+  n_eq:n=>`n = ${n} 张报价单`,
+  qt_t:'逐单明细（按签发先后）', qt_n:(r,o)=>`已签发 ${r} · 未签发 ${o}`,
+  th_seq:'序号', th_quote:'报价单', th_drawing:'图号', th_backend:'后端',
+  th_touch:'各阶段有效审核时间（分钟）', st_intake:'收件', st_drawing:'图纸', st_retrieve:'检索', st_bom_routing:'BOM 与工艺', st_quote:'报价',
+  th_total:'合计', th_rework:'其中返工', th_wait:'模型等待', th_base:'手工基线', th_net:'净节省',
+  th_edit:'修改率', th_added:'新增行', th_removed:'删除行', th_notes:'已应用备注', th_rules:'已应用规则', th_gates:'关卡拦截',
+  open_chip:'未签发', sum_row:n=>`已签发合计（n = ${n}）`, est_s:'估', meas_s:'测',
+  qt_note:'时间单位为分钟。未签发的报价单以灰色显示，不计入任何合计。关卡拦截：审核台在工程师处理被标记条目之前拒绝批准的次数。',
+  ch1_t:'每张报价单的有效审核时间（按阶段）', ch2_t:'每张报价单的工程师改动',
+  ch_n:n=>`n = ${n} 张已签发`, ch_need:'至少需要 2 张已签发的报价单。',
+  ch_base:'手工基线', ch_base_s:'基线', ch_base_none:'无基线', ch_axis_min:'有效审核时间（分钟）', ch_axis_cnt:'每张报价单的数量',
+  ch_edited:'修改字段', ch_added:'新增行',
+  ch_note:'每行为一张报价单，按签发先后自上而下排列。未拟合趋势线。',
+  cal_t:'置信度校准', cal_n:n=>`n = ${n} 个条目`,
+  th_conf:'模型置信度', th_items:'条目数', th_changed:'被工程师修改', th_rate:'比例',
+  conf_high:'高', conf_medium:'中', conf_low:'低',
+  cal_read:'读法：置信度标签有效时，「低」档条目被修改的比例应明显高于「高」档。若「高」档与「低」档被修改的比例相近，则该标签不提供任何信息。',
+  cal_pop:'统计范围仅限已签发报价单中已批准的阶段。',
+  cal_small:'n < 10，仅供参考',
+  cal_none:'带有模型置信度标签的阶段获批准后，此处开始显示数据。',
+  cal_flat:'在当前样本中，「高」档条目被修改的比例不低于「低」档。',
+  rec_t:'重复出现的修正', rec_sub:'同一类修正出现在 ≥ 2 张报价单上',
+  rec_none:'同一类修正在至少两张报价单上出现后，此处开始显示数据。',
+  rec_times:(n,q)=>`${n} 次，涉及 ${q} 张报价单`,
+  rec_edit:'修改', rec_added:'新增', rec_removed:'删除', rec_excl:'排除参考件',
+  rec_rt:'工序', rec_bom:'BOM 行',
+  bias_t:'工时估算偏差', bias_sub:'被工程师修正的工艺工时',
+  bias_none:'同一工序类型的调机时间或节拍被修正至少两次后，此处开始显示数据。',
+  bias_line:(f,p,n)=>`${f}平均被修正 ${p}，n = ${n}`,
+  f_cycle_min_per_pc:'节拍', f_setup_min:'调机时间',
+  rec_pop:'统计范围仅限已签发的报价单。',
+
+  b_t:'回路 B——规则候选与规则', b_sub:'重复出现的修正 → 经批准的工艺规则',
+  b_d:th=>`同一零件族中，工程师在至少 ${th} 张报价单上手工补入的同类工序，将成为规则候选。候选须由署名人员批准；批准后，该工序将补入所有符合条件的草稿并标注规则编号，规则可随时撤销。`,
+  b_fixed:'规则是在模型输出草稿之后执行的确定性代码。工程师的反馈不改变模型权重，也不改变提示词。',
+  cand_cap:'规则候选', cand_none:'暂无候选。工程师在审核台中补入属于受控工序类型的工序后，此处出现候选。',
+  cand_ready:'可批准', cand_emerging:'观察中',
+  cand_family:'零件族', cand_support:(n,th)=>`支持报价单：${n} 张（阈值 ${th} 张）`,
+  cand_prev:(id,by,at)=>`同一工序类型、同一零件族的规则此前已被撤销（${id}，${by}，${at}）。此处仅统计该次撤销之后签发的报价单上的修正。撤销原因：`,
+  cand_obs:'已观察到的修正', th_op_text:'工序原文', th_wc:'工作中心', th_setup:'调机 min', th_cycle:'节拍 min/件',
+  cand_tpl:'拟定规则模板——批准前可修改',
+  cand_tpl_src:'调机时间与节拍取各次观察值的中位数，工作中心取出现次数最多者，工序文字取最近一次观察值。',
+  f_operation:'工序', f_workcenter:'工作中心', f_setup:'调机 min', f_cycle:'节拍 min/件',
+  cand_scope:'适用条件', cand_scope_d:f=>`适用于零件族 ${f}，且须同时满足全部已勾选的条件。`,
+  cand_scope_hint:'以下为全部支持报价单共有的条件，即现有依据所能覆盖的最窄范围，不可新增。取消勾选某一条件将扩大规则的适用范围，使其作用于更多零件。',
+  cand_scope_none:'支持报价单之间没有其他共有特征：该规则将适用于整个零件族。',
+  cand_bt:(n,m,a,e,r)=>`已对照 ${n} 张已签发报价单：规则适用于其中 ${m} 张；AI 草稿已包含该工序的有 ${a} 张；由工程师手工补入的有 ${e} 张；工程师删除过此类工序的有 ${r} 张。`,
+  cand_bt_noop:'在所有符合条件的已签发报价单上，草稿均已包含此类工序。规则仅在草稿缺少该类工序时补入，因此在这些报价单上不会产生任何变化。',
+  cand_bt_removed:'工程师曾删除过此类工序。批准前请核对相关报价单。',
+  cand_bt_wide:'取消勾选条件后，规则的适用范围将超出支持报价单的共有特征。上述对照结果对应当前已勾选的条件。',
+  cand_bt_loading:'正在按已勾选的条件重新计算…', cand_bt_failed:'对照结果未能重新计算；灰色数字对应上一次勾选的条件。',
+  cand_bt_lab:'对照归档数据——按当前已勾选的条件',
+  cand_approve_hint:'批准将以「审核人」栏中的姓名记录。自批准起，该工序将补入所有符合条件的草稿并标注规则编号。',
+  cand_emerging_hint:'仅供参考。支持报价单数量达到阈值后方可批准。',
+  cand_approve:'批准规则', cand_more:n=>`尚需 ${n} 张支持报价单`,
+  cand_confirm:(op,fam,tags,by)=>`是否批准该规则？\n\n自批准起，工序「${op}」将补入所有符合条件的工艺草稿（零件族 ${fam}；条件：${tags}），并标注规则编号。规则可随时撤销。\n\n批准人：${by}`,
+  cand_no_tags:'无——适用于整个零件族',
+  v_operation:'工序文字不得为空。', v_num:'调机时间与节拍须为不小于 0 的数字。',
+  rules_cap:'生效中的规则', rules_none:'尚无已批准的规则。',
+  th_rule:'规则', th_scope:'适用范围', th_template:'模板', th_approved:'批准', th_derived:'来源报价单', th_applied:'已应用于', th_overridden:'被覆盖于', th_action:'操作',
+  rule_setup:'调机', rule_cycle:'节拍', per_pc:'min/件',
+  rule_over_hint:'被覆盖：工程师删除了由该规则补入的工序。出现一次覆盖即应复核该规则。',
+  revoke:'撤销', revoke_ph:'撤销原因（必填）', revoke_go:'确认撤销', cancel:'取消',
+  v_reason:'请写明撤销该规则的原因。原因将随规则一并保存。',
+  revoked_cap:'已撤销的规则', th_revoked:'撤销', th_reason:'原因',
+  by_at:(by,at)=>`${by} · ${at}`,
+
+  a_t:'回路 A——参考件常设备注', a_sub:'随零件保留的排除理由',
+  a_d:'工程师在审核台中排除某一参考件，并将理由设为常设备注后，该备注将保留在该零件上。此后的询价单中，该零件仍会显示并附带备注，默认不纳入成本基准；工程师可重新纳入，重新纳入计为一次覆盖。',
+  notes_cap:'常设备注', notes_none:'暂无常设备注。工程师在 OP 30 排除参考件并将理由保留为常设备注后，此处出现记录。',
+  th_part:'零件号', th_note_reason:'理由', th_author:'填写人', th_source:'来源报价单', th_date:'创建时间', th_until:'有效期至', th_status:'状态',
+  until_open:'无截止日期', n_total:n=>`共 ${n} 条`,
+  note_active:'生效中', note_retired:'已停用', note_expired:'已过期',
+  note_expired_hint:'已超过有效期，不再作用于新的询价单',
+  retire:'停用', retire_confirm:(pn,by)=>`是否停用零件 ${pn} 上的常设备注？\n\n停用后，该零件在此后的询价单中将恢复为普通参考件。此操作无法在本页面撤回。\n\n操作人：${by}`,
+
+  c_t:'回路 C——报价结果与后算', c_sub:'中标与否及实际成本',
+  c_d:'记录已签发的报价单是否中标；投产完成后，回填单件实际成本（后算，德语称 Nachkalkulation）。计分表中的成本估算偏差仅依据此处的记录计算。',
+  oc_cap:'已签发的报价单', oc_none:'尚无已签发的报价单。',
+  oc_released:'签发于', oc_est:(c,q)=>`估算 ${c}/件（${q} 件）`, oc_est_none:'归档中无估算值',
+  oc_outcome:'结果', oc_won:'中标', oc_lost:'未中标', oc_qty:'数量（件）', oc_qty_opt:'数量（件，选填）',
+  oc_actual:'单件实际成本（EUR）——后算',
+  oc_est_ref:v=>`估算 ${v}`, oc_scn:(q)=>`对照对象为 ${q} 件的报价场景（与所填数量最接近的场景）。`,
+  oc_lib:'将该订单作为参考件加入零件历史',
+  oc_lib_hint:'须填写实际成本。加入后，该零件将以实际成本（而非报价成本）出现在相似件检索中。',
+  oc_later:'尚未投产时，成本栏可留空，日后补填。',
+  oc_save:'保存结果', oc_edit:'更正记录', oc_add_pc:'补填后算',
+  v_qty:'数量须为大于 0 的整数，或留空。',
+  v_cost_all:'五个成本项须全部填写或全部留空。未发生的成本项请填 0。',
+  v_cost_num:'成本须为不小于 0 的数字，且合计大于 0。',
+  v_lib:'加入零件历史须同时填写实际成本。',
+  oc_won_chip:'中标', oc_lost_chip:'未中标',
+  oc_rec:(by,at)=>`记录人 ${by} · ${at}`,
+  oc_won_nopc:'尚未回填后算。', oc_lost_line:'未中标的报价单无后算。',
+  th_element:'成本项', th_est:'估算 €/件', th_act:'实际 €/件', th_err:'偏差',
+  cb_material:'材料', cb_machining:'机加', cb_heat_treatment:'热处理', cb_grinding:'磨削', cb_overhead:'制造费用',
+  oc_total:'单件成本合计',
+  oc_err_note:'偏差 =（估算 − 实际）÷ 实际。负值表示估算低于实际成本。',
+  oc_libpart:pn=>`已加入零件历史，零件号 ${pn}。`, oc_nolib:'未加入零件历史。',
+  optypes:{incoming:'来料 / 锯切下料', centring:'端面 / 中心孔', in_process_inspection:'过程检验（硬度、硬化层深度）', turning:'数控车削', threading:'螺纹加工', spline_cutting:'花键滚齿 / 加工',
+    milling:'铣削 / 键槽', deburring:'去毛刺', heat_treatment:'淬火 / 热处理', stress_relief:'去应力 / 回火',
+    straightening:'校直 / 跳动检查', crack_detection:'裂纹检测（磁粉探伤）', grinding:'外圆磨削',
+    demagnetizing:'去磁 / 清洗', inspection:'最终检验', packing:'防锈 / 包装', other:'其他'},
+  tags:{induction_hardened:'感应淬火', case_hardened:'渗碳淬火', spline:'含花键', keyway:'含键槽', thread:'含螺纹',
+    ground_seats:'磨削配合面（h5–h7 / Ra ≤ 0.8）'},
+  families:{gear_shaft:'齿轮轴', motor_shaft:'电机轴', housing:'壳体', gear:'齿轮', rod:'杆件'},
+  matclass:{alloy_steel:'合金钢', carbon_steel:'碳钢', case_steel:'渗碳钢', stainless:'不锈钢', exotic:'特种合金', cast_iron:'铸铁'},
+  tag_mat:c=>`材料类别：${c}`,
+},
+};
+const qsLang = new URLSearchParams(location.search).get('lang');
+let lang = (qsLang==='zh'||qsLang==='en') ? qsLang : (localStorage.getItem('qm-lang') || 'en');
+if(!L[lang]) lang = 'en';
+const t = k => (L[lang][k] ?? L.en[k] ?? k);
+
+/* ================= helpers ================= */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isNum = v => typeof v==='number' && isFinite(v);
+const DASH = '—';
+const f1 = v => isNum(v) ? v.toFixed(1).replace('-','−') : DASH;                 // minutes, one decimal
+const fT = v => isNum(v) ? String(+v.toFixed(2)).replace(/^(-?\d+)$/,'$1.0').replace('-','−') : DASH;  // routing times: 10.0, 1.5, 0.85
+const pct = r => isNum(r) ? (r*100).toFixed(1)+' %' : DASH;                 // from a 0..1 rate
+const pctv = (v,signed) => isNum(v) ? ((signed&&v>0?'+':'')+v.toFixed(1)).replace('-','−')+' %' : DASH;   // already in percent
+const eur = v => isNum(v) ? '€ '+v.toFixed(2) : DASH;
+const dt = s => (typeof s==='string' && s.length>=16) ? s.slice(0,10)+' '+s.slice(11,16) : DASH;
+const list = a => (a&&a.length) ? a.map(x=>`<span style="white-space:nowrap">${esc(x)}</span>`).join(', ') : DASH;
+const sum = a => a.reduce((x,y)=>x+(isNum(y)?y:0),0);
+const nn = v => (v==null || v==='') ? NaN : Number(v);   // missing stays missing, never 0
+const STAGES = ['intake','drawing','retrieve','bom_routing','quote'];
+const STAGE_COLOR = {intake:'#b9b3a0', drawing:'#1e50b3', retrieve:'#7a7562', bom_routing:'#191813', quote:'#9a6b0a'};
+const STAGE_DARK = {intake:false, drawing:true, retrieve:true, bom_routing:true, quote:true};
+const COST_KEYS = ['material','machining','heat_treatment','grinding','overhead'];
+const familyText = f => L[lang].families[f] || String(f??DASH).replace(/_/g,' ');
+const family = f => esc(familyText(f));
+const opLabel = k => L[lang].optypes[k] || (D.optypes.find(o=>o.key===k)||{}).label || String(k??'?').replace(/_/g,' ');
+const tagLabel = tg => L[lang].tags[tg.tag] || (lang!=='en' && tg.tag.startsWith('mat:') ? t('tag_mat')(L[lang].matclass[tg.tag.slice(4)] || tg.tag.slice(4).replace(/_/g,' ')) : tg.label || tg.tag);
+const backendLabel = r => r.backend==='demo' ? t('demo_replay') : (r.model && r.model!==r.backend ? `${r.backend} · ${r.model}` : String(r.backend??DASH));
+const baseLabel = s => s==='estimate' ? t('base_estimate') : s==='measured' ? t('base_measured') : (s || t('base_none'));
+const reviewerName = () => ($('#reviewerIn').value||'').trim();
+
+async function api(path, body){
+  let r;
+  try{
+    r = await fetch('/api'+path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {});
+  }catch(e){ throw new Error(t('err_net')); }
+  if(!r.ok){
+    let d = '';
+    try{ const j = await r.json(); d = typeof j.detail==='string' ? j.detail : JSON.stringify(j.detail ?? j); }catch(_){}
+    throw new Error(`${d || r.statusText || 'error'} (HTTP ${r.status})`);
+  }
+  return r.json();
+}
+
+/* ================= state ================= */
+const D = { status:null, sb:null, rules:null, notes:null, optypes:[], scen:{} };   // server data
+const UI = { cand:{}, revoke:{}, out:{}, err:{} };                                  // unsaved form drafts + inline errors
+let BUSY = false, LOAD_ERR = null;
+
+async function load(){
+  const [sb, rules, notes] = await Promise.all([api('/scoreboard'), api('/rules'), api('/notes')]);
+  D.sb = sb; D.rules = rules; D.notes = notes;
+  Object.keys(BT).forEach(k=>{ clearTimeout(BT[k].timer); delete BT[k]; });
+  (rules.candidates||[]).forEach(c=>{ const d = UI.cand[c.key]; if(d && c.status==='ready' && c.tags.some(x=>!d.tags[x.tag])) requestBacktest(c.key, 0); });
+  // quoted scenarios of each released quote: the outcome form shows the estimate the server will compare against
+  const rel = sb.quotes.filter(q=>q.status==='released' && !(q.id in D.scen));
+  await Promise.all(rel.map(async q=>{
+    try{
+      const d = await api('/quotes/'+encodeURIComponent(q.id));
+      const run = (d.stages||[]).find(s=>s.stage==='quote');
+      D.scen[q.id] = ((run&&run.final_output)||{}).scenarios || [];
+    }catch(_){ D.scen[q.id] = []; }
+  }));
+}
+
+/* ================= render: chrome ================= */
+function renderChrome(){
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+  document.title = 'QuoteMind — ' + t('tagline');
+  $('#tagline').textContent = t('tagline');
+  document.querySelectorAll('[data-i18n]').forEach(n=>{ n.textContent = t(n.dataset.i18n); });
+  $('#langBtn').innerHTML = lang==='en' ? '<b>EN</b> / 中' : 'EN / <b>中文</b>';
+  $('#langBtn').title = lang==='en' ? '切换到中文界面' : 'Switch to English';
+  $('#reviewerIn').placeholder = t('who_ph');
+  const badge = $('#modeBadge .tb-value');
+  if(badge.dataset.mode) badge.textContent = badge.dataset.mode==='live' ? badge.dataset.label : t('mode_demo');
+}
+const head = (no, title, sub) => `<div class="stage-head"><h2>${esc(title)}</h2><span class="mono">${esc(no)} · ${esc(sub)}</span></div>`;
+/* an error is a server message (string) or a function returning a translated validation message */
+const SHOWN = new Set();
+const errText = e => typeof e==='function' ? e() : e;
+const errHtml = (scope, e) => `<div class="flag-box inline" role="alert" data-scope="${esc(scope)}"><b>${t('err_action')}</b> — ${esc(errText(e))}</div>`;
+const errBox = scope => { if(!UI.err[scope]) return ''; SHOWN.add(scope); return errHtml(scope, UI.err[scope]); };
+function clearErr(scope){
+  if(!UI.err[scope]) return;
+  delete UI.err[scope];
+  document.querySelectorAll('.flag-box[data-scope]').forEach(n=>{ if(n.dataset.scope===scope) n.remove(); });
+}
+
+/* ================= render: 1 provenance ================= */
+function relRows(){
+  return D.sb.quotes.filter(q=>q.status==='released')
+    .sort((a,b)=>String(a.released_at).localeCompare(String(b.released_at)) || String(a.id).localeCompare(String(b.id)));
+}
+function renderProv(){
+  const s = D.sb.summary, p = D.sb.provenance, c = D.sb.control;
+  if(!s.released){
+    return `<section id="prov">${head('01', t('prov_t'), t('prov_sub'))}
+      <div class="flag-box" style="border-color:var(--amber);background:#faf5e6">
+        <div class="panel-cap" style="color:var(--amber)">${t('empty_t')}</div>
+        <p style="font-size:13px;line-height:1.55;max-width:88ch;color:#4c483a">${t('empty_d')}</p>
+        ${s.open ? `<p class="src-note" style="margin-top:6px">${t('empty_open')(s.open)}</p>` : ''}
+        ${c.release_refused ? `<p class="src-note" style="margin-top:6px">${t('empty_refused')(c.release_refused)}</p>` : ''}
+        <p style="margin-top:10px"><a class="nav-link" style="font-size:12px" href="/">${t('empty_link')}</a></p>
+      </div></section>`;
+  }
+  const rel = relRows();
+  const backends = [...new Set(rel.map(backendLabel))];
+  const bases = p.baseline_sources.length ? p.baseline_sources.map(baseLabel) : [t('base_none')];
+  const demo = rel.some(r=>r.backend==='demo');
+  const cell = (k,v) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  return `<section id="prov">${head('01', t('prov_t'), t('prov_sub'))}
+    <div class="panel"><div class="panel-body">
+      <div class="prov">
+        ${cell(t('prov_released'), 'n = '+s.released)}
+        ${cell(t('prov_open'), s.open)}
+        ${cell(t('prov_reviewers'), p.reviewers.length ? `${p.reviewers.length} · ${list(p.reviewers)}` : DASH)}
+        ${cell(t('prov_backend'), list(backends))}
+        ${cell(t('prov_base'), list(bases))}
+        ${cell(t('prov_hist'), esc(p.history_data || DASH))}
+      </div>
+      <p class="prov-claim">${t('prov_claim')(s.released, p.reviewers.length)}</p>
+      <p class="src-note" style="margin-top:10px">${demo ? t('prov_demo')+' ' : ''}${t('prov_computed')}</p>
+    </div></div></section>`;
+}
+
+/* ================= render: 2 scoreboard ================= */
+function renderKpis(rel){
+  const s = D.sb.summary, c = D.sb.control, N = rel.length;
+  // same subset for all three figures: the released quotes that carry a baseline (computed by the server)
+  const nBase = s.baseline_n || 0, net = s.net_saving_min_total, base = s.baseline_min_total, touch = s.touch_min_with_baseline;
+  const srcs = [...new Set(rel.filter(r=>isNum(r.net_saving_min)).map(r=>r.baseline_source||''))];
+  const srcChip = srcs.map(x=>`<span class="chip ${x==='measured'?'ok':'warn'}">${esc(baseLabel(x))}</span>`).join(' ');
+  const shown = sum(rel.map(r=>r.shown)), edited = sum(rel.map(r=>r.edited));
+  const by = s.mape_by_element || {};
+  const tile = (k, v, cls, sub, n) => `<div class="kpi"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="s">${sub}</div><div class="n">${n}</div></div>`;
+  return `<div class="kpis">
+    ${nBase && isNum(net)
+      ? tile(t('k_net'), `${f1(net)} <small>${t('min')}</small>`, net<0?'bad':'', `${t('k_net_s')(f1(base), f1(touch))}<br>${t('k_base_src')} ${srcChip}`, t('k_net_n')(nBase, N))
+      : tile(t('k_net'), DASH, 'none', t('k_net_none'), t('k_net_n')(0, N))}
+    ${tile(t('k_edit'), shown ? pct(edited/shown) : DASH, shown?'':'none', shown ? t('k_edit_s')(edited, shown) : t('k_edit_none'), t('n_eq')(N))}
+    ${tile(t('k_miss'), `${s.added_lines} <small>${t('k_miss_u')}</small>`, '', `${t('k_miss_s')}<br>${t('k_miss_per')((s.added_lines/N).toFixed(1))}`, t('n_eq')(N))}
+    ${isNum(s.mape_pct)
+      ? tile(t('k_mape'), pctv(s.mape_pct), '', `${t('k_mape_s')}<br>${t('k_mape_by')}: ${COST_KEYS.filter(k=>isNum(by[k])).map(k=>`${t('cb_'+k).toLowerCase()} ${pctv(by[k])}`).join(' · ')}`, t('k_mape_n')(s.mape_n))
+      : tile(t('k_mape'), DASH, 'none', t('k_mape_s'), t('k_mape_none'))}
+    ${tile(t('k_ctl'), c.released_without_full_signoff, c.released_without_full_signoff===0?'ok':'bad', `${t('k_ctl_s')}<br>${t('k_ctl_ref')(c.release_refused)}`, t('n_eq')(N))}
+  </div>`;
+}
+function renderQuoteTable(rel){
+  const open = D.sb.quotes.filter(q=>q.status!=='released');
+  const stageCells = r => STAGES.map((k,i)=>`<td class="num${i?'':' sep'}">${f1((r.stages[k]||{}).review_min)}</td>`).join('');
+  const netCell = v => `<td class="num${isNum(v)&&v<0?' neg':''}">${f1(v)}</td>`;
+  const row = (r, i) => {
+    const isOpen = r.status!=='released';
+    return `<tr class="${isOpen?'open':''}">
+      <td class="num">${isOpen ? DASH : i+1}</td>
+      <td class="mono" style="white-space:nowrap">${esc(r.id)}${isOpen ? ` <span class="chip off">${t('open_chip')}</span>` : ''}</td>
+      <td class="mono nw" title="${esc(r.part_name)}">${esc(r.drawing_no || DASH)}</td>
+      <td class="mono nw" title="${esc(r.model)}">${esc(backendLabel(r))}</td>
+      ${stageCells(r)}
+      <td class="num" style="font-weight:600">${f1(r.touch_min)}</td>
+      <td class="num">${f1(r.rework_min)}</td>
+      <td class="num sep">${f1(r.ai_wait_min)}</td>
+      <td class="num">${isNum(r.baseline_min) ? `${f1(r.baseline_min)}<small>${r.baseline_source==='measured'?t('meas_s'):t('est_s')}</small>` : DASH}</td>
+      ${netCell(r.net_saving_min)}
+      <td class="num sep">${pct(r.edit_rate)}<small>${r.edited}/${r.shown}</small></td>
+      <td class="num">${r.added_lines}</td><td class="num">${r.removed_lines}</td>
+      <td class="num">${r.notes_applied}</td><td class="num">${r.rules_applied}</td><td class="num">${r.gate_blocks}</td>
+    </tr>`;
+  };
+  const S = D.sb.summary;
+  const shown = sum(rel.map(r=>r.shown)), edited = sum(rel.map(r=>r.edited));
+  const col = k => sum(rel.map(r=>r[k]));
+  const sumRow = rel.length ? `<tr class="sum">
+      <td colspan="4">${t('sum_row')(rel.length)}</td>
+      ${STAGES.map((k,i)=>`<td class="num${i?'':' sep'}">${f1(sum(rel.map(r=>(r.stages[k]||{}).review_min)))}</td>`).join('')}
+      <td class="num">${f1(col('touch_min'))}</td><td class="num">${f1(col('rework_min'))}</td>
+      <td class="num sep">${f1(col('ai_wait_min'))}</td>
+      <td class="num">${f1(S.baseline_min_total)}${S.baseline_n && S.baseline_n<rel.length ? `<small>n=${S.baseline_n}</small>` : ''}</td>
+      ${netCell(S.net_saving_min_total)}
+      <td class="num sep">${shown ? pct(edited/shown) : DASH}<small>${edited}/${shown}</small></td>
+      <td class="num">${col('added_lines')}</td><td class="num">${col('removed_lines')}</td>
+      <td class="num">${col('notes_applied')}</td><td class="num">${col('rules_applied')}</td><td class="num">${col('gate_blocks')}</td>
+    </tr>` : '';
+  return `<div class="panel">
+    <div class="panel-cap"><span>${t('qt_t')}</span><span>${t('qt_n')(rel.length, open.length)}</span></div>
+    <div class="tbl-scroll"><table class="qt">
+      <thead>
+        <tr><th rowspan="2" class="num">${t('th_seq')}</th><th rowspan="2">${t('th_quote')}</th><th rowspan="2">${t('th_drawing')}</th><th rowspan="2">${t('th_backend')}</th>
+          <th colspan="7" class="grp sep">${t('th_touch')}</th>
+          <th rowspan="2" class="num sep">${t('th_wait')}</th><th rowspan="2" class="num">${t('th_base')}</th><th rowspan="2" class="num">${t('th_net')}</th>
+          <th rowspan="2" class="num sep">${t('th_edit')}</th><th rowspan="2" class="num">${t('th_added')}</th><th rowspan="2" class="num">${t('th_removed')}</th>
+          <th rowspan="2" class="num">${t('th_notes')}</th><th rowspan="2" class="num">${t('th_rules')}</th><th rowspan="2" class="num">${t('th_gates')}</th></tr>
+        <tr>${STAGES.map((k,i)=>`<th class="num${i?'':' sep'}">${t('st_'+k)}</th>`).join('')}<th class="num">${t('th_total')}</th><th class="num">${t('th_rework')}</th></tr>
+      </thead>
+      <tbody>${rel.map(row).join('')}${open.map(row).join('')}${sumRow}</tbody>
+    </table></div>
+    <div class="panel-body" style="padding-top:8px;padding-bottom:10px;border-top:1px solid var(--line-soft)"><p class="src-note">${t('qt_note')}</p></div>
+  </div>`;
+}
+function renderCharts(rel){
+  const need = `<div class="panel-body"><p class="empty">${t('ch_need')}</p></div>`;
+  const ok = rel.length >= 2;
+  const leg1 = STAGES.map(k=>`<em><i style="background:${STAGE_COLOR[k]}"></i>${t('st_'+k)}</em>`).join('') + `<em><i class="ref"></i>${t('ch_base')}</em>`;
+  const leg2 = `<em><i style="background:var(--blue)"></i>${t('ch_edited')}</em><em><i style="background:var(--green)"></i>${t('ch_added')}</em>`;
+  return `<div class="charts">
+    <div class="panel"><div class="panel-cap"><span>${t('ch1_t')}</span><span>${t('ch_n')(rel.length)}</span></div>
+      ${ok ? `<div class="panel-body"><div class="ch-legend">${leg1}</div><div id="chTouch"></div><p class="src-note" style="margin-top:6px">${t('ch_note')}</p></div>` : need}</div>
+    <div class="panel"><div class="panel-cap"><span>${t('ch2_t')}</span><span>${t('ch_n')(rel.length)}</span></div>
+      ${ok ? `<div class="panel-body"><div class="ch-legend">${leg2}</div><div id="chEdits"></div><p class="src-note" style="margin-top:6px">${t('ch_note')}</p></div>` : need}</div>
+  </div>`;
+}
+function renderCalibration(){
+  const c = D.sb.calibration, lv = ['high','medium','low'];
+  const total = sum(lv.map(k=>c[k].n));
+  let body;
+  if(!total) body = `<p class="empty">${t('cal_none')}</p>`;
+  else{
+    const flat = c.high.n && c.low.n && isNum(c.high.rate) && isNum(c.low.rate) && c.high.rate >= c.low.rate;
+    body = `<table><thead><tr><th>${t('th_conf')}</th><th class="num">${t('th_items')}</th><th class="num">${t('th_changed')}</th><th class="num">${t('th_rate')}</th><th></th></tr></thead><tbody>
+      ${lv.map(k=>`<tr><td><span class="chip ${k}">${t('conf_'+k)}</span></td><td class="num">${c[k].n}</td><td class="num">${c[k].changed}</td>
+        <td class="num">${pct(c[k].rate)}</td><td class="mono muted" style="font-size:10px">${c[k].n && c[k].n<10 ? t('cal_small') : ''}</td></tr>`).join('')}
+      </tbody></table>
+      ${flat ? `<p class="bt-warn red" style="margin-top:8px">${t('cal_flat')}</p>` : ''}
+      <p class="src-note" style="margin-top:10px">${t('cal_read')}</p><p class="src-note">${t('cal_pop')}</p>`;
+  }
+  return `<div class="panel"><div class="panel-cap"><span>${t('cal_t')}</span><span>${t('cal_n')(total)}</span></div><div class="panel-body">${body}</div></div>`;
+}
+function recurringText(what){
+  // backend keys look like "edit · card.features.*.spec", "added · routing op · crack_detection", "excluded reference · PM-SH-2087"
+  const p = String(what).split(' · ');
+  const kindOf = k => k==='routing op' ? t('rec_rt') : k==='BOM line' ? t('rec_bom') : esc(k);
+  if(p[0]==='edit') return `${t('rec_edit')} · <span class="mono" style="font-size:11.5px">${esc(p.slice(1).join(' · '))}</span>`;
+  if(p[0]==='added' || p[0]==='removed'){
+    const isRt = p[1]==='routing op', rest = p.slice(2).join(' · ');
+    return `${t(p[0]==='added'?'rec_added':'rec_removed')} · ${kindOf(p[1])} · <b>${esc(isRt ? opLabel(rest) : rest)}</b>`;
+  }
+  if(p[0]==='excluded reference') return `${t('rec_excl')} · <span class="mono">${esc(p.slice(1).join(' · '))}</span>`;
+  return esc(what);
+}
+function renderRecurring(){
+  const rec = D.sb.recurring || [], bias = D.sb.time_bias || [];
+  const recBody = rec.length
+    ? `<ul class="plain-list">${rec.map(r=>`<li><span>${recurringText(r.what)}</span><span class="r" title="${esc((r.quotes||[]).join(', '))}">${t('rec_times')(r.n, (r.quotes||[]).length)}<br><span class="muted">${list(r.quotes)}</span></span></li>`).join('')}</ul>
+       <p class="src-note" style="margin-top:8px">${t('rec_pop')}</p>`
+    : `<p class="empty">${t('rec_none')}</p>`;
+  const biasBody = bias.length
+    ? `<ul class="plain-list">${bias.map(b=>`<li><span><b>${esc(opLabel(b.op_type))}</b> · ${t('bias_line')(t('f_'+b.field), `<b class="${b.mean_pct>0?'neg':''}">${pctv(b.mean_pct,true)}</b>`, b.n)}</span></li>`).join('')}</ul>
+       <p class="src-note" style="margin-top:8px">${t('rec_pop')}</p>`
+    : `<p class="empty">${t('bias_none')}</p>`;
+  return `<div class="two">
+    <div class="panel"><div class="panel-cap"><span>${t('rec_t')}</span><span>${t('rec_sub')}</span></div><div class="panel-body">${recBody}</div></div>
+    <div class="panel"><div class="panel-cap"><span>${t('bias_t')}</span><span>${t('bias_sub')}</span></div><div class="panel-body">${biasBody}</div></div>
+  </div>`;
+}
+function renderBoard(){
+  const rel = relRows(), any = D.sb.quotes.length;
+  const h = head('02', t('board_t'), t('board_sub'));
+  if(!rel.length){
+    // no placeholder numbers: only what the archive really holds (open quotes, calibration of approved stages)
+    return `<section id="board">${h}<p class="stage-desc">${t('board_d')}</p><p class="empty" style="margin-bottom:14px">${t('board_empty')}</p>${any ? renderQuoteTable(rel) : ''}</section>`;
+  }
+  return `<section id="board">${h}<p class="stage-desc">${t('board_d')}</p>
+    ${renderKpis(rel)}${renderQuoteTable(rel)}${renderCharts(rel)}${renderCalibration()}${renderRecurring()}</section>`;
+}
+
+/* ---- hand-written inline SVG: horizontal stacked bars, one row per quote in release order ---- */
+function niceStep(max, target){
+  const raw = max/target, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw/p;
+  return (m<=1?1:m<=2?2:m<=5?5:10)*p;
+}
+function hbarChart(host, o){
+  const W = Math.max(300, Math.floor(host.clientWidth)), n = o.rows.length;
+  const refs = o.ref ? o.rows.map(o.ref) : [];
+  const sameRef = refs.length>0 && refs.every(v=>isNum(v) && v===refs[0]);
+  const padL = 78, padR = (o.padR||84) + (o.ref && !sameRef ? (o.padRef||0) : 0), top = sameRef ? 26 : 8, rowH = 22, gap = 12, bottom = 40;
+  const H = top + n*(rowH+gap) + bottom, plotW = W - padL - padR;
+  const maxV = Math.max(1, ...o.rows.map(r=>Math.max(sum(o.series.map(s=>s.val(r))), (o.ref&&o.ref(r))||0)));
+  let step = niceStep(maxV, 6); if(o.integer) step = Math.max(1, Math.round(step));
+  const maxX = Math.max(Math.ceil(maxV/step)*step, step);
+  const x = v => padL + v/maxX*plotW;
+  const y0 = top, y1 = top + n*(rowH+gap) - gap/2 + 2;
+  let g = '';
+  for(let v=0; v<=maxX+1e-9; v+=step){
+    g += `<line x1="${x(v)}" x2="${x(v)}" y1="${y0-4}" y2="${y1+4}" stroke="${v?'#d8d3c4':'#191813'}" stroke-width="1"/>
+          <text class="ax" x="${x(v)}" y="${y1+17}" text-anchor="middle">${o.integer ? v : +v.toFixed(2)}</text>`;
+  }
+  g += `<text class="ax" x="${padL}" y="${y1+32}">${esc(o.axis)}</text>`;
+  o.rows.forEach((r,i)=>{
+    const y = top + i*(rowH+gap);
+    g += `<text x="${padL-8}" y="${y+rowH/2+4}" text-anchor="end"><tspan class="ax">${i+1}</tspan> ${esc(r.id)}</text>`;
+    let acc = 0;
+    o.series.forEach(s=>{
+      const v = s.val(r); if(!isNum(v) || v<=0) return;
+      const x0 = x(acc), w = Math.max(0, x(acc+v)-x0);
+      g += `<rect x="${x0}" y="${y}" width="${Math.max(w-1,0.5)}" height="${rowH}" fill="${s.color}"><title>${esc(s.label)}: ${o.fmt(v)}</title></rect>`;
+      if(w >= 30) g += `<text class="seg" x="${x0+(w-1)/2}" y="${y+rowH/2+3.5}" text-anchor="middle" fill="${s.dark?'#fffdf8':'#191813'}" style="fill:${s.dark?'#fffdf8':'#191813'}">${o.fmt(v)}</text>`;
+      acc += v;
+    });
+    const rv = refs[i];
+    if(isNum(rv)){   // paper-coloured underlay keeps the tick readable where a bar runs past its baseline
+      g += `<line x1="${x(rv)}" x2="${x(rv)}" y1="${y-gap/2}" y2="${y+rowH+gap/2}" stroke="#fffdf8" stroke-width="4.5"/>
+            <line x1="${x(rv)}" x2="${x(rv)}" y1="${y-gap/2}" y2="${y+rowH+gap/2}" stroke="#191813" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    }
+    g += `<text class="tot" x="${x(acc)+6}" y="${y+rowH/2+4}" stroke="#fffdf8" stroke-width="3" paint-order="stroke">${esc(o.end(r))}${
+      o.ref && !sameRef ? `<tspan class="ax" style="font-weight:400"> · ${esc(o.refShort(r))}</tspan>` : ''}</text>`;
+  });
+  if(sameRef){
+    const rx = x(refs[0]);
+    g += `<text x="${Math.min(rx, W-4)}" y="${top-12}" text-anchor="end" style="font-size:10px">${esc(o.refLabel(o.rows[0]))} ▾</text>`;
+  }
+  host.innerHTML = `<svg class="chart" role="img" aria-label="${esc(o.title)}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+function drawCharts(){
+  if(!D.sb) return;
+  const rel = relRows(), a = $('#chTouch'), b = $('#chEdits');
+  if(a) hbarChart(a, {
+    rows:rel, title:t('ch1_t'), axis:t('ch_axis_min'), fmt:f1, padR:70,
+    series:STAGES.map(k=>({label:t('st_'+k), color:STAGE_COLOR[k], dark:STAGE_DARK[k], val:r=>(r.stages[k]||{}).review_min})),
+    end:r=>`${f1(r.touch_min)} ${t('min')}`,
+    ref:r=>r.baseline_min, refLabel:r=>`${t('ch_base')} ${f1(r.baseline_min)} ${t('min')} (${baseLabel(r.baseline_source)})`,
+    padRef:150, refShort:r=>isNum(r.baseline_min) ? `${t('ch_base_s')} ${f1(r.baseline_min)} (${baseLabel(r.baseline_source)})` : t('ch_base_none'),
+  });
+  if(b) hbarChart(b, {
+    rows:rel, title:t('ch2_t'), axis:t('ch_axis_cnt'), fmt:v=>String(v), integer:true, padR:64,
+    series:[{label:t('ch_edited'), color:'#1e50b3', dark:true, val:r=>r.edited}, {label:t('ch_added'), color:'#2f6b3a', dark:true, val:r=>r.added_lines}],
+    end:r=>`${r.edited} + ${r.added_lines}`,
+  });
+}
+
+/* ================= render: 3 loop B ================= */
+function candDraft(c){
+  if(!UI.cand[c.key]) UI.cand[c.key] = {
+    operation:c.template.operation ?? '', workcenter:c.template.workcenter ?? '',
+    setup_min:String(c.template.setup_min ?? ''), cycle_min_per_pc:String(c.template.cycle_min_per_pc ?? ''),
+    tags:Object.fromEntries(c.tags.map(x=>[x.tag, true])),
+  };
+  return UI.cand[c.key];
+}
+/* Backtest for the conditions currently ticked: POST /rules/backtest on every checkbox change (debounced);
+   the previous numbers stay on screen, greyed, until the answer for the current selection arrives. */
+const BT = {};   // candidate key -> {data, loading, failed, seq, timer}
+const tickedTags = c => c.tags.filter(x=>candDraft(c).tags[x.tag]).map(x=>x.tag);
+function requestBacktest(key, delay){
+  const st = BT[key] || (BT[key] = {data:null});
+  st.loading = true; st.failed = false;
+  const seq = st.seq = (st.seq||0) + 1;
+  clearTimeout(st.timer);
+  st.timer = setTimeout(async ()=>{
+    const c = (D.rules.candidates||[]).find(x=>x.key===key); if(!c) return;
+    try{
+      const res = await api('/rules/backtest', {key, tags:tickedTags(c)});
+      if(st.seq!==seq) return;                    // a newer selection is already on its way
+      st.data = res; st.loading = false;
+    }catch(e){
+      if(st.seq!==seq) return;
+      st.loading = false; st.failed = true; UI.err['cand:'+key] = e.message;
+    }
+    refreshBacktest(key);
+  }, delay);
+}
+function refreshBacktest(key){
+  const c = (D.rules.candidates||[]).find(x=>x.key===key);
+  const node = [...document.querySelectorAll('[data-bt]')].find(n=>n.dataset.bt===key);
+  if(c && node && !UI.err['cand:'+key]) node.outerHTML = backtestHtml(c); else render();
+}
+function backtestHtml(c){
+  const d = candDraft(c), st = BT[c.key] || {}, ready = c.status==='ready';
+  const bt = st.data || c.backtest || {}, len = k => (bt[k]||[]).length, stale = st.loading || st.failed;
+  const anyOff = c.tags.some(x=>!d.tags[x.tag]), pr = c.previously_revoked;
+  return `<div class="bt" data-bt="${esc(c.key)}" aria-live="polite"><span class="${stale?'bt-stale':''}">${t('cand_bt')(bt.quotes_checked ?? 0, len('matched'), len('ai_already_had'), len('engineer_added'), len('engineer_removed'))}</span>
+          ${st.loading ? `<p class="src-note">${t('cand_bt_loading')}</p>` : ''}
+          ${st.failed ? `<p class="bt-warn red">${t('cand_bt_failed')}</p>` : ''}
+          ${!stale && len('matched') && len('ai_already_had')===len('matched') ? `<p class="bt-warn">${t('cand_bt_noop')}</p>` : ''}
+          ${!stale && len('engineer_removed') ? `<p class="bt-warn red">${t('cand_bt_removed')} (${list(bt.engineer_removed)})</p>` : ''}
+          ${ready && anyOff ? `<p class="bt-warn">${t('cand_bt_wide')}</p>` : ''}
+          ${pr ? `<p class="bt-warn red">${t('cand_prev')(esc(pr.id), esc(pr.revoked_by || DASH), dt(pr.revoked_at))} ${esc(pr.revoke_reason || DASH)}</p>` : ''}
+        </div>`;
+}
+function renderCandidate(c){
+  const d = candDraft(c), ready = c.status==='ready', dis = ready ? '' : ' disabled';
+  const FL = {operation:'f_operation', workcenter:'f_workcenter', setup_min:'f_setup', cycle_min_per_pc:'f_cycle'};
+  const inp = (f, cls) => `<input class="in draft ${cls}" aria-label="${esc(t(FL[f]))}" data-b="cand" data-id="${esc(c.key)}" data-f="${f}" value="${esc(d[f])}"${dis}${f==='setup_min'||f==='cycle_min_per_pc'?' inputmode="decimal"':''}>`;
+  const need = Math.max(0, c.threshold - c.support.length);
+  return `<div class="cand ${esc(c.status)}">
+    <div class="cand-head">
+      <h3>${esc(opLabel(c.op_type))}</h3>
+      <span class="fam">${t('cand_family')} <b>${family(c.family)}</b></span>
+      <span class="chip ${ready?'ok':'warn'}">${t(ready?'cand_ready':'cand_emerging')}</span>
+      <span class="sup"><b>${t('cand_support')(c.support.length, c.threshold)}</b> · ${list(c.support)}</span>
+    </div>
+    <div class="cand-grid">
+      <div>
+        <span class="lab">${t('cand_obs')}</span>
+        <div class="tbl-scroll"><table><thead><tr><th>${t('th_quote')}</th><th>${t('th_op_text')}</th><th>${t('th_wc')}</th><th class="num">${t('th_setup')}</th><th class="num">${t('th_cycle')}</th></tr></thead>
+        <tbody>${c.observations.map(o=>`<tr><td class="mono" style="white-space:nowrap">${esc(o.quote_id)}</td><td>${esc(o.operation || DASH)}</td><td>${esc(o.workcenter || DASH)}</td>
+          <td class="num">${fT(nn(o.setup_min))}</td><td class="num">${fT(nn(o.cycle_min_per_pc))}</td></tr>`).join('')}</tbody></table></div>
+        <span class="lab" style="margin-top:16px">${t('cand_bt_lab')}</span>
+        ${backtestHtml(c)}
+      </div>
+      <div>
+        <span class="lab">${t('cand_tpl')}</span>
+        <div class="tpl">
+          <div class="full"><label class="lab">${t('f_operation')}</label>${inp('operation','w-wide')}</div>
+          <div style="grid-column:span 2"><label class="lab">${t('f_workcenter')}</label>${inp('workcenter','w-wide')}</div>
+          <div><label class="lab">${t('f_setup')}</label>${inp('setup_min','w-wide')}</div>
+          <div><label class="lab">${t('f_cycle')}</label>${inp('cycle_min_per_pc','w-wide')}</div>
+        </div>
+        <p class="src-note" style="margin-bottom:12px">${t('cand_tpl_src')}</p>
+        <span class="lab">${t('cand_scope')}</span>
+        <p style="font-size:12.5px;margin-bottom:4px">${t('cand_scope_d')(`<b class="mono">${family(c.family)}</b>`)}</p>
+        ${c.tags.length ? c.tags.map(x=>`<label class="ck${ready?'':' dis'}"><input type="checkbox" data-b="candtag" data-id="${esc(c.key)}" data-f="${esc(x.tag)}"${d.tags[x.tag]?' checked':''}${dis}><span>${esc(tagLabel(x))}</span></label>`).join('')
+            + `<p class="src-note" style="margin-top:6px">${t('cand_scope_hint')}</p>`
+          : `<p class="src-note">${t('cand_scope_none')}</p>`}
+      </div>
+    </div>
+    <div class="cand-foot">
+      <div class="bt">${ready ? t('cand_approve_hint') : t('cand_emerging_hint')}${errBox('cand:'+c.key)}</div>
+      <button class="stamp-btn" data-act="approve" data-id="${esc(c.key)}"${ready?'':' disabled'}>${ready ? t('cand_approve') : t('cand_more')(need)}</button>
+    </div>
+  </div>`;
+}
+const scopeChips = r => `<span class="chip scope">${family(r.family)}</span>` + (r.tags||[]).map(x=>`<span class="chip scope">${esc(tagLabel(x))}</span>`).join('');
+const tplCell = r => `<b>${esc(r.template.operation || opLabel(r.op_type))}</b><div class="mono muted" style="font-size:10.5px;margin-top:3px">${esc(r.template.workcenter || DASH)} · ${t('rule_setup')} ${fT(nn(r.template.setup_min))} min · ${t('rule_cycle')} ${fT(nn(r.template.cycle_min_per_pc))} ${t('per_pc')}</div>`;
+function renderRules(){
+  const all = D.rules.rules || [], active = all.filter(r=>r.status==='active'), revoked = all.filter(r=>r.status!=='active');
+  const actRow = r => {
+    const rv = UI.revoke[r.id];
+    return `<tr>
+      <td class="mono" style="white-space:nowrap;font-weight:600">${esc(r.id)}<div class="muted" style="font-weight:400;font-size:10.5px">${esc(opLabel(r.op_type))}</div></td>
+      <td>${scopeChips(r)}</td>
+      <td>${tplCell(r)}</td>
+      <td class="mono" style="font-size:11px">${esc(r.approved_by)}<div class="muted">${dt(r.approved_at)}</div></td>
+      <td class="mono" style="font-size:11px">${list(r.support)}</td>
+      <td class="mono" style="font-size:11px">${list(r.applied_on)}</td>
+      <td class="mono${r.overridden_on.length?' hot':''}" style="font-size:11px">${r.overridden_on.length ? `${r.overridden_on.length} · ${list(r.overridden_on)}` : '0'}</td>
+      <td style="min-width:${rv && rv.open ? 250 : 90}px">${rv && rv.open
+        ? `<input class="in w-wide" aria-label="${esc(t('revoke_ph'))}" data-b="revoke" data-id="${esc(r.id)}" data-f="reason" placeholder="${esc(t('revoke_ph'))}" value="${esc(rv.reason)}">
+           <div class="revoke-row"><button class="act-btn" data-act="revoke-go" data-id="${esc(r.id)}">${t('revoke_go')}</button><button class="act-btn neutral" data-act="revoke-cancel" data-id="${esc(r.id)}">${t('cancel')}</button></div>`
+        : `<button class="act-btn" data-act="revoke-open" data-id="${esc(r.id)}">${t('revoke')}</button>`}
+        ${errBox('rule:'+r.id)}</td>
+    </tr>`;
+  };
+  const activeHtml = active.length
+    ? `<div class="tbl-scroll"><table style="min-width:940px"><thead><tr><th>${t('th_rule')}</th><th>${t('th_scope')}</th><th>${t('th_template')}</th><th>${t('th_approved')}</th><th>${t('th_derived')}</th><th>${t('th_applied')}</th><th>${t('th_overridden')}</th><th>${t('th_action')}</th></tr></thead>
+        <tbody>${active.map(actRow).join('')}</tbody></table></div>
+       <div class="panel-body" style="padding-top:8px;padding-bottom:10px;border-top:1px solid var(--line-soft)"><p class="src-note">${t('rule_over_hint')}</p></div>`
+    : `<div class="panel-body"><p class="empty">${t('rules_none')}</p></div>`;
+  const revokedHtml = revoked.length ? `<div class="panel">
+      <div class="panel-cap"><span>${t('revoked_cap')}</span><span>${revoked.length}</span></div>
+      <div class="tbl-scroll"><table style="min-width:860px"><thead><tr><th>${t('th_rule')}</th><th>${t('th_scope')}</th><th>${t('th_template')}</th><th>${t('th_approved')}</th><th>${t('th_revoked')}</th><th>${t('th_reason')}</th></tr></thead>
+      <tbody>${revoked.map(r=>`<tr class="struck">
+        <td class="mono strike" style="white-space:nowrap">${esc(r.id)}</td><td class="strike">${scopeChips(r)}</td><td class="strike">${tplCell(r)}</td>
+        <td class="mono" style="font-size:11px">${esc(r.approved_by)}<div>${dt(r.approved_at)}</div></td>
+        <td class="mono" style="font-size:11px;color:var(--ink)">${esc(r.revoked_by || DASH)}<div>${dt(r.revoked_at)}</div></td>
+        <td style="color:var(--ink)">${esc(r.revoke_reason || DASH)}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+  return `<div class="panel"><div class="panel-cap"><span>${t('rules_cap')}</span><span>${active.length}</span></div>${activeHtml}</div>${revokedHtml}`;
+}
+function renderLoopB(){
+  const cands = D.rules.candidates || [];
+  return `<section id="loopB">${head('03', t('b_t'), t('b_sub'))}
+    <p class="stage-desc">${t('b_d')(D.rules.threshold)}</p>
+    <div class="panel-cap" style="border:none;padding:0 0 8px"><span>${t('cand_cap')}</span><span>${cands.length}</span></div>
+    ${cands.length ? cands.map(renderCandidate).join('') : `<div class="panel"><div class="panel-body"><p class="empty">${t('cand_none')}</p></div></div>`}
+    ${renderRules()}
+    <p class="fixed-note">${t('b_fixed')}</p>
+  </section>`;
+}
+
+/* ================= render: 4 loop A ================= */
+function renderLoopA(){
+  const notes = D.notes || [], today = (D.status||{}).today || '';
+  const row = n => {
+    const retired = n.status!=='active';
+    const expired = !retired && n.valid_until && today && n.valid_until < today;
+    const chip = retired ? `<span class="chip off">${t('note_retired')}</span>` : expired ? `<span class="chip warn" title="${esc(t('note_expired_hint'))}">${t('note_expired')}</span>` : `<span class="chip ok">${t('note_active')}</span>`;
+    return `<tr class="${retired?'struck':''}">
+      <td class="mono" style="white-space:nowrap;font-weight:600">${esc(n.part_no)}</td>
+      <td style="min-width:240px">${esc(n.reason)}</td>
+      <td class="mono" style="font-size:11px">${esc(n.author || DASH)}</td>
+      <td class="mono" style="font-size:11px">${esc(n.quote_id || DASH)}</td>
+      <td class="mono" style="font-size:11px;white-space:nowrap">${dt(n.created_at)}</td>
+      <td class="mono" style="font-size:11px;white-space:nowrap">${n.valid_until ? esc(n.valid_until) : t('until_open')}</td>
+      <td class="mono" style="font-size:11px">${list(n.applied_on)}</td>
+      <td class="mono${n.overridden_on.length?' hot':''}" style="font-size:11px">${n.overridden_on.length ? list(n.overridden_on) : '0'}</td>
+      <td style="white-space:nowrap">${chip}${retired ? `<div class="mono" style="font-size:10.5px;margin-top:3px">${esc(n.retired_by || DASH)} · ${dt(n.retired_at)}</div>` : ''}</td>
+      <td>${retired ? '' : `<button class="act-btn" data-act="retire" data-id="${n.id}">${t('retire')}</button>`}${errBox('note:'+n.id)}</td>
+    </tr>`;
+  };
+  return `<section id="loopA">${head('04', t('a_t'), t('a_sub'))}
+    <p class="stage-desc">${t('a_d')}</p>
+    <div class="panel"><div class="panel-cap"><span>${t('notes_cap')}</span><span>${notes.filter(n=>n.status==='active' && !(n.valid_until && today && n.valid_until < today)).length} ${t('note_active')} · ${t('n_total')(notes.length)}</span></div>
+    ${notes.length ? `<div class="tbl-scroll"><table style="min-width:1020px"><thead><tr><th>${t('th_part')}</th><th>${t('th_note_reason')}</th><th>${t('th_author')}</th><th>${t('th_source')}</th><th>${t('th_date')}</th><th>${t('th_until')}</th><th>${t('th_applied')}</th><th>${t('th_overridden')}</th><th>${t('th_status')}</th><th>${t('th_action')}</th></tr></thead>
+      <tbody>${notes.map(row).join('')}</tbody></table></div>` : `<div class="panel-body"><p class="empty">${t('notes_none')}</p></div>`}
+    </div></section>`;
+}
+
+/* ================= render: 5 loop C ================= */
+function estimateFor(r, qtyStr){
+  // mirrors the server: the quoted scenario nearest to the entered quantity, the first one when empty
+  const sc = D.scen[r.id] || [];
+  if(!sc.length) return r.estimate || null;
+  const q = parseInt(qtyStr, 10);
+  const target = q>0 ? q : (sc[0].qty || 0);
+  const s = sc.reduce((best,x)=>Math.abs((x.qty||0)-target) < Math.abs((best.qty||0)-target) ? x : best, sc[0]);
+  return {qty:s.qty, unit_cost_eur:s.unit_cost_eur, breakdown:s.cost_breakdown_eur || {}};
+}
+function outDraft(r){
+  if(!UI.out[r.id]){
+    const o = r.outcome;
+    UI.out[r.id] = { open:!o, outcome:o ? o.outcome : 'won', qty:o && o.qty ? String(o.qty) : '',
+      actual:Object.fromEntries(COST_KEYS.map(k=>[k, o && o.actual && isNum(o.actual[k]) ? String(o.actual[k]) : ''])),
+      lib:!!(o && o.library_part_no) };
+  }
+  return UI.out[r.id];
+}
+function renderOutcomeForm(r, d){
+  const won = d.outcome==='won', est = estimateFor(r, d.qty), a = b => ` data-b="out" data-id="${esc(r.id)}" data-f="${b}"`;
+  return `<div class="oc-form">
+      <div class="grp"><span class="lab">${t('oc_outcome')}</span><div class="radios">
+        <label><input type="radio" name="oc-${esc(r.id)}" value="won"${a('outcome')}${won?' checked':''}>${t('oc_won')}</label>
+        <label><input type="radio" name="oc-${esc(r.id)}" value="lost"${a('outcome')}${won?'':' checked'}>${t('oc_lost')}</label></div></div>
+      <div class="grp"><label class="lab">${t(won?'oc_qty':'oc_qty_opt')}</label><input class="in w-num" inputmode="numeric" aria-label="${esc(t('oc_qty'))}"${a('qty')} value="${esc(d.qty)}"></div>
+      <div class="grp" style="flex:1;min-width:280px"><span class="lab" title="Nachkalkulation">${t('oc_actual')}</span>
+        <div class="costs">${COST_KEYS.map(k=>`<div><input class="in w-wide" style="text-align:right" inputmode="decimal" placeholder="0.00" aria-label="${esc(t('cb_'+k))}"${a('actual.'+k)} value="${esc(d.actual[k])}"${won?'':' disabled'}>
+          <div class="est"><b>${esc(t('cb_'+k))}</b>${est && isNum(est.breakdown[k]) ? t('oc_est_ref')(est.breakdown[k].toFixed(2)) : ''}</div></div>`).join('')}</div>
+      </div>
+    </div>
+    ${won ? `<p class="src-note" style="margin-top:8px">${est ? t('oc_scn')(est.qty)+' ' : ''}${t('oc_later')}</p>` : ''}
+    <label class="ck${won?'':' dis'}" style="margin-top:8px"><input type="checkbox"${a('lib')}${d.lib&&won?' checked':''}${won?'':' disabled'}><span>${t('oc_lib')}<br><span class="src-note">${t('oc_lib_hint')}</span></span></label>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+      <button class="stamp-btn" data-act="out-save" data-id="${esc(r.id)}">${t('oc_save')}</button>
+      ${r.outcome ? `<button class="act-btn neutral" data-act="out-cancel" data-id="${esc(r.id)}">${t('cancel')}</button>` : ''}
+    </div>${errBox('out:'+r.id)}`;
+}
+function renderOutcomeView(r){
+  const o = r.outcome, won = o.outcome==='won', e = r.cost_error;
+  const line = `<div class="oc-line"><span class="chip ${won?'ok':'off'}">${t(won?'oc_won_chip':'oc_lost_chip')}</span>
+    ${o.qty ? `<span class="mono" style="font-size:11.5px">${o.qty} ${t('pcs')}</span>` : ''}
+    <span class="mono muted" style="font-size:10.5px">${t('oc_rec')(esc(o.recorded_by || DASH), dt(o.recorded_at))}</span>
+    <button class="act-btn neutral" data-act="out-edit" data-id="${esc(r.id)}">${t(won && !e ? 'oc_add_pc' : 'oc_edit')}</button></div>`;
+  if(!won) return line + `<p class="empty">${t('oc_lost_line')}</p>`;
+  if(!e) return line + `<p class="empty">${t('oc_won_nopc')}</p>`;
+  const errTd = v => `<td class="num${isNum(v)&&v<0?' neg':''}">${pctv(v,true)}</td>`;
+  return line + `<table class="oc-table"><thead><tr><th>${t('th_element')}</th><th class="num">${t('th_est')}</th><th class="num">${t('th_act')}</th><th class="num">${t('th_err')}</th></tr></thead><tbody>
+    ${COST_KEYS.map(k=>{ const b = e.by_element[k] || {}; return `<tr><td>${t('cb_'+k)}</td><td class="num">${eur(b.estimate)}</td><td class="num">${eur(b.actual)}</td>${errTd(b.error_pct)}</tr>`; }).join('')}
+    <tr class="tot"><td>${t('oc_total')}</td><td class="num">${eur(e.estimate_total)}</td><td class="num">${eur(e.actual_total)}</td>${errTd(e.error_pct)}</tr></tbody></table>
+    <p class="src-note" style="margin-top:8px">${t('oc_err_note')}</p>
+    <p class="src-note">${o.library_part_no ? t('oc_libpart')(`<b style="color:var(--ink)">${esc(o.library_part_no)}</b>`) : t('oc_nolib')}</p>`;
+}
+function renderLoopC(){
+  const rel = relRows();
+  const block = r => {
+    const d = outDraft(r), est = r.outcome ? r.estimate : estimateFor(r, d.qty);
+    return `<div class="oc"><div>
+        <div class="qid">${esc(r.id)}</div>
+        <div class="meta">${esc(r.drawing_no || DASH)}<br>${t('oc_released')} ${dt(r.released_at)}<br>${est && isNum(est.unit_cost_eur) ? t('oc_est')(eur(est.unit_cost_eur), est.qty) : t('oc_est_none')}</div>
+      </div><div>${d.open || !r.outcome ? renderOutcomeForm(r, d) : renderOutcomeView(r) + errBox('out:'+r.id)}</div></div>`;
+  };
+  return `<section id="loopC">${head('05', t('c_t'), t('c_sub'))}
+    <p class="stage-desc">${t('c_d')}</p>
+    <div class="panel"><div class="panel-cap"><span>${t('oc_cap')}</span><span>${t('n_eq')(rel.length)}</span></div>
+    ${rel.length ? rel.map(block).join('') : `<div class="panel-body"><p class="empty">${t('oc_none')}</p></div>`}
+    </div></section>`;
+}
+
+/* ================= render: page ================= */
+function render(){
+  renderChrome();
+  const main = $('#main');
+  if(LOAD_ERR){
+    main.innerHTML = `<div class="flag-box"><div class="panel-cap">${t('err')}</div>
+      <ul><li>${esc(LOAD_ERR)}</li><li>${t('err_start')} <b>cd backend &amp;&amp; uvicorn app:app --port 8000</b></li></ul></div>`;
+    return;
+  }
+  if(!D.sb) return;
+  const f = document.activeElement, key = f && f.dataset && f.dataset.b ? [f.dataset.b, f.dataset.id, f.dataset.f, f.type==='radio'?f.value:''] : null;
+  SHOWN.clear();
+  const html = errBox('load') + renderProv() + renderBoard() + renderLoopB() + renderLoopA() + renderLoopC();
+  // an error whose card or row no longer exists (e.g. the candidate was approved elsewhere) is still shown
+  const orphan = Object.keys(UI.err).filter(k=>!SHOWN.has(k)).map(k=>errHtml(k, UI.err[k])).join('');
+  main.innerHTML = (orphan ? `<div style="margin-bottom:18px">${orphan}</div>` : '') + html;
+  drawCharts();
+  if(key){
+    const again = [...main.querySelectorAll('[data-b]')].find(n=>n.dataset.b===key[0] && n.dataset.id===key[1] && n.dataset.f===key[2] && (n.type!=='radio' || n.value===key[3]));
+    if(again) again.focus({preventScroll:true});
+  }
+}
+
+/* ================= actions ================= */
+const NEED_NAME = () => t('need_reviewer');
+function who(scope){
+  const v = reviewerName();
+  if(v) return v;
+  UI.err[scope] = NEED_NAME;
+  render();
+  const inp = $('#reviewerIn'); inp.classList.add('need'); inp.focus({preventScroll:true});
+  return null;
+}
+async function mutate(scope, fn, onSaved){
+  if(BUSY) return;
+  BUSY = true; delete UI.err[scope];
+  let ok = false;
+  try{ await fn(); ok = true; }catch(e){ UI.err[scope] = e.message; }
+  if(ok && onSaved) onSaved();           // drop the form draft before re-rendering from fresh server data
+  try{ await load(); }catch(e){ UI.err[scope] = e.message; }
+  BUSY = false;
+  render();
+}
+const fail = (scope, key) => { UI.err[scope] = () => t(key); render(); };
+const numOk = s => /^\d+(\.\d+)?$/.test(String(s).trim());
+
+async function approve(key){
+  const c = (D.rules.candidates||[]).find(x=>x.key===key); if(!c) return;
+  const scope = 'cand:'+key, d = candDraft(c);
+  delete UI.err[scope];
+  if(!String(d.operation).trim()) return fail(scope, 'v_operation');
+  if(!numOk(d.setup_min) || !numOk(d.cycle_min_per_pc)) return fail(scope, 'v_num');
+  const by = who(scope); if(!by) return;
+  const tags = c.tags.filter(x=>d.tags[x.tag]);
+  const tagText = tags.length ? tags.map(tagLabel).join(', ') : t('cand_no_tags');
+  if(!confirm(t('cand_confirm')(String(d.operation).trim(), familyText(c.family), tagText, by))) return;
+  await mutate(scope, ()=>api('/rules/approve', { key, tags:tags.map(x=>x.tag), approved_by:by,
+    template:{ operation:String(d.operation).trim(), workcenter:String(d.workcenter).trim(), setup_min:parseFloat(d.setup_min), cycle_min_per_pc:parseFloat(d.cycle_min_per_pc) } }),
+    ()=>{ delete UI.cand[key]; });
+}
+async function revokeGo(id){
+  const scope = 'rule:'+id, rv = UI.revoke[id] || {reason:''};
+  delete UI.err[scope];
+  if(!rv.reason.trim()) return fail(scope, 'v_reason');
+  const by = who(scope); if(!by) return;
+  await mutate(scope, ()=>api(`/rules/${encodeURIComponent(id)}/revoke`, {by, reason:rv.reason.trim()}), ()=>{ delete UI.revoke[id]; });
+}
+async function retire(id){
+  const n = (D.notes||[]).find(x=>String(x.id)===String(id)); if(!n) return;
+  const scope = 'note:'+id;
+  const by = who(scope); if(!by) return;
+  if(!confirm(t('retire_confirm')(n.part_no, by))) return;
+  await mutate(scope, ()=>api(`/notes/${encodeURIComponent(id)}/retire`, {by}));
+}
+async function saveOutcome(id){
+  const r = D.sb.quotes.find(x=>x.id===id); if(!r) return;
+  const scope = 'out:'+id, d = outDraft(r), won = d.outcome==='won';
+  delete UI.err[scope];
+  const qty = String(d.qty).trim();
+  if(qty && !(/^\d+$/.test(qty) && parseInt(qty,10)>0)) return fail(scope, 'v_qty');
+  let actual = null;
+  if(won){
+    const vals = COST_KEYS.map(k=>String(d.actual[k]).trim()), filled = vals.filter(v=>v!=='').length;
+    if(filled && filled<COST_KEYS.length) return fail(scope, 'v_cost_all');
+    if(filled){
+      if(!vals.every(numOk) || sum(vals.map(parseFloat))<=0) return fail(scope, 'v_cost_num');
+      actual = Object.fromEntries(COST_KEYS.map((k,i)=>[k, parseFloat(vals[i])]));
+    }
+    if(d.lib && !actual) return fail(scope, 'v_lib');
+  }
+  const by = who(scope); if(!by) return;
+  await mutate(scope, ()=>api(`/quotes/${encodeURIComponent(id)}/outcome`,
+    { outcome:d.outcome, qty:qty ? parseInt(qty,10) : null, actual, recorded_by:by, add_to_library:!!(won && d.lib && actual) }),
+    ()=>{ delete UI.out[id]; });
+}
+
+$('#main').addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+  const id = b.dataset.id;
+  switch(b.dataset.act){
+    case 'approve': approve(id); break;
+    case 'revoke-open': UI.revoke[id] = {open:true, reason:''}; delete UI.err['rule:'+id]; render();
+      { const i = [...document.querySelectorAll('[data-b="revoke"]')].find(n=>n.dataset.id===id); if(i) i.focus(); } break;
+    case 'revoke-cancel': delete UI.revoke[id]; delete UI.err['rule:'+id]; render(); break;
+    case 'revoke-go': revokeGo(id); break;
+    case 'retire': retire(id); break;
+    case 'out-save': saveOutcome(id); break;
+    case 'out-edit': { const r = D.sb.quotes.find(x=>x.id===id); if(r){ delete UI.out[id]; outDraft(r).open = true; render(); } } break;
+    case 'out-cancel': delete UI.out[id]; delete UI.err['out:'+id]; render(); break;
+  }
+});
+/* drafts are written to UI on every keystroke, so a re-render never loses typed values */
+function bind(e){
+  const n = e.target, b = n.dataset && n.dataset.b; if(!b) return false;
+  const id = n.dataset.id, f = n.dataset.f;
+  clearErr((b==='revoke' ? 'rule:' : b==='out' ? 'out:' : 'cand:') + id);   // the message referred to the previous input
+  if(b==='cand' && UI.cand[id]) UI.cand[id][f] = n.value;
+  else if(b==='candtag' && UI.cand[id]){ UI.cand[id].tags[f] = n.checked; if(e.type==='change') requestBacktest(id, 180); }
+  else if(b==='revoke' && UI.revoke[id]) UI.revoke[id].reason = n.value;
+  else if(b==='out' && UI.out[id]){
+    const d = UI.out[id];
+    if(f==='outcome'){ if(n.checked) d.outcome = n.value; }
+    else if(f==='lib') d.lib = n.checked;
+    else if(f==='qty') d.qty = n.value;
+    else if(f.startsWith('actual.')) d.actual[f.slice(7)] = n.value;
+  }
+  return true;
+}
+$('#main').addEventListener('input', bind);
+$('#main').addEventListener('change', e=>{
+  if(!bind(e)) return;
+  const n = e.target;   // these change what the rest of the form shows
+  if(n.dataset.b==='candtag' || (n.dataset.b==='out' && ['outcome','qty','lib'].includes(n.dataset.f))) render();
+});
+$('#main').addEventListener('keydown', e=>{
+  if(e.key==='Enter' && e.target.dataset && e.target.dataset.b==='revoke'){ e.preventDefault(); revokeGo(e.target.dataset.id); }
+});
+
+/* ================= chrome wiring & boot ================= */
+const reviewerIn = $('#reviewerIn');
+reviewerIn.value = localStorage.getItem('qm-reviewer') || '';
+reviewerIn.addEventListener('input', ()=>{
+  localStorage.setItem('qm-reviewer', reviewerIn.value.trim()); reviewerIn.classList.remove('need');
+  Object.keys(UI.err).forEach(k=>{ if(UI.err[k]===NEED_NAME) clearErr(k); });
+});
+$('#langBtn').onclick = ()=>{
+  lang = lang==='en' ? 'zh' : 'en';
+  localStorage.setItem('qm-lang', lang);
+  if(qsLang){ const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u); }
+  render();
+};
+async function reload(keepErrors){
+  if(BUSY) return;
+  if(keepErrors!==true) UI.err = {};
+  try{ await load(); LOAD_ERR = null; delete UI.err.load; }catch(e){ if(!D.sb) LOAD_ERR = e.message; else UI.err.load = e.message; }
+  render();
+}
+$('#reloadBtn').onclick = () => reload();
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && D.sb) reload(true); });
+window.addEventListener('pageshow', e=>{ if(e.persisted) reload(true); });
+let rz; window.addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(drawCharts, 120); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawCharts);
+
+(async function(){
+  renderChrome();
+  try{
+    const [st, ops] = await Promise.all([api('/status'), api('/op-types').catch(()=>[])]);
+    D.status = st; D.optypes = ops;
+    const badge = $('#modeBadge .tb-value');
+    badge.dataset.mode = st.mode;
+    badge.dataset.label = `LIVE · ${st.model}`;
+    badge.classList.toggle('live', st.mode==='live');
+    await load();
+  }catch(e){ LOAD_ERR = e.message; }
+  render();
+})();
+</script>
+</body>
+</html>

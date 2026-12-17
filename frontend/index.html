@@ -43,7 +43,7 @@ header>div:last-child{border-right:none}
 .dot.b{background:var(--blue);border-color:var(--blue)}
 .dot.k{background:var(--ink)}
 .dot.r{background:var(--red);border-color:var(--red)}
-.lang-btn{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+.lang-btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
   background:none;border:1.5px solid var(--ink);padding:3px 10px;cursor:pointer;color:var(--ink)}
 .lang-btn:hover{background:var(--ink);color:var(--paper)}
 .lang-btn b{font-weight:600;color:inherit;font-size:10.5px;text-transform:none;letter-spacing:.08em}
@@ -65,7 +65,7 @@ nav{border-right:2px solid var(--ink);padding:22px 0;background:var(--paper-2)}
 nav .rail-note{margin:26px 18px 0;padding-top:14px;border-top:1px dashed var(--line);
   font-family:var(--mono);font-size:9.5px;line-height:1.7;color:#7a7562}
 /* ---- stage area ---- */
-#stage{padding:26px 30px 44px;overflow-x:hidden}
+#stage{padding:26px 30px 44px;overflow-x:clip}
 .stage-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
 .stage-head h2{font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-stretch:85%}
 .stage-head .mono{font-family:var(--mono);font-size:11px;color:#7a7562}
@@ -110,6 +110,43 @@ td.mono{font-family:var(--mono);font-size:12px}
 .chip.high{color:var(--green);border-color:var(--green)}
 .chip.medium{color:var(--amber);border-color:var(--amber)}
 .chip.low{color:var(--red);border-color:var(--red)}
+.chip.rule{color:var(--blue);border-color:var(--blue)}
+.chip.engineer{color:var(--green);border-color:var(--green)}
+/* provenance of an extracted value: where in the source it was found */
+.prov{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;border:1px solid var(--line);color:#5b5748;
+  padding:0 4px;border-radius:2px;margin-left:6px;white-space:nowrap;cursor:default}
+.prov.dwg{border-color:var(--green);color:var(--green)}
+.prov.none{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+tr.locating td{background:var(--blue-soft)}
+/* drawing viewer: stays on screen while the card is reviewed, zooms to the callout */
+.viewer{position:sticky;top:8px;z-index:6;box-shadow:0 6px 0 -3px rgba(25,24,19,.12)}
+.viewer .vp{height:270px;background:#fdfdfb;overflow:hidden;border-top:1px solid var(--line-soft)}
+.viewer svg{width:100%;height:100%;display:block}
+.viewer img{height:100%;display:block;margin:0 auto}
+.viewer svg text.hl{fill:var(--red);font-weight:700}
+.viewer svg rect.hl-box{fill:rgba(169,36,25,.07);stroke:var(--red);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.vp-btn{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line);background:none;padding:1px 7px;cursor:pointer;color:#5b5748}
+.vp-btn:hover{border-color:var(--blue);color:var(--blue)}
+/* feedback carried in from earlier quotes */
+.carry{font-family:var(--mono);font-size:10.5px;line-height:1.6;color:#6b1710;border-left:3px solid var(--red);
+  background:var(--red-soft);padding:6px 10px;margin-top:8px;max-width:64ch}
+.carry b{font-weight:600}
+.tag-rule{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--blue);
+  border:1px solid var(--blue);padding:0 4px;border-radius:2px;margin-left:6px;white-space:nowrap}
+tr.row-rule td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+.mini{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);background:#fff;padding:3px 6px;color:var(--ink)}
+.mini:focus{outline:none;border-color:var(--blue)}
+.excl-scope{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:#5b5748}
+.who{margin-left:auto;display:flex;gap:14px;align-items:center}
+.who label{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7562}
+.who input{font-family:var(--mono);font-size:11px;border:none;border-bottom:1px dashed var(--line);background:none;
+  width:118px;padding:1px 2px;color:var(--ink)}
+.who input:focus{outline:none;border-bottom-color:var(--blue)}
+.nav-link{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--blue);text-decoration:none;
+  border-bottom:1px solid var(--blue);white-space:nowrap}
+.meas{display:grid;grid-template-columns:repeat(6,auto) 1fr;gap:6px 22px;align-items:end;font-family:var(--mono);font-size:11px}
+.meas .k{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#7a7562}
+.meas .v{font-size:15px;font-weight:600}
 .flag-box{border:1.5px dashed var(--red);background:var(--red-soft);padding:12px 16px;margin-bottom:18px}
 .flag-box .panel-cap{border:none;padding:0 0 6px;color:var(--red)}
 .flag-box li{font-size:12.5px;margin-left:18px;padding:2px 0;color:#6b1710}
@@ -222,8 +259,8 @@ footer{border-top:2px solid var(--ink);padding:10px 18px;display:flex;justify-co
     <h1>Quote<span>Mind</span></h1>
     <p id="tagline">AI RFQ → Quotation pipeline · human-in-the-loop workbench</p>
   </div>
-  <div><div class="tb-label" data-i18n="tb_rfq">RFQ Ref.</div><div class="tb-value">2026-0847</div></div>
-  <div><div class="tb-label" data-i18n="tb_part">Part</div><div class="tb-value">GS-4032 Rev. B</div></div>
+  <div><div class="tb-label" data-i18n="tb_rfq">RFQ Ref.</div><div class="tb-value" id="rfqRef">—</div></div>
+  <div><div class="tb-label" data-i18n="tb_part">Part</div><div class="tb-value" id="partRef">—</div></div>
   <div id="modeBadge"><div class="tb-label" data-i18n="tb_mode">Mode</div><div class="tb-value">…</div></div>
 </header>
 
@@ -232,7 +269,11 @@ footer{border-top:2px solid var(--ink);padding:10px 18px;display:flex;justify-co
   <span><i class="dot k"></i><span data-i18n="legend_k">source fact</span></span>
   <span><i class="dot b"></i><span data-i18n="legend_b">AI draft — editable, engineer signs off</span></span>
   <span><i class="dot r"></i><span data-i18n="legend_r">flags &amp; approvals</span></span>
-  <button class="lang-btn" id="langBtn" title="切换到中文界面"><b>EN</b> / 中</button>
+  <div class="who">
+    <label for="reviewerIn" data-i18n="who_lab">Reviewer</label><input id="reviewerIn" maxlength="40" autocomplete="off">
+    <a class="nav-link" href="/feedback.html" data-i18n="nav_feedback">Feedback &amp; scoreboard →</a>
+    <button class="lang-btn" id="langBtn" title="切换到中文界面"><b>EN</b> / 中</button>
+  </div>
 </div>
 
 <main>
@@ -292,7 +333,7 @@ en:{
   s30_d:n=>`Deterministic feature matching over ${n} historical parts — every score is explainable, no LLM involved. Cost history transfers only where the basis is comparable.`,
   s30_top:'Top matches', s30_score:'score / 100', score:'SCORE',
   s30_plant:'plant', s30_life:'pcs lifetime',
-  s30_ct:'COST TRANSFERABLE', s30_geo:'GEOMETRY ONLY',
+  s30_ct:'COST TRANSFERABLE', s30_geo:'NOT A COST BASIS',
   s30_twins:'⚑ Geometry twins excluded from costing',
   s30_hint:'Approving accepts this reference set as the cost-calibration basis. Exclude any reference you know is unrepresentative — excluded parts never reach OP 40.',
   excl_btn:'Exclude', incl_btn:'Re-include',
@@ -315,6 +356,9 @@ en:{
   conflict_title:'⚑ Contradiction inside the feature card',
   conflict_hint:g=>`The part material reads <b>${g}</b>, but the lines below name a different grade. A card approved as engineering truth must not hold two materials — correct them, or confirm the difference is deliberate (a mating part, a coating, a supplier note).`,
   conflict_go:'Go to field', conflict_ack:'Confirm deliberate', conflict_acked:'Confirmed ✓',
+  fam_unknown:'not a known family',
+  need_family:'The part type is outside the controlled vocabulary of part families, so the part history cannot be searched by it. Choose the family before release.',
+  need_dims:'The model left a value empty rather than guess it. Read it off the drawing and enter it before release: ',
   need_conflict:'The feature card still names more than one material. Correct the lines flagged as contradictory — or confirm the difference is deliberate — before release.',
   audit_conflict:'Material differences confirmed deliberate',
   need_lines:'At least one BOM line and one routing operation must remain.',
@@ -350,6 +394,45 @@ en:{
   approve:'Approve — release to next op',
   final:'Final sign-off — release quotation', released:'Quotation released ✓',
   final_hint:'In production this pushes the quote to the ERP/CRM and archives the full decision trail — every AI draft, every human edit, every basis reference.',
+
+  who_lab:'Reviewer', nav_feedback:'Feedback & scoreboard →',
+  src_locked:'no demo snapshot — live backend only',
+  s10_load_dyn:d=>`Reading drawing ${d} — extracting features, tolerances, critical requirements`,
+  s40_load_dyn:q=>`Rolling up costs for ${q} pcs scenarios — drafting quotation letter`,
+  chk_quote_dyn:q=>[...q.map(n=>`Cost roll-up @ ${n} pcs`),'Tooling & lead time','Assumptions & risks','Quotation letter draft'],
+  vw_title:'Source drawing — hover a row to locate its value', vw_fit:'Fit', vw_raster:'Raster upload — values are not located automatically',
+  prov_dwg:'DWG', prov_mail:'MAIL', prov_none:'NOT IN SOURCE', prov_na:'—',
+  prov_dwg_t:'Found on the drawing — hover to locate', prov_mail_t:'Not on the drawing; found in the RFQ e-mail',
+  prov_none_t:'Could not be located on the drawing or in the e-mail — verify against the source',
+  prov_flag:n=>`⚑ ${n} extracted value${n>1?'s':''} could not be located in the source documents`,
+  prov_flag_hint:'A deterministic text match found no trace of these on the drawing or in the e-mail. They may be derived, paraphrased — or invented. Check each one before approving.',
+  s30_note:(a,d,q)=>`<b>Standing note</b> · ${a} · ${d} · from quote ${q}`,
+  s30_note_until:d=>` · valid until ${d}`,
+  s30_note_kept:'Excluded by default because of this note. Re-include only if it no longer applies to this RFQ.',
+  s30_reinc_note:'Re-include for this quote', s30_excl_again:'Apply the note again',
+  s30_overridden:'Note overridden for this quote — the override is recorded against the note.',
+  scope_lab:'Applies to', scope_quote:'this quote only', scope_standing:'future quotes too (standing note)',
+  scope_until:'valid until (optional)',
+  s30_postcalc:q=>`POST-CALCULATION · ${q}`, s30_nocost:'no actual cost on record',
+  dq_title:'⚑ Data quality — history records the search could not fully use',
+  dq_nocost:n=>`${n} record${n>1?'s':''} without an actual cost (usable as routing reference only): `,
+  dq_unmapped:n=>`${n} record${n>1?'s':''} filed outside the controlled vocabulary — not matched structurally, may hide a duplicate: `,
+  tag_rule:id=>`RULE ${id}`, rules_title:'Rules applied to this draft',
+  rule_added:(id,op)=>`${id} added OP ${op}`, rule_present:(id,op)=>`${id} checked — already covered by OP ${op}`,
+  rules_hint:'Approved rules are applied after the model, as plain code. Strike a rule-added operation if it does not fit — the override is counted against the rule.',
+  optype_ph:'operation type…', need_optype:'Choose an operation type for each operation you added — recurring additions are grouped by type and proposed as rules.',
+  need_optext:'Describe each line you added before release (the placeholder text is still there).',
+  meas_title:'Pilot measurement — this quote', meas_touch:'active review', meas_rework:'of which rework', meas_wait:'model wait',
+  meas_min:'min', meas_s:'s', meas_base:'manual baseline (min)', meas_src:'baseline is', meas_est:'an estimate', meas_meas:'measured',
+  meas_hint:'Active review time counts only while this tab is visible and in use. Leave the baseline empty if unknown — the quote is then left out of net-saving totals rather than guessed.',
+  audit_title_id:q=>`Engineer decisions — archived with quote ${q}`,
+  audit_notes:'Standing notes', audit_note_applied:'applied', audit_note_over:'overridden',
+  archive_fail:'The decisions of this stage could not be archived, so the stage was not released',
+  released_id:q=>`Quotation ${q} released and archived ✓`,
+  after_title:'Archived', after_text:q=>`Quote ${q}: every AI draft, your final version of each stage, your decisions and the review time are in the feedback store. Standing notes and approved rules now apply to the next RFQ.`,
+  after_next:'Start next RFQ', after_board:'Open scoreboard',
+  locked_released:'Released — the archive is read-only. Start a new RFQ to continue.',
+  final_hint2:'Releasing archives the full decision trail — every AI draft, every human edit, every basis reference, review time per stage. In production the quote is also pushed to ERP/CRM.',
   err:'⚑ Backend not reachable', err_start:'Start it with:',
 },
 zh:{
@@ -396,7 +479,7 @@ zh:{
   s30_d:n=>`在 ${n} 个历史零件上做确定性特征匹配——每个分数都可解释，不经过 LLM。只有基准可比时，成本历史才可迁移。`,
   s30_top:'最佳匹配', s30_score:'评分 / 100', score:'评分',
   s30_plant:'工厂', s30_life:'件累计',
-  s30_ct:'成本可迁移', s30_geo:'仅几何参考',
+  s30_ct:'成本可迁移', s30_geo:'不作成本基准',
   s30_twins:'⚑ 几何双胞胎——已从成本校准中排除',
   s30_hint:'批准即接受该参考集作为成本校准基准。你知道不具代表性的参考件请排除——被排除的零件不会进入 OP 40。',
   excl_btn:'排除', incl_btn:'重新纳入',
@@ -419,6 +502,9 @@ zh:{
   conflict_title:'⚑ 特征卡内部存在矛盾',
   conflict_hint:g=>`零件材料写的是 <b>${g}</b>，但下列条目写着另一种牌号。签发为工程事实的卡片不能同时存在两个材料——请修正，或确认该差异是有意的（配对件、镀层、供应商备注等）。`,
   conflict_go:'去修改', conflict_ack:'确认无冲突', conflict_acked:'已确认 ✓',
+  fam_unknown:'不在受控词表内',
+  need_family:'零件类型不在零件族受控词表内，无法据此检索零件历史。请先选择零件族再放行。',
+  need_dims:'模型未填写以下数值（不作猜测）。请对照图纸填入后再放行：',
   need_conflict:'特征卡中仍存在一个以上的材料牌号。请修正被标记的矛盾条目——或确认该差异是有意的——再放行。',
   audit_conflict:'已确认为有意的材料差异',
   need_lines:'BOM 与工艺至少各需保留一行。',
@@ -453,6 +539,45 @@ zh:{
   approve:'批准——放行至下一工序',
   final:'最终签发——放行报价', released:'报价已签发 ✓',
   final_hint:'生产环境中，签发会将报价推入 ERP/CRM，并归档完整决策链——每份 AI 草稿、每次人工修改、每条依据引用。',
+
+  who_lab:'审核人', nav_feedback:'反馈与计分表 →',
+  src_locked:'无演示快照——仅 live 后端可用',
+  s10_load_dyn:d=>`正在读取图纸 ${d}——抽取特征、公差与关键要求`,
+  s40_load_dyn:q=>`正在按 ${q} 件场景汇总成本——起草报价信`,
+  chk_quote_dyn:q=>[...q.map(n=>`${n} 件成本汇总`),'工装与交期','假设与风险','报价信草稿'],
+  vw_title:'来源图纸——悬停某一行即可定位该值', vw_fit:'全图', vw_raster:'上传的位图——不自动定位',
+  prov_dwg:'图纸', prov_mail:'邮件', prov_none:'来源中未找到', prov_na:'—',
+  prov_dwg_t:'已在图纸上找到——悬停定位', prov_mail_t:'图纸上未找到；在询价邮件中找到',
+  prov_none_t:'图纸与邮件中均未定位到该值——请对照来源核实',
+  prov_flag:n=>`⚑ ${n} 个抽取值未能在来源文件中定位`,
+  prov_flag_hint:'确定性文本比对未在图纸或邮件中找到这些值的出处。它们可能是推导或转述所得，也可能是模型编造。批准前请逐条核对。',
+  s30_note:(a,d,q)=>`<b>常设备注</b> · ${a} · ${d} · 来自报价单 ${q}`,
+  s30_note_until:d=>` · 有效期至 ${d}`,
+  s30_note_kept:'因该备注默认排除。仅当备注不适用于本询价单时才重新纳入。',
+  s30_reinc_note:'本单重新纳入', s30_excl_again:'重新应用备注',
+  s30_overridden:'本单已覆盖该备注——覆盖记录将计入该备注。',
+  scope_lab:'适用范围', scope_quote:'仅本单', scope_standing:'后续报价单同样适用（常设备注）',
+  scope_until:'有效期至（可选）',
+  s30_postcalc:q=>`后算入库 · ${q}`, s30_nocost:'无实际成本记录',
+  dq_title:'⚑ 数据质量——检索未能充分利用的历史记录',
+  dq_nocost:n=>`${n} 条记录缺少实际成本（仅可作工艺参考）：`,
+  dq_unmapped:n=>`${n} 条记录未按受控词表归档——无法结构化匹配，可能掩盖重复件：`,
+  tag_rule:id=>`规则 ${id}`, rules_title:'本草稿已应用的规则',
+  rule_added:(id,op)=>`${id} 补入工序 OP ${op}`, rule_present:(id,op)=>`${id} 已检查——OP ${op} 已覆盖`,
+  rules_hint:'已批准的规则在模型输出之后以确定性代码应用。规则补入的工序如不适用可删除，删除将计入该规则的覆盖次数。',
+  optype_ph:'工序类型…', need_optype:'请为每道新增工序选择工序类型——重复出现的新增按类型归并，并提议为规则。',
+  need_optext:'放行前请填写新增行的内容（当前仍为占位文字）。',
+  meas_title:'试点计量——本报价单', meas_touch:'有效审核时间', meas_rework:'其中返工', meas_wait:'模型等待',
+  meas_min:'分钟', meas_s:'秒', meas_base:'手工基线（分钟）', meas_src:'基线来源', meas_est:'估计值', meas_meas:'实测值',
+  meas_hint:'有效审核时间仅在本页面可见且有操作时累计。基线未知时请留空——该报价单将不计入净节省合计，而不是以猜测值计入。',
+  audit_title_id:q=>`工程师决策——已随报价单 ${q} 归档`,
+  audit_notes:'常设备注', audit_note_applied:'已应用', audit_note_over:'已覆盖',
+  archive_fail:'本阶段的决策未能归档，因此未放行',
+  released_id:q=>`报价单 ${q} 已签发并归档 ✓`,
+  after_title:'已归档', after_text:q=>`报价单 ${q}：各阶段的 AI 草稿、人工终稿、全部决策与审核时间已写入反馈库。常设备注与已批准的规则将作用于下一张询价单。`,
+  after_next:'开始下一张询价单', after_board:'打开计分表',
+  locked_released:'已签发——归档只读。如需继续，请开始新的询价单。',
+  final_hint2:'签发即归档完整决策链——每份 AI 草稿、每次人工修改、每条依据引用、各阶段审核时间。生产环境中报价同时推入 ERP/CRM。',
   err:'⚑ 后端未连接', err_start:'启动命令：',
 },
 };
@@ -460,11 +585,43 @@ let lang = localStorage.getItem('qm-lang') || 'en';
 const t = k => (L[lang][k] ?? L.en[k] ?? k);
 
 /* ================= state & helpers ================= */
-const S = { rfq:null, card:null, matches:null, matchesUsed:null, bom:null, routing:null, quote:null,
+const freshState = () => ({ rfq:null, card:null, matches:null, matchesUsed:null, bom:null, routing:null, quote:null,
             source:'sample', uploadId:null, uploadUrl:null, edits:{}, excluded:{},
-            removed:{bom:{},rt:{}}, added:{bom:[],rt:[]}, ackLow:{}, ackConflict:false };
+            removed:{bom:{},rt:{}}, added:{bom:[],rt:[]}, ackLow:{}, ackConflict:false,
+            rfqId:null, sample:null, svgText:null, quoteId:null, released:false,
+            ai:{},            // each AI draft exactly as received — the "before" of every eval case
+            exclScope:{},     // part_no -> {scope:'quote'|'standing', until}
+            noteOverride:{},  // part_no -> true when a standing note is overridden for this quote
+            prov:null, baseline:'', baselineSrc:'estimate' });
+let S = freshState();
 let current = 0, done = -1;   // done = highest approved stage index
-let MODE = 'demo';
+let MODE = 'demo', RFQS = [], OPTYPES = [], FAMILIES = [];
+
+/* ================= feedback store plumbing =================
+   Until this existed the "engineer decisions" lived in this tab only. Every
+   approval now writes the stage to the server: the AI draft as received, the
+   engineer's final version, each decision, and the active review time. */
+const STAGE_KEYS = ['intake','drawing','retrieve','bom_routing','quote'];
+const freshTimer = () => ({ stage:null, ms:[0,0,0,0,0], rework:[0,0,0,0,0], wait:[0,0,0,0,0],
+                            approved:[false,false,false,false,false] });
+let T = freshTimer();
+let lastAct = Date.now();
+['mousemove','keydown','wheel','click','touchstart'].forEach(ev=>
+  document.addEventListener(ev, ()=>{ lastAct = Date.now(); }, {passive:true, capture:true}));
+const fmtMin = ms => (ms/60000).toFixed(1);
+/* Active review time: counted per second, only while the stage is on screen,
+   the tab is visible and there was input in the last minute. Time spent on a
+   stage after it was first approved is rework. */
+setInterval(()=>{
+  if(T.stage==null || document.hidden || Date.now()-lastAct > 60000) return;
+  T.ms[T.stage] += 1000;
+  if(T.approved[T.stage]) T.rework[T.stage] += 1000;
+  const n = document.getElementById('touchNow');
+  if(n) n.textContent = fmtMin(T.ms.reduce((a,b)=>a+b,0));
+  const w = document.getElementById('reworkNow');
+  if(w) w.textContent = fmtMin(T.rework.reduce((a,b)=>a+b,0));
+}, 1000);
+const reviewer = () => (localStorage.getItem('qm-reviewer')||'').trim() || 'engineer';
 
 const $ = sel => document.querySelector(sel);
 const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; };
@@ -476,11 +633,15 @@ function setPath(obj, path, val){
   const target = keys.reduce((o,k)=>o?.[k.match(/^\d+$/)?+k:k], obj);
   if(target) target[last.match(/^\d+$/)?+last:last] = val;
 }
+const NUM_PATH = /(_mm|_min|_eur|_pct|per_pc|_kg|\.amount|_weeks|quantities\.\d+)$/;
 /* editable cell bound to state path; numeric paths parse back to number */
 function ed(root, path, cls='', fmt=null){
   const raw = getPath(S, path);
-  const isNum = typeof raw === 'number';
-  const v = fmt ? fmt(raw) : raw;
+  // A model that refuses to invent a number returns null: the field stays
+  // numeric and shows as "?" until the engineer supplies the value.
+  const missing = raw == null && NUM_PATH.test(path);
+  const isNum = typeof raw === 'number' || missing;
+  const v = missing ? '?' : (fmt ? fmt(raw) : raw);
   const prior = S.edits[path];
   const orig = prior ? prior.from : String(v);
   const field = path.split('.').filter(k=>!/^\d+$/.test(k)).pop().replace(/_/g,' ');
@@ -670,9 +831,207 @@ function refreshTotals(){
 
 async function api(path, body){
   const r = await fetch('/api'+path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {});
-  if(!r.ok) throw new Error(path+' → HTTP '+r.status);
+  if(!r.ok){
+    let detail = '';
+    try{ detail = (await r.json()).detail || ''; }catch(_){}
+    throw new Error(`${path} → HTTP ${r.status}${detail?` — ${typeof detail==='string'?detail:JSON.stringify(detail)}`:''}`);
+  }
   return r.json();
 }
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function rowOf(path){
+  let m = /^bom\.bom_lines\.(\d+)\./.exec(path);
+  if(m){ const row = S.bom?.bom_lines[+m[1]]; return {kind:'bom', row, kept: row ? bomKept(row) : false}; }
+  m = /^routing\.routing\.(\d+)\./.exec(path);
+  if(m){ const row = S.routing?.routing[+m[1]]; return {kind:'rt', row, kept: row ? rtKept(row) : false}; }
+  return null;
+}
+
+/* What one approved stage sends to the archive. Counted from state, not from
+   the DOM: "shown" is every AI-drafted value the engineer could have changed,
+   "edited" is how many they did change (plus AI lines they struck). Lines the
+   engineer added are not edits of a draft — they are reported as additions. */
+function stagePayload(i){
+  const base = {stage:STAGE_KEYS[i], reviewer:reviewer(), review_ms:T.ms[i], rework_ms:T.rework[i],
+                ai_wait_ms:T.wait[i], shown_fields:0, edited_fields:0, decisions:[], confidence:[]};
+  const editsOf = (...prefixes) => Object.entries(S.edits).filter(([p])=>prefixes.some(x=>p.startsWith(x)));
+  if(i===0){
+    base.final_output = {rfq_id:S.rfqId, source:S.source, rfq_text:S.rfq, upload_id:S.uploadId};
+  } else if(i===1){
+    const c = S.card, ed = editsOf('card.');
+    base.ai_output = S.ai.card; base.final_output = c;
+    base.shown_fields = 5 + Math.min(2,(c.quantities||[]).length) + c.features.length + c.critical_requirements.length;
+    base.edited_fields = ed.length;
+    base.decisions = ed.map(([path,v])=>({type:'edit', path, from:v.from, to:v.to}));
+    if(S.ackConflict) cardConflicts().hits.forEach(h=>base.decisions.push({type:'ack_conflict', grades:h.grades, text:h.text}));
+    if(S.prov) base.decisions.push({type:'provenance', ...S.prov});
+    base.confidence = Object.entries(c.field_confidence||{}).map(([f,level])=>({id:f, level,
+      changed: ed.some(([p])=>p==='card.'+f || p.startsWith('card.'+f+'.'))}));
+  } else if(i===2){
+    const m = S.matches; let changed = 0;
+    base.ai_output = S.ai.matches;
+    m.matches.forEach(x=>{
+      const pn = x.part.part_no, ex = S.excluded[pn], note = x.standing_note;
+      if(note){
+        if(ex!==undefined) base.decisions.push({type:'note_applied', part_no:pn, note_id:note.id});
+        else { base.decisions.push({type:'note_override', part_no:pn, note_id:note.id}); changed++; }
+      } else if(ex!==undefined){
+        const sc = S.exclScope[pn] || {};
+        base.decisions.push({type:'exclude_ref', part_no:pn, reason:ex.trim(), scope:sc.scope||'quote',
+                             valid_until:(sc.scope==='standing' && sc.until) || null, score:x.score});
+        changed++;
+      }
+    });
+    base.final_output = {used:m.matches.filter(x=>S.excluded[x.part.part_no]===undefined).map(x=>x.part.part_no),
+                         excluded:Object.keys(S.excluded)};
+    base.shown_fields = m.matches.length; base.edited_fields = changed;
+  } else if(i===3){
+    const b = S.bom, r = S.routing;
+    const aiBom = b.bom_lines.filter(l=>!l._added), aiOps = r.routing.filter(o=>!o._added);
+    base.ai_output = {bom:S.ai.bom, routing:S.ai.routing};
+    base.final_output = {bom:{...b, bom_lines:b.bom_lines.filter(bomKept)}, routing:{...r, routing:r.routing.filter(rtKept)}};
+    base.shown_fields = aiBom.length*3 + aiOps.length*4;
+    const ed = editsOf('bom.','routing.').filter(([p])=>{ const ro = rowOf(p); return !ro || (ro.row && !ro.row._added && ro.kept); });
+    ed.forEach(([path,v])=>{ const ro = rowOf(path);
+      base.decisions.push({type:'edit', path, from:v.from, to:v.to,
+                           label: ro?.row ? (ro.kind==='bom' ? ro.row.item : ro.row.operation) : undefined}); });
+    aiBom.filter(l=>!bomKept(l)).forEach(l=>base.decisions.push({type:'remove_line', kind:'bom', key:l.pos, label:l.item}));
+    aiOps.filter(o=>!rtKept(o)).forEach(o=>base.decisions.push({type:'remove_line', kind:'rt', key:o.op, label:o.operation, rule_id:o._rule||null}));
+    b.bom_lines.filter(l=>l._added && bomKept(l)).forEach(l=>base.decisions.push({type:'add_line', kind:'bom', key:l.pos,
+      label:l.item, spec:l.spec, est_unit_cost_eur:l.est_unit_cost_eur}));
+    r.routing.filter(o=>o._added && rtKept(o)).forEach(o=>base.decisions.push({type:'add_line', kind:'rt', key:o.op,
+      label:o.operation, op_type:o._op_type||null, workcenter:o.workcenter, setup_min:o.setup_min, cycle_min_per_pc:o.cycle_min_per_pc}));
+    aiOps.filter(o=>o.confidence==='low' && rtKept(o) && S.ackLow[o.op]).forEach(o=>base.decisions.push({type:'ack_low', op:o.op, label:o.operation}));
+    base.edited_fields = ed.length + base.decisions.filter(d=>d.type==='remove_line').length;
+    base.confidence = aiOps.map(o=>({id:'op'+o.op, level:o.confidence,
+      changed: !rtKept(o) || ed.some(([p])=>rowOf(p)?.row===o)}));
+  } else {
+    const q = S.quote, nA = q._origAssump ?? q.assumptions.length, nR = q._origRisks ?? q.risks.length;
+    const ed = editsOf('quote.').filter(([p])=>{
+      if(p==='quote.quote_letter_draft') return false;          // compared as a whole below
+      let m = /^quote\.assumptions\.(\d+)$/.exec(p); if(m && +m[1] >= nA) return false;
+      m = /^quote\.risks\.(\d+)$/.exec(p); if(m && +m[1] >= nR) return false;
+      return true; });
+    base.ai_output = S.ai.quote; base.final_output = q;
+    base.shown_fields = q.scenarios.length*2 + 4 + nA + nR + 1;
+    base.decisions = ed.map(([path,v])=>({type:'edit', path, from:v.from, to:v.to}));
+    const letterEdited = q.quote_letter_draft.trim() !== (S.ai.quote?.quote_letter_draft||'').trim();
+    if(letterEdited) base.decisions.push({type:'edit', path:'quote.quote_letter_draft', from:'(AI letter draft)', to:'(edited by engineer)'});
+    q.assumptions.slice(nA).forEach(x=>base.decisions.push({type:'add_note', kind:'assumption', text:x}));
+    q.risks.slice(nR).forEach(x=>base.decisions.push({type:'add_note', kind:'risk', text:x}));
+    base.edited_fields = ed.length + (letterEdited ? 1 : 0);
+  }
+  return base;
+}
+
+async function logStage(i){
+  if(!S.quoteId){
+    const r = await api('/quotes', {rfq_id: S.source==='custom' ? 'custom' : S.rfqId, reviewer: reviewer()});
+    S.quoteId = r.quote_id;
+  }
+  await api(`/quotes/${S.quoteId}/stage`, stagePayload(i));
+  T.approved[i] = true;
+}
+function logGate(i, gate, detail){
+  if(S.quoteId) api(`/quotes/${S.quoteId}/gate`, {stage:STAGE_KEYS[i], gate, detail:String(detail||'').slice(0,300)}).catch(()=>{});
+}
+/* Re-running a stage replaces everything downstream of it: decisions that
+   referred to the old drafts must not be archived against the new ones. */
+function clearDownstream(i){
+  const drop = (...px) => Object.keys(S.edits).forEach(p=>{ if(px.some(x=>p.startsWith(x))) delete S.edits[p]; });
+  if(i<=0){ drop('card.'); S.ackConflict = false; S.prov = null; }
+  if(i<=1){ S.excluded = {}; S.exclScope = {}; S.noteOverride = {}; }
+  if(i<=2){ drop('bom.','routing.'); S.removed = {bom:{},rt:{}}; S.added = {bom:[],rt:[]}; S.ackLow = {}; }
+  if(i<=3){ drop('quote.'); }
+  done = i;                                   // later stages need a fresh approval
+}
+
+/* ---- provenance: where in the source does an extracted value appear? ----
+   A deterministic text match, not a second model call. Values that carry a
+   number (Ø25, h6, W30, 54-58, 0.02 …) are compared with the text elements of
+   the drawing and with the RFQ e-mail. */
+const normTok = s => String(s||'').replace(/[Øø⌀]/g,'ø').replace(/[–—]/g,'-').replace(/°/g,' ').toLowerCase()
+  .replace(/ø\s+(?=\d)/g,'ø').replace(/(\d)\s*x\s*(?=\d)/g,'$1 ').replace(/[,;:()\[\]"]/g,' ');
+function valueTokens(s){
+  return [...new Set(normTok(s).split(/\s+/).map(x=>x.replace(/^[^a-z0-9ø]+|[^a-z0-9]+$/g,'')).filter(x=>/\d/.test(x)))];
+}
+const wordTokens = s => [...new Set(normTok(s).match(/[a-z]{4,}/g) || [])];
+const VW = { svg:null, nodes:[], full:null };   // drawing viewer state
+function locate(spec){
+  const want = new Set(valueTokens(spec));
+  if(!want.size) return {kind:'na', nodes:[]};
+  let hit = VW.nodes.filter(n=>{
+    const h = n.tokens.filter(x=>want.has(x)).length;
+    return h>0 && (h===n.tokens.length || h>=2);
+  });
+  if(!hit.length){
+    // A value quoted inside a longer note ("… Bearing seats ground, Ra 0.4"):
+    // one shared number plus most of the wording.
+    const words = wordTokens(spec);
+    if(words.length >= 2) hit = VW.nodes.filter(n=>
+      n.tokens.some(x=>want.has(x)) && words.filter(w=>n.words.has(w)).length/words.length >= 0.6);
+  }
+  if(hit.length) return {kind:'dwg', nodes:hit};
+  const mail = new Set(valueTokens(S.rfq));
+  const mh = [...want].filter(x=>mail.has(x)).length;
+  if(mh>0 && mh/want.size >= 0.5) return {kind:'mail', nodes:[]};
+  return {kind: VW.svg ? 'none' : (mh>0 ? 'mail' : 'na'), nodes:[]};
+}
+function provChip(spec){
+  const r = locate(spec);
+  if(r.kind==='na') return '';
+  return `<span class="prov ${r.kind}" title="${esc(t('prov_'+r.kind+'_t'))}">${t('prov_'+r.kind)}</span>`;
+}
+function viewTo(box, ms=180){
+  const svg = VW.svg; if(!svg) return;
+  const from = svg.getAttribute('viewBox').split(/\s+/).map(Number), to = [box.x,box.y,box.w,box.h], t0 = performance.now();
+  const step = now=>{
+    const k = Math.min(1,(now-t0)/ms), e = k*(2-k);
+    svg.setAttribute('viewBox', from.map((a,j)=>(a+(to[j]-a)*e).toFixed(1)).join(' '));
+    if(k<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function showOnDrawing(spec){
+  const svg = VW.svg; if(!svg) return;
+  svg.querySelectorAll('.hl-box').forEach(n=>n.remove());
+  svg.querySelectorAll('text.hl').forEach(n=>n.classList.remove('hl'));
+  const hit = locate(spec).nodes;
+  if(!hit.length){ viewTo(VW.full); return; }
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  hit.forEach(n=>{
+    n.el.classList.add('hl');
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('class','hl-box');
+    r.setAttribute('x',n.box.x-6); r.setAttribute('y',n.box.y-4);
+    r.setAttribute('width',n.box.w+12); r.setAttribute('height',n.box.h+8);
+    svg.appendChild(r);
+    x0=Math.min(x0,n.box.x); y0=Math.min(y0,n.box.y); x1=Math.max(x1,n.box.x+n.box.w); y1=Math.max(y1,n.box.y+n.box.h);
+  });
+  const vp = svg.parentElement.getBoundingClientRect(), ar = vp.width/vp.height;
+  let w = Math.max((x1-x0)+160, 420), h = Math.max((y1-y0)+90, w/ar);
+  w = Math.max(w, h*ar);
+  viewTo({x:(x0+x1)/2-w/2, y:(y0+y1)/2-h/2, w, h});
+}
+function mountViewer(host){
+  VW.svg = null; VW.nodes = [];
+  if(!S.svgText) return;
+  host.innerHTML = S.svgText;
+  const svg = host.querySelector('svg'); if(!svg) return;
+  svg.removeAttribute('width'); svg.removeAttribute('height');
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  const vb = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+  VW.svg = svg; VW.full = {x:vb[0], y:vb[1], w:vb[2], h:vb[3]};
+  const inv = svg.getScreenCTM().inverse();
+  VW.nodes = [...svg.querySelectorAll('text')].map(el=>{
+    const r = el.getBoundingClientRect();
+    const a = new DOMPoint(r.left,r.top).matrixTransform(inv), b = new DOMPoint(r.right,r.bottom).matrixTransform(inv);
+    const text = el.textContent.replace(/^\s*\d+\.\s+/, '');     // drop the "4." of a numbered note
+    return {el, tokens:valueTokens(text), words:new Set(wordTokens(text)), box:{x:a.x, y:a.y, w:b.x-a.x, h:b.y-a.y}};
+  }).filter(n=>n.tokens.length);
+}
+
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 
 /* ================= chrome (header/legend/footer) ================= */
@@ -683,6 +1042,9 @@ function renderChrome(){
   $('#langBtn').innerHTML = lang==='en' ? '<b>EN</b> / 中' : 'EN / <b>中文</b>';
   const badge = $('#modeBadge .tb-value');
   if(badge.dataset.mode) badge.textContent = badge.dataset.mode==='live' ? badge.dataset.label : t('mode_demo');
+  const custom = S.source==='custom', sm = S.sample;
+  $('#rfqRef').textContent = (custom || !sm ? '—' : sm.id) + (S.quoteId ? ` · ${S.quoteId}` : '');
+  $('#partRef').textContent = custom || !sm ? (S.card ? `${S.card.drawing_no||'—'}` : '—') : `${sm.drawing_no} Rev. ${sm.revision}`;
 }
 
 /* ================= rail ================= */
@@ -718,13 +1080,26 @@ function approveBar(hint, onNext, opts={}){
   const bar = el('div','approve');
   const btn = el('button','stamp-btn',t('approve'));
   if(opts.disabled){ btn.disabled = true; btn.title = opts.disabledReason || ''; }
+  if(S.released){ btn.disabled = true; btn.title = t('locked_released'); }
   btn.onclick = async ()=>{
     if(opts.validate){
       const problem = opts.validate();
-      if(problem){ alert(problem); opts.onInvalid?.(); return; }   // say what's wrong, then take them there
+      if(problem){
+        // A gate that refused an approval is a fact worth counting.
+        if(opts.stage!=null) logGate(opts.stage, typeof opts.gate==='function' ? opts.gate() : (opts.gate||'validation'), problem);
+        alert(problem); opts.onInvalid?.(); return;   // say what's wrong, then take them there
+      }
     }
     btn.disabled=true; slamStamp(btn); await wait(450);
-    try{ await onNext(); }
+    try{
+      if(opts.stage!=null){
+        try{ await logStage(opts.stage); }
+        catch(err){ throw new Error(`${t('archive_fail')} (${err.message})`); }
+        clearDownstream(opts.stage);
+      }
+      T.stage = null;                              // model wait is not review time
+      await onNext();
+    }
     catch(err){ alert(`${t('stage_fail')}: ${err.message}`); render(); }
   };
   bar.appendChild(btn);
@@ -732,7 +1107,7 @@ function approveBar(hint, onNext, opts={}){
   badge.id = 'editBadge';
   badge.dataset.editable = opts.editable ? '1' : '0';
   bar.appendChild(badge);
-  bar.appendChild(el('div','hint',hint));
+  bar.appendChild(el('div','hint', S.released ? t('locked_released') : hint));
   refreshEditBadge(badge);
   return bar;
 }
@@ -779,8 +1154,18 @@ function render(){
   const y = window.scrollY, same = lastStage===current;
   renderChrome(); renderRail();
   [rIntake,rCard,rMatches,rBomRouting,rQuote][current]();
+  T.stage = S.released ? null : current;    // the review clock follows the stage on screen
   window.scrollTo({top: same ? y : 0});   // in-stage edits must not throw the reader to the top
   lastStage = current;
+}
+
+/* ---- RFQ selection ---- */
+async function selectRfq(id){
+  const sample = await api('/sample' + (id ? `?rfq_id=${encodeURIComponent(id)}` : ''));
+  S = freshState(); T = freshTimer(); current = 0; done = -1; lastStage = null;
+  S.rfqId = sample.id; S.sample = sample; S.rfq = sample.rfq_text;
+  try{ S.svgText = await (await fetch(sample.drawing_svg_url)).text(); }catch(_){ S.svgText = null; }
+  render();
 }
 
 /* ---- OP10 intake ---- */
@@ -788,25 +1173,33 @@ function rIntake(){
   const stage=$('#stage');
   stage.innerHTML = stageHead(t('s10_t'),'10',t('s10_d'));
 
-  const custom = S.source==='custom';
+  const custom = S.source==='custom', sm = S.sample;
   const src = el('div','src-bar');
-  src.innerHTML = `<span class="src-lab">${t('src_label')}</span>
-    <button class="src-btn${custom?'':' on'}" id="srcSample">${t('src_sample')}</button>
-    <button class="src-btn${custom?' on':''}" id="srcCustom" ${MODE==='demo'?'disabled':''}>${t('src_custom')}</button>
+  src.innerHTML = `<span class="src-lab">${t('src_label')}</span>` +
+    RFQS.map(r=>{
+      const locked = MODE==='demo' && !r.demo_ready;
+      return `<button class="src-btn${!custom && r.id===S.rfqId?' on':''}" data-rfq="${esc(r.id)}" ${locked||S.quoteId?'disabled':''}
+        title="${esc(locked ? t('src_locked') : `${r.customer} — ${r.title}`)}">${esc(r.id)} · ${esc(r.drawing_no)}</button>`; }).join('') +
+    `<button class="src-btn${custom?' on':''}" id="srcCustom" ${MODE==='demo'||S.quoteId?'disabled':''}>${t('src_custom')}</button>
     <span class="src-note">${MODE==='demo'?t('src_demo_note'):(custom?t('src_rfq_note'):'')}</span>`;
   stage.appendChild(src);
-  src.querySelector('#srcSample').onclick = ()=>{ S.source='sample'; render(); };
+  src.querySelectorAll('[data-rfq]').forEach(b=>{
+    if(!b.disabled) b.onclick = ()=>{
+      if(custom && b.dataset.rfq===S.rfqId){ S.source='sample'; S.rfq = sm.rfq_text; render(); }
+      else selectRfq(b.dataset.rfq);
+    };
+  });
   const cbtn = src.querySelector('#srcCustom');
   if(!cbtn.disabled) cbtn.onclick = ()=>{ S.source='custom'; render(); };
 
   const g = el('div','intake');
   const p1 = el('div','panel'); p1.innerHTML =
-    `<div class="panel-cap"><span>${t('s10_mail')}</span><span>${custom?t('s50_editable'):'rfq_email.txt'}</span></div>
+    `<div class="panel-cap"><span>${t('s10_mail')}</span><span>${custom?t('s50_editable'):esc(sm.rfq_file)}</span></div>
      <pre class="rfq-pre" ${custom?'contenteditable="true" data-path="rfq" data-num="false" data-orig=""':''}>${esc(S.rfq)}</pre>`;
   const p2 = el('div','panel drawing-frame');
-  const imgSrc = custom ? S.uploadUrl : '/samples/GS-4032_RevB.svg';
+  const imgSrc = custom ? S.uploadUrl : sm.drawing_svg_url;
   p2.innerHTML =
-    `<div class="panel-cap"><span>${t('s10_att')}</span><span>${custom?(S.uploadId?t('src_uploaded'):'—'):'GS-4032_RevB'}</span></div>
+    `<div class="panel-cap"><span>${t('s10_att')}</span><span>${custom?(S.uploadId?t('src_uploaded'):'—'):esc(sm.drawing_svg.replace(/\.svg$/,''))}</span></div>
      ${custom?`<div class="upload-zone"><label>${t('src_upload')}</label><input type="file" id="drawingFile" accept=".png,.jpg,.jpeg"></div>`:''}
      ${imgSrc?`<img src="${imgSrc}" alt="drawing">`:''}`;
   g.append(p1,p2); stage.appendChild(g);
@@ -824,40 +1217,96 @@ function rIntake(){
 
   stage.appendChild(approveBar(t('s10_hint'),
     async ()=>{
-      loadingView(t('s10_load'), t('chk_drawing'));
+      loadingView(t('s10_load_dyn')(custom ? '' : `${sm.drawing_no} Rev. ${sm.revision}`), t('chk_drawing'));
       const t0=Date.now();
-      S.card = await api('/stage/drawing',{rfq_text:S.rfq, upload_id: custom ? S.uploadId : null});
+      S.card = await api('/stage/drawing',{rfq_text:S.rfq, upload_id: custom ? S.uploadId : null, rfq_id: custom ? null : S.rfqId});
+      T.wait[1] = Date.now()-t0;
+      S.ai.card = clone(S.card);
       await wait(Math.max(0, 2300-(Date.now()-t0)));
-      done=Math.max(done,0); current=1; render();
+      current=1; render();
     },
-    custom && !S.uploadId ? {disabled:true, disabledReason:t('src_need_file')} : {}));
+    {stage:0, ...(custom && !S.uploadId ? {disabled:true, disabledReason:t('src_need_file')} : {})}));
 }
 
 /* ---- OP20 feature card ---- */
+// Retrieval scores on the envelope: a card cannot be signed off with it unknown.
+const missingDims = () => ['max_dia_mm','length_mm'].filter(k=>typeof S.card?.[k] !== 'number');
+const familyOk = () => FAMILIES.some(f=>f.key===S.card?.part_type);
+let cardGate = 'material_conflict';
 function rCard(){
   const c=S.card, stage=$('#stage');
   stage.innerHTML = stageHead(t('s20_t'),'20',t('s20_d'),true);
   const conf = f => { const lv=c.field_confidence?.[f]; return lv?`<span class="chip ${lv}">${lv[0].toUpperCase()}</span>`:''; };
 
+  // The drawing stays on screen while the card is checked: verifying a value
+  // should not mean scrolling back to OP 10 and searching the sheet by eye.
+  const custom = S.source==='custom';
+  const vw = el('div','panel viewer');
+  vw.innerHTML = `<div class="panel-cap"><span>${custom?t('vw_raster'):t('vw_title')}</span>${custom?'':`<button class="vp-btn" id="vwFit">${t('vw_fit')}</button>`}</div>
+    <div class="vp" id="vwPort">${custom && S.uploadUrl?`<img src="${S.uploadUrl}" alt="drawing">`:''}</div>`;
+  stage.appendChild(vw);
+  if(!custom) mountViewer(vw.querySelector('#vwPort')); else { VW.svg = null; VW.nodes = []; }
+  vw.querySelector('#vwFit')?.addEventListener('click', ()=>showOnDrawing(''));
+
   const idw = el('div','panel'); idw.innerHTML = `<div class="panel-cap"><span>${t('s20_id')}</span></div>
     <div class="panel-body"><table><tbody>
       <tr><th style="width:32%">${t('th_part')}</th><td>${ed(0,'card.part_name')}</td><th style="width:14%">${t('th_drawing')}</th><td class="mono">${esc(c.drawing_no)} Rev. ${esc(c.revision)}</td></tr>
       <tr><th>${t('th_customer')}</th><td>${esc(c.customer)}</td><th>${t('th_qty')}</th><td class="mono">${ed(0,'card.quantities.0')} + ${ed(0,'card.quantities.1')}/yr ${conf('quantities')}</td></tr>
-      <tr><th>${t('th_material')}</th><td>${ed(0,'card.material')} ${conf('material')}</td><th>${t('th_gtol')}</th><td class="mono">${esc(c.general_tolerances)}</td></tr>
-      <tr><th>${t('th_envelope')}</th><td class="mono">Ø${ed(0,'card.max_dia_mm')} × ${ed(0,'card.length_mm')} mm ${conf('max_dia_mm')}</td><th>${t('th_type')}</th><td class="mono">${esc(c.part_type)}</td></tr>
+      <tr data-loc="${esc(c.material)}"><th>${t('th_material')}</th><td>${ed(0,'card.material')} ${conf('material')}${provChip(c.material)}</td><th>${t('th_gtol')}</th><td class="mono">${esc(c.general_tolerances)}</td></tr>
+      <tr data-loc="${esc(c.length_mm)}"><th>${t('th_envelope')}</th><td class="mono">Ø${ed(0,'card.max_dia_mm')} × ${ed(0,'card.length_mm')} mm ${conf('max_dia_mm')}</td><th>${t('th_type')}</th><td class="mono">
+        <select class="mini" id="famSel"${familyOk()?'':' style="border-color:var(--red);background:var(--red-soft)"'}>
+          ${familyOk()?'':`<option value="">${esc(c.part_type)} — ${t('fam_unknown')}</option>`}
+          ${FAMILIES.map(f=>`<option value="${esc(f.key)}"${c.part_type===f.key?' selected':''} title="${esc(f.label)}">${esc(f.key)}</option>`).join('')}
+        </select> ${conf('part_type')}</td></tr>
     </tbody></table></div>`;
   stage.appendChild(idw);
+  // Part family is what history is filed under: a value outside the list
+  // matches nothing, so it is chosen, never typed.
+  idw.querySelector('#famSel').onchange = e=>{
+    if(!e.target.value) return;
+    const orig = S.ai.card?.part_type ?? '';
+    S.card.part_type = e.target.value;
+    if(e.target.value !== orig) S.edits['card.part_type'] = {from:orig, to:e.target.value};
+    else delete S.edits['card.part_type'];
+    render();
+  };
 
   const ft = el('div','panel');
   ft.innerHTML = `<div class="panel-cap"><span>${t('s20_ft')}</span><span>${c.features.length} ${t('s20_items')}</span></div>
-    <div class="panel-body"><table><thead><tr><th style="width:24%">${t('th_feature')}</th><th style="width:36%">${t('th_spec')}</th><th>${t('th_impl')}</th></tr></thead>
-    <tbody>${c.features.map((f,i)=>`<tr><td>${esc(f.feature)}</td><td class="mono">${ed(0,`card.features.${i}.spec`)}</td><td>${esc(f.manufacturing_implication)}</td></tr>`).join('')}</tbody></table></div>`;
+    <div class="panel-body"><table><thead><tr><th style="width:26%">${t('th_feature')}</th><th style="width:36%">${t('th_spec')}</th><th>${t('th_impl')}</th></tr></thead>
+    <tbody>${c.features.map((f,i)=>`<tr data-loc-path="card.features.${i}.spec"><td>${esc(f.feature)}${provChip(f.spec)}</td><td class="mono">${ed(0,`card.features.${i}.spec`)}</td><td>${esc(f.manufacturing_implication)}</td></tr>`).join('')}</tbody></table></div>`;
   stage.appendChild(ft);
 
   const cr = el('div','panel');
   cr.innerHTML = `<div class="panel-cap"><span>${t('s20_cr')}</span></div>
-    <div class="panel-body"><ul class="note-list">${c.critical_requirements.map((x,i)=>`<li>${ed(0,`card.critical_requirements.${i}`)}</li>`).join('')}</ul></div>`;
+    <div class="panel-body"><ul class="note-list">${c.critical_requirements.map((x,i)=>`<li data-loc-path="card.critical_requirements.${i}">${ed(0,`card.critical_requirements.${i}`)}</li>`).join('')}</ul></div>`;
   stage.appendChild(cr);
+
+  // Hover or focus a row: the viewer zooms to where that value sits on the sheet.
+  stage.querySelectorAll('[data-loc],[data-loc-path]').forEach(row=>{
+    const show = ()=>{
+      stage.querySelectorAll('.locating').forEach(n=>n.classList.remove('locating'));
+      row.classList.add('locating');
+      showOnDrawing(row.dataset.locPath ? getPath(S, row.dataset.locPath) : row.dataset.loc);
+    };
+    row.addEventListener('mouseenter', show);
+    row.addEventListener('focusin', show);
+  });
+
+  // Extracted values with no trace in either source document.
+  const unlocated = !custom && VW.svg ? c.features.filter(f=>locate(f.spec).kind==='none') : [];
+  if(!custom && VW.svg){
+    const kinds = c.features.map(f=>locate(f.spec).kind);
+    S.prov = {on_drawing:kinds.filter(k=>k==='dwg').length, in_mail:kinds.filter(k=>k==='mail').length,
+              not_found:kinds.filter(k=>k==='none').length, not_checked:kinds.filter(k=>k==='na').length};
+  }
+  if(unlocated.length){
+    const fb = el('div','flag-box');
+    fb.innerHTML = `<div class="panel-cap">${t('prov_flag')(unlocated.length)}</div>
+      <ul>${unlocated.map(f=>`<li><b>${esc(f.feature)}</b> — ${esc(f.spec)}</li>`).join('')}</ul>
+      <p style="font-family:var(--mono);font-size:10.5px;margin-top:8px;color:#8a3226">${t('prov_flag_hint')}</p>`;
+    stage.appendChild(fb);
+  }
 
   if(c.review_flags?.length){
     const fb = el('div','flag-box');
@@ -875,12 +1324,33 @@ function rCard(){
       loadingView(t('s20_load'), t('chk_retrieval'));
       const t0=Date.now();
       S.matches = await api('/stage/retrieve',{card:S.card});
+      T.wait[2] = Date.now()-t0;
+      S.ai.matches = clone(S.matches);
+      // Loop A: a standing note from an earlier quote holds its part back by default.
+      S.matches.matches.forEach(x=>{ if(x.standing_note) S.excluded[x.part.part_no] = x.standing_note.reason; });
       await wait(Math.max(0, 1900-(Date.now()-t0)));
-      done=Math.max(done,1); current=2; render();
+      current=2; render();
     },
-    {editable:true,
-     validate:()=> (cardConflicts().hits.length && !S.ackConflict) ? t('need_conflict') : null,
+    {editable:true, stage:1, gate:()=>cardGate,
+     validate:()=>{
+       cardGate = 'missing_value';
+       if(missingDims().length) return t('need_dims') + missingDims().join(', ');
+       cardGate = 'family_not_in_vocabulary';
+       if(!familyOk()) return t('need_family');
+       cardGate = 'material_conflict';
+       return (cardConflicts().hits.length && !S.ackConflict) ? t('need_conflict') : null;
+     },
      onInvalid:()=>{
+       if(missingDims().length){
+         const node = document.querySelector(`[data-path="card.${missingDims()[0]}"]`);
+         node?.scrollIntoView({block:'center', behavior:'smooth'}); node?.closest('tr')?.classList.add('flash'); node?.focus();
+         return;
+       }
+       if(!familyOk()){
+         const node = document.getElementById('famSel');
+         node?.scrollIntoView({block:'center', behavior:'smooth'}); node?.closest('tr')?.classList.add('flash'); node?.focus();
+         return;
+       }
        refreshConflictPanel();
        const box = document.getElementById('cardConflict');
        box?.scrollIntoView({block:'center', behavior:'smooth'});
@@ -896,31 +1366,51 @@ function rMatches(){
   const list = el('div','panel');
   list.innerHTML = `<div class="panel-cap"><span>${t('s30_top')}${nExcl?` · ${t('excl_note')(nExcl)}`:''}</span><span>${t('s30_score')}</span></div>` +
     m.matches.map(x=>{
-      const p=x.part, lo=p.last_order, ex=S.excluded[p.part_no];
-      const off = ex!==undefined;
+      const p=x.part, lo=p.last_order||{}, ex=S.excluded[p.part_no], note=x.standing_note;
+      const off = ex!==undefined, sc = S.exclScope[p.part_no] || {scope:'quote', until:''};
+      const cost = lo.unit_cost_eur==null ? `${esc(lo.year??'—')}: ${t('s30_nocost')}`
+                                           : `${esc(lo.year)}: €${(+lo.unit_cost_eur).toFixed(2)}/pc @ ${esc(lo.qty)}`;
+      // Feedback carried in: the note is shown with who wrote it, when, on which quote.
+      const carried = note ? `<div class="carry">${t('s30_note')(esc(note.author), esc((note.created_at||'').slice(0,10)), esc(note.quote_id))}${
+          note.valid_until?t('s30_note_until')(esc(note.valid_until)):''}<br>“${esc(note.reason)}”<br>${off?t('s30_note_kept'):t('s30_overridden')}</div>` : '';
+      const reasonUi = (off && !note) ? `<input class="excl-reason" data-pn="${esc(p.part_no)}" value="${esc(ex)}" placeholder="${esc(t('excl_reason_ph'))}">
+          <div class="excl-scope"><span>${t('scope_lab')}</span>
+            <select class="mini excl-scope-sel" data-pn="${esc(p.part_no)}">
+              <option value="quote"${sc.scope==='quote'?' selected':''}>${t('scope_quote')}</option>
+              <option value="standing"${sc.scope==='standing'?' selected':''}>${t('scope_standing')}</option></select>
+            ${sc.scope==='standing'?`<span>${t('scope_until')}</span><input type="date" class="mini excl-until" data-pn="${esc(p.part_no)}" value="${esc(sc.until||'')}">`:''}
+          </div>` : '';
       return `<div class="match${off?' excluded':''}">
         <div class="score">${x.score}<small>${t('score')}</small></div>
-        <div><h4>${esc(p.name)}</h4><div class="pn">${esc(p.part_no)} · ${esc(p.material)} · ${t('s30_plant')} ${esc(p.plant)} · ${esc(p.qty_produced_total)} ${t('s30_life')}</div>
+        <div><h4>${esc(p.name)}${p.source?.kind==='post_calculation'?`<span class="tag-rule">${t('s30_postcalc')(esc(p.source.quote_id))}</span>`:''}</h4>
+          <div class="pn">${esc(p.part_no)} · ${esc(p.material)} · ${t('s30_plant')} ${esc(p.plant)} · ${esc(p.qty_produced_total)} ${t('s30_life')}</div>
           <div class="reasons">${x.reasons.map(esc).join(' &nbsp;·&nbsp; ')}</div>
-          ${off?`<input class="excl-reason" data-pn="${esc(p.part_no)}" value="${esc(ex)}" placeholder="${esc(t('excl_reason_ph'))}">`:''}</div>
-        <div class="cost">${lo.year}: €${lo.unit_cost_eur.toFixed(2)}/pc @ ${lo.qty}<br>
+          ${carried}${reasonUi}</div>
+        <div class="cost">${cost}<br>
           <span class="transfer ${x.cost_transferable?'':'no'}">${x.cost_transferable?t('s30_ct'):t('s30_geo')}</span><br>
-          <button class="excl-btn" data-pn="${esc(p.part_no)}">${off?t('incl_btn'):t('excl_btn')}</button></div>
+          <button class="excl-btn" data-pn="${esc(p.part_no)}">${note ? (off?t('s30_reinc_note'):t('s30_excl_again')) : (off?t('incl_btn'):t('excl_btn'))}</button></div>
       </div>`; }).join('');
   stage.appendChild(list);
 
   // Engineer overrides the algorithm: domain knowledge the data does not carry.
+  const noteOf = pn => m.matches.find(x=>x.part.part_no===pn)?.standing_note;
   list.querySelectorAll('.excl-btn').forEach(b=>{
     b.onclick = ()=>{
-      const pn = b.dataset.pn;
-      if(S.excluded[pn]!==undefined) delete S.excluded[pn];
-      else S.excluded[pn] = '';
+      const pn = b.dataset.pn, note = noteOf(pn);
+      if(S.excluded[pn]!==undefined){ delete S.excluded[pn]; delete S.exclScope[pn]; }
+      else S.excluded[pn] = note ? note.reason : '';
       render();
       document.querySelector(`.excl-reason[data-pn="${CSS.escape(pn)}"]`)?.focus();
     };
   });
   list.querySelectorAll('.excl-reason').forEach(i=>{
     i.oninput = ()=>{ S.excluded[i.dataset.pn] = i.value; };
+  });
+  list.querySelectorAll('.excl-scope-sel').forEach(sel=>{
+    sel.onchange = ()=>{ S.exclScope[sel.dataset.pn] = {scope:sel.value, until:S.exclScope[sel.dataset.pn]?.until||''}; render(); };
+  });
+  list.querySelectorAll('.excl-until').forEach(inp=>{
+    inp.onchange = ()=>{ S.exclScope[inp.dataset.pn] = {scope:'standing', until:inp.value}; };
   });
 
   if(m.geometry_twins_excluded?.length){
@@ -930,18 +1420,32 @@ function rMatches(){
     stage.appendChild(fb);
   }
 
+  // What the search could NOT use is part of the answer, not a footnote.
+  const dq = m.data_quality || {};
+  if(dq.no_actual_cost?.length || dq.unmapped_records?.length){
+    const fb = el('div','flag-box');
+    fb.innerHTML = `<div class="panel-cap">${t('dq_title')}</div><ul>${
+      dq.no_actual_cost?.length ? `<li>${t('dq_nocost')(dq.no_actual_cost.length)}<b>${dq.no_actual_cost.map(esc).join(', ')}</b></li>` : ''}${
+      dq.unmapped_records?.length ? `<li>${t('dq_unmapped')(dq.unmapped_records.length)}${dq.unmapped_records.map(u=>`<b>${esc(u.part_no)}</b> (“${esc(u.family)}”, “${esc(u.material)}”)`).join(', ')}</li>` : ''}</ul>`;
+    stage.appendChild(fb);
+  }
+
   stage.appendChild(approveBar(t('s30_hint'),
     async ()=>{
       // Only the engineer-approved reference set reaches costing.
       S.matchesUsed = {...m, matches: m.matches.filter(x=>S.excluded[x.part.part_no]===undefined)};
       loadingView(t('s30_load'), t('chk_bomproc'));
       const t0=Date.now();
-      S.bom = await api('/stage/bom',{card:S.card,matches:S.matchesUsed});
-      S.routing = await api('/stage/process',{card:S.card,bom:S.bom,matches:S.matchesUsed});
+      const rid = S.source==='custom' ? null : S.rfqId;
+      S.bom = await api('/stage/bom',{card:S.card,matches:S.matchesUsed,rfq_id:rid});
+      S.routing = await api('/stage/process',{card:S.card,bom:S.bom,matches:S.matchesUsed,rfq_id:rid});
+      T.wait[3] = Date.now()-t0;
+      S.ai.bom = clone(S.bom); S.ai.routing = clone(S.routing);
       await wait(Math.max(0, 1900-(Date.now()-t0)));
-      done=Math.max(done,2); current=3; render();
+      current=3; render();
     },
-    {validate:()=>{
+    {stage:2, gate:'exclusion_reason',
+     validate:()=>{
       if(m.matches.every(x=>S.excluded[x.part.part_no]!==undefined)) return t('excl_all');
       if(Object.values(S.excluded).some(r=>!r.trim())) return t('excl_reason_required');
       return null;
@@ -952,6 +1456,16 @@ function rMatches(){
 function rBomRouting(){
   const b=S.bom, r=S.routing, stage=$('#stage');
   stage.innerHTML = stageHead(t('s40_t'),'40',t('s40_d'),true);
+
+  // Loop B made visible: which approved rules touched this draft, and how.
+  const rep = r.rules_report || [];
+  if(rep.length){
+    const rp = el('div','panel');
+    rp.innerHTML = `<div class="panel-cap"><span>${t('rules_title')}</span><a class="nav-link" href="/feedback.html#rules">${t('nav_feedback')}</a></div>
+      <div class="panel-body"><ul class="note-list">${rep.map(x=>`<li>${x.result==='added'?t('rule_added')(esc(x.rule_id),esc(x.op)):t('rule_present')(esc(x.rule_id),esc(x.op))}</li>`).join('')}</ul>
+      <p class="src-note" style="max-width:80ch;margin-top:8px">${t('rules_hint')}</p></div>`;
+    stage.appendChild(rp);
+  }
 
   const bom = el('div','panel');
   bom.innerHTML = `<div class="panel-cap"><span>${t('s40_bom')} · <span class="totals" id="bomTotal"></span></span><span>${t('s40_raw')}: ${esc(b.raw_material.stock_size)} · ${t('s40_gross')} ${esc(b.raw_material.gross_weight_kg)} kg</span></div>
@@ -967,16 +1481,21 @@ function rBomRouting(){
     <button class="add-row" data-add="bom">${t('add_bom')}</button></div>`;
   stage.appendChild(bom);
 
+  const chip = o => o._added ? `<span class="chip engineer">E</span>`
+    : o._rule ? `<span class="chip rule">R</span>`
+    : `<span class="chip ${o.confidence}">${String(o.confidence||'?')[0].toUpperCase()}</span>`;
   const rt = el('div','panel');
   rt.innerHTML = `<div class="panel-cap"><span>${t('s40_rt')} · <span class="totals" id="rtTotal"></span></span><span>${t('s40_plant')}: ${esc(r.recommended_plant.plant)}</span></div>
     <div class="panel-body"><table><thead><tr><th>${t('th_op')}</th><th style="width:30%">${t('th_operation')}</th><th>${t('th_wc')}</th><th>${t('th_setup')}</th><th>${t('th_cycle')}</th><th>${t('th_conf')}</th><th>${t('th_basis')}</th><th>${t('th_act')}</th></tr></thead>
     <tbody>${r.routing.map((o,i)=>{
       const off=!rtKept(o), low=o.confidence==='low', ack=!!S.ackLow[o.op];
-      return `<tr id="op-row-${o.op}" class="${off?'row-off':''}${o._added?' row-added':''}${low&&!off&&!ack?' needs-ack':''}"><td class="mono">${o.op}</td>
-      <td>${ed(0,`routing.routing.${i}.operation`)}${o._added?`<span class="tag-added">${t('tag_added')}</span>`:''}</td>
+      return `<tr id="op-row-${o.op}" class="${off?'row-off':''}${o._added?' row-added':''}${o._rule?' row-rule':''}${low&&!off&&!ack?' needs-ack':''}"><td class="mono">${o.op}</td>
+      <td>${ed(0,`routing.routing.${i}.operation`)}${o._added?`<span class="tag-added">${t('tag_added')}</span>`:''}${o._rule?`<span class="tag-rule">${t('tag_rule')(esc(o._rule))}</span>`:''}${
+        o._added?`<div style="margin-top:5px"><select class="mini op-type" data-i="${i}"><option value="">${t('optype_ph')}</option>${
+          OPTYPES.map(x=>`<option value="${esc(x.key)}"${o._op_type===x.key?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>`:''}</td>
       <td class="mono">${ed(0,`routing.routing.${i}.workcenter`)}</td>
       <td class="num">${ed(0,`routing.routing.${i}.setup_min`)}</td><td class="num">${ed(0,`routing.routing.${i}.cycle_min_per_pc`)}</td>
-      <td style="white-space:nowrap"><span class="chip ${o.confidence}">${o.confidence[0].toUpperCase()}</span>${
+      <td style="white-space:nowrap">${chip(o)}${
         low&&!off?`<button class="ack-btn${ack?' on':''}" data-op="${o.op}">${ack?t('ack_done'):t('ack_btn')}</button>`:''}</td>
       <td style="font-size:11px;color:#5b5748">${esc(o.basis)}</td>
       <td><button class="act-btn" data-kind="rt" data-key="${o.op}">${off?t('act_restore'):t('act_remove')}</button></td></tr>`;}).join('')}</tbody></table>
@@ -997,6 +1516,16 @@ function rBomRouting(){
   stage.querySelectorAll('.ack-btn').forEach(btn=>{
     btn.onclick = ()=>{ const k=btn.dataset.op; S.ackLow[k] = !S.ackLow[k]; render(); };
   });
+  // The operation type is the deterministic key recurring additions are grouped by.
+  stage.querySelectorAll('.op-type').forEach(sel=>{
+    sel.onchange = ()=>{
+      const o = r.routing[+sel.dataset.i]; o._op_type = sel.value || null;
+      const cat = OPTYPES.find(x=>x.key===sel.value);
+      if(cat && cat.key!=='other' && (!o.operation || o.operation===L.en.new_op || o.operation===L.zh.new_op)){
+        o.operation = cat.label; render();
+      }
+    };
+  });
   stage.querySelectorAll('.add-row').forEach(btn=>{
     btn.onclick = ()=>{
       if(btn.dataset.add==='bom'){
@@ -1007,7 +1536,7 @@ function rBomRouting(){
       } else {
         const op = Math.max(0, ...r.routing.map(o=>+o.op||0)) + 10;
         r.routing.push({op, operation:t('new_op'), workcenter:'', setup_min:0,
-                        cycle_min_per_pc:0, basis:t('tag_added'), confidence:'high', _added:true});
+                        cycle_min_per_pc:0, basis:t('tag_added'), confidence:'engineer', _added:true, _op_type:null});
         S.added.rt.push(op);
       }
       render();
@@ -1056,30 +1585,43 @@ function rBomRouting(){
     });
   }
 
+  const placeholder = x => !String(x||'').trim() || [L.en.new_item,L.zh.new_item,L.en.new_op,L.zh.new_op].includes(x);
+  const addedOps = () => r.routing.filter(o=>o._added && rtKept(o));
+  const addedBom = () => b.bom_lines.filter(l=>l._added && bomKept(l));
+  let gate = 'validation';
   stage.appendChild(approveBar(t('s40_hint'),
     async ()=>{
-      loadingView(t('s40_load'), t('chk_quote'));
+      const qtys = (S.card.quantities||[]).join(' / ');
+      loadingView(t('s40_load_dyn')(qtys), t('chk_quote_dyn')(S.card.quantities||[]));
       const t0=Date.now();
       // Only the surviving lines are costed.
       const bomUsed = {...b, bom_lines: b.bom_lines.filter(bomKept)};
       const rtUsed  = {...r, routing:   r.routing.filter(rtKept)};
-      S.quote = await api('/stage/quote',{rfq_text:S.rfq,card:S.card,bom:bomUsed,routing:rtUsed,matches:S.matchesUsed||S.matches});
+      S.quote = await api('/stage/quote',{rfq_text:S.rfq,card:S.card,bom:bomUsed,routing:rtUsed,matches:S.matchesUsed||S.matches,
+                                          rfq_id: S.source==='custom' ? null : S.rfqId});
+      T.wait[4] = Date.now()-t0;
+      S.ai.quote = clone(S.quote);
       S.quote._origAssump = S.quote.assumptions.length;   // anything past this is engineer-authored
       S.quote._origRisks  = S.quote.risks.length;
       S.letterPrices = S.quote.scenarios.map(s=>s.unit_price_eur.toFixed(2));
       await wait(Math.max(0, 1500-(Date.now()-t0)));
-      done=Math.max(done,3); current=4; render();
+      current=4; render();
     },
-    {editable:true,
+    {editable:true, stage:3, gate:()=>gate,
      validate:()=>{
+       gate = 'empty_plan';
        if(!b.bom_lines.some(bomKept) || !r.routing.some(rtKept)) return t('need_lines');
+       gate = 'added_line_incomplete';
+       if(addedOps().some(o=>placeholder(o.operation)) || addedBom().some(l=>placeholder(l.item))) return t('need_optext');
+       if(addedOps().some(o=>!o._op_type)) return t('need_optype');
        // documented HITL rule: low confidence forces explicit human sign-off
+       gate = 'low_confidence';
        const p = pendingOps();
        if(p.length) return t('need_ack') + p.map(o=>`  · OP ${o.op} — ${o.operation}`).join('\n');
        return null;
      },
      onInvalid:()=>{
-       const first = pendingOps()[0];
+       const first = pendingOps()[0] || addedOps().find(o=>!o._op_type || placeholder(o.operation));
        const row = first && document.getElementById(`op-row-${first.op}`);
        row?.scrollIntoView({block:'center', behavior:'smooth'});
        row?.classList.add('flash');
@@ -1098,7 +1640,7 @@ function rQuote(){
     const bar = Object.entries(s.cost_breakdown_eur).map(([k,v])=>`<i style="width:${(v/total*100).toFixed(1)}%;background:${COLORS[k]}"></i>`).join('');
     const leg = Object.entries(s.cost_breakdown_eur).map(([k,v])=>`<em><i class="dot" style="background:${COLORS[k]}"></i>${t('cb_'+k)} €${v.toFixed(1)}</em>`).join('');
     sc.appendChild(el('div','scn',
-      `<div class="qty">${s.qty} pcs ${s.qty===250?t('s50_initial'):t('s50_annual')}</div>
+      `<div class="qty">${s.qty} pcs ${i===0?t('s50_initial'):t('s50_annual')}</div>
        <div class="price">€ ${ed(0,`quote.scenarios.${i}.unit_price_eur`,'',n=>n.toFixed(2))}<small> ${t('s50_pc')}</small></div>
        <div class="cost-line">${t('s50_cost')} €${s.unit_cost_eur.toFixed(2)} · ${
          t('s50_margin')(ed(0,`quote.scenarios.${i}.margin_pct`))}</div>
@@ -1134,7 +1676,9 @@ function rQuote(){
     };
   });
 
-  const excl = Object.entries(S.excluded), edits = Object.entries(S.edits);
+  const noteParts = (S.matches?.matches||[]).filter(x=>x.standing_note);
+  const excl = Object.entries(S.excluded).filter(([pn])=>!noteParts.some(x=>x.part.part_no===pn));
+  const edits = Object.entries(S.edits);
   const label = (kind,k)=> kind==='bom'
     ? (S.bom?.bom_lines.find(l=>String(l.pos)===String(k))?.item || `BOM ${k}`)
     : (S.routing?.routing.find(o=>String(o.op)===String(k))?.operation || `OP ${k}`);
@@ -1144,17 +1688,19 @@ function rQuote(){
   const section = (title,items,gap)=> items.length
     ? `<p class="src-lab" style="margin-top:${gap?'12px':'0'}">${title}</p><ul class="note-list">${items.join('')}</ul>` : '';
 
-  if(excl.length || edits.length || removed.length || added.length || acked.length || S.ackConflict){
+  if(excl.length || noteParts.length || edits.length || removed.length || added.length || acked.length || S.ackConflict){
     const au = el('div','panel'); let gap = false;
     const blocks = [
-      [t('audit_excl'), excl.map(([pn,r])=>`<li><b>${esc(pn)}</b> — ${esc(r)}</li>`)],
+      [t('audit_excl'), excl.map(([pn,r])=>`<li><b>${esc(pn)}</b> — ${esc(r)}${S.exclScope[pn]?.scope==='standing'?` <span class="tag-rule">${t('scope_standing')}</span>`:''}</li>`)],
+      [t('audit_notes'), noteParts.map(x=>`<li><b>${esc(x.part.part_no)}</b> — ${esc(x.standing_note.reason)} · ${
+        S.excluded[x.part.part_no]!==undefined?t('audit_note_applied'):t('audit_note_over')}</li>`)],
       [t('audit_removed'), removed.map(([kind,k])=>`<li><span class="mono">${kind==='bom'?'BOM':'OP'} ${esc(k)}</span> — ${esc(label(kind,k))}</li>`)],
       [t('audit_added'), added.map(([kind,k])=>`<li><span class="mono">${kind==='bom'?'BOM':'OP'} ${esc(k)}</span> — ${esc(label(kind,k))}</li>`)],
       [t('audit_ack'), acked.map(k=>`<li><span class="mono">OP ${esc(k)}</span> — ${esc(label('rt',k))}</li>`)],
       [t('audit_conflict'), S.ackConflict ? cardConflicts().hits.map(h=>`<li>${esc(h.grades.join(', '))} — ${esc(h.text)}</li>`) : []],
-      [t('audit_edit'), edits.map(([p,v])=>`<li><span class="mono">${esc(p)}</span>: ${esc(v.from)} → <b>${esc(v.to)}</b></li>`)],
+      [t('audit_edit'), edits.map(([p,v])=>`<li><span class="mono">${esc(p)}</span>: ${esc(String(v.from??'').slice(0,80))} → <b>${esc(String(v.to??'').slice(0,80))}</b></li>`)],
     ];
-    au.innerHTML = `<div class="panel-cap"><span>${t('audit_title')}</span></div><div class="panel-body">${
+    au.innerHTML = `<div class="panel-cap"><span>${t('audit_title_id')(esc(S.quoteId||'—'))}</span></div><div class="panel-body">${
       blocks.map(([ti,items])=>{ const h=section(ti,items,gap); if(items.length) gap=true; return h; }).join('')}</div>`;
     stage.appendChild(au);
   }
@@ -1166,29 +1712,70 @@ function rQuote(){
 
   const lt = el('div','panel');
   lt.innerHTML = `<div class="panel-cap"><span>${t('s50_letter')}</span><span>${t('s50_editable')}</span></div>
-    <div class="letter ai" contenteditable="true" data-path="quote.quote_letter_draft">${esc(q.quote_letter_draft)}</div>`;
+    <div class="letter ai" contenteditable="true" data-path="quote.quote_letter_draft" data-orig="${esc((S.ai.quote?.quote_letter_draft||'').trim())}">${esc(q.quote_letter_draft)}</div>`;
   stage.appendChild(lt);
 
+  // "How do we know it helped?" starts here: the time this quote actually took
+  // the engineer, next to what it would have taken by hand.
+  const ms = T.ms.reduce((a,b)=>a+b,0), rw = T.rework.reduce((a,b)=>a+b,0), wt = T.wait.reduce((a,b)=>a+b,0);
+  const me = el('div','panel');
+  me.innerHTML = `<div class="panel-cap"><span>${t('meas_title')}</span><a class="nav-link" href="/feedback.html">${t('nav_feedback')}</a></div>
+    <div class="panel-body"><div class="meas">
+      <div><div class="k">${t('meas_touch')}</div><div class="v"><span id="touchNow">${fmtMin(ms)}</span> ${t('meas_min')}</div></div>
+      <div><div class="k">${t('meas_rework')}</div><div class="v"><span id="reworkNow">${fmtMin(rw)}</span> ${t('meas_min')}</div></div>
+      <div><div class="k">${t('meas_wait')}</div><div class="v">${(wt/1000).toFixed(1)} ${t('meas_s')}</div></div>
+      <div><div class="k">${t('meas_base')}</div><input class="mini" id="baseIn" type="number" min="0" step="5" style="width:92px" value="${esc(S.baseline)}" ${S.released?'disabled':''}></div>
+      <div><div class="k">${t('meas_src')}</div><select class="mini" id="baseSrc" ${S.released?'disabled':''}>
+        <option value="estimate"${S.baselineSrc==='estimate'?' selected':''}>${t('meas_est')}</option>
+        <option value="measured"${S.baselineSrc==='measured'?' selected':''}>${t('meas_meas')}</option></select></div>
+      <div></div><div></div>
+    </div><p class="src-note" style="max-width:86ch;margin-top:10px">${t('meas_hint')}</p></div>`;
+  stage.appendChild(me);
+  me.querySelector('#baseIn').oninput = e=>{ S.baseline = e.target.value; };
+  me.querySelector('#baseSrc').onchange = e=>{ S.baselineSrc = e.target.value; };
+
   const bar = el('div','approve');
-  const btn = el('button','stamp-btn', done>=4 ? t('released') : t('final'));
-  if(done>=4) btn.disabled=true;
-  btn.onclick = ()=>{
+  const btn = el('button','stamp-btn', S.released ? t('released_id')(S.quoteId) : t('final'));
+  if(S.released) btn.disabled=true;
+  btn.onclick = async ()=>{
     if(staleScenarios().length){          // re-checked at the instant of release
+      logGate(4, 'letter_mismatch', staleScenarios().map(s=>s.qty).join(','));
       alert(t('letter_block'));
       refreshStaleBanner();
       document.getElementById('staleSlot')?.scrollIntoView({block:'center', behavior:'smooth'});
       return;
     }
-    slamStamp(btn); btn.disabled=true; btn.textContent=t('released'); done=4; renderRail();
+    btn.disabled = true;
+    try{
+      // The server, not this page, decides whether every stage carries an approval.
+      await logStage(4);
+      const base = parseFloat(S.baseline);
+      await api(`/quotes/${S.quoteId}/release`, {baseline_min: isNaN(base) ? null : base,
+                                                 baseline_source: isNaN(base) ? null : S.baselineSrc});
+    }catch(err){ alert(`${t('archive_fail')} (${err.message})`); btn.disabled = false; return; }
+    slamStamp(btn); S.released = true; done = 4; T.stage = null;
+    await wait(500); render();
   };
   bar.appendChild(btn);
   const badge = el('span','edit-badge','');
   badge.id = 'editBadge'; badge.dataset.editable = '1';
   bar.appendChild(badge);
-  bar.appendChild(el('div','hint',t('final_hint')));
+  bar.appendChild(el('div','hint',t('final_hint2')));
   stage.appendChild(bar);
   refreshEditBadge(badge);
   refreshStaleBanner();
+
+  if(S.released){
+    const idx = RFQS.findIndex(r=>r.id===S.rfqId);
+    const next = RFQS.slice(idx+1).concat(RFQS.slice(0,idx+1)).find(r=>MODE!=='demo' || r.demo_ready);
+    const af = el('div','panel'); af.style.marginTop = '22px';
+    af.innerHTML = `<div class="panel-cap"><span>${t('after_title')}</span></div>
+      <div class="panel-body"><p style="font-size:13px;max-width:78ch;margin-bottom:12px">${t('after_text')(esc(S.quoteId))}</p>
+      <button class="stamp-btn" id="nextRfq" style="font-size:11px;padding:9px 18px">${t('after_next')}${next?` · ${esc(next.id)}`:''}</button>
+      <a class="nav-link" href="/feedback.html" style="margin-left:18px">${t('after_board')}</a></div>`;
+    stage.appendChild(af);
+    af.querySelector('#nextRfq').onclick = ()=>selectRfq(next?.id);
+  }
 }
 
 /* ================= boot ================= */
@@ -1197,17 +1784,20 @@ $('#langBtn').onclick = ()=>{
   localStorage.setItem('qm-lang', lang);
   render();
 };
+$('#reviewerIn').value = localStorage.getItem('qm-reviewer') || '';
+$('#reviewerIn').oninput = e=>localStorage.setItem('qm-reviewer', e.target.value.trim());
 
 (async function(){
   try{
-    const [st, sample] = await Promise.all([api('/status'), api('/sample')]);
-    MODE = st.mode;
+    const [st, rfqs, vocab] = await Promise.all([api('/status'), api('/rfqs'), api('/vocab')]);
+    MODE = st.mode; RFQS = rfqs; OPTYPES = vocab.op_types; FAMILIES = vocab.families;
     const badge = $('#modeBadge .tb-value');
     badge.dataset.mode = st.mode;
     badge.dataset.label = `LIVE · ${st.model}`;
     badge.classList.toggle('live', st.mode==='live');
-    S.rfq = sample.rfq_text;
-    render();
+    const want = new URLSearchParams(location.search).get('rfq');
+    const first = RFQS.find(r=>r.id===want) || RFQS.find(r=>MODE!=='demo' || r.demo_ready) || RFQS[0];
+    await selectRfq(first.id);
   }catch(e){
     $('#stage').innerHTML = `<div class="flag-box"><div class="panel-cap">${t('err')}</div>
       <ul><li>${esc(e.message)}</li><li>${t('err_start')} <b>cd backend &amp;&amp; uvicorn app:app --port 8000</b></li></ul></div>`;

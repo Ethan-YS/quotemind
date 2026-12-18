@@ -93,6 +93,8 @@ td.mono{font-family:var(--mono);font-size:12px}
 .ai[contenteditable]:hover::after{content:'✎';font-size:10px;margin-left:4px;opacity:.65;pointer-events:none;user-select:none}
 .ai[contenteditable]:focus::after{content:none}
 .ai.edited{border-bottom:1.5px solid var(--blue)}
+.ai[contenteditable]:empty{display:inline-block;min-width:7ch}
+.ai[contenteditable]:empty::before{content:'—';opacity:.45}
 .ai.invalid{background:var(--red-soft)!important;border-bottom-color:var(--red)!important}
 .ai.saved{background:#e4efe4;transition:background .2s}
 .edit-badge{font-family:var(--mono);font-size:10.5px;color:var(--blue);line-height:1.6;max-width:34ch}
@@ -136,6 +138,7 @@ tr.locating td{background:var(--blue-soft)}
 tr.row-rule td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
 .mini{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);background:#fff;padding:3px 6px;color:var(--ink)}
 .mini:focus{outline:none;border-color:var(--blue)}
+select.op-type{width:100%;max-width:30ch}   /* option labels are long; the column must not grow with them */
 .excl-scope{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:#5b5748}
 .who{margin-left:auto;display:flex;gap:14px;align-items:center}
 .who label{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7562}
@@ -633,6 +636,12 @@ function setPath(obj, path, val){
   const target = keys.reduce((o,k)=>o?.[k.match(/^\d+$/)?+k:k], obj);
   if(target) target[last.match(/^\d+$/)?+last:last] = val;
 }
+const OPTYPE_ZH = {incoming:'来料 / 下料', centring:'端面 / 中心孔', turning:'数控车削', threading:'螺纹加工',
+  spline_cutting:'花键滚齿 / 加工', milling:'铣削 / 键槽', deburring:'去毛刺', heat_treatment:'淬火 / 热处理',
+  stress_relief:'去应力 / 回火', in_process_inspection:'过程检验（硬度、硬化层深）', straightening:'校直 / 跳动检查',
+  crack_detection:'探伤（磁粉 MPI）', grinding:'外圆磨削', demagnetizing:'去磁 / 清洗', inspection:'终检',
+  packing:'防锈 / 包装', other:'其他（自由文本，不归并）'};
+const opLabel = x => lang==='zh' ? `${OPTYPE_ZH[x.key]||x.label} · ${x.label}` : x.label;
 const NUM_PATH = /(_mm|_min|_eur|_pct|per_pc|_kg|\.amount|_weeks|quantities\.\d+)$/;
 /* editable cell bound to state path; numeric paths parse back to number */
 function ed(root, path, cls='', fmt=null){
@@ -959,11 +968,21 @@ function valueTokens(s){
 const wordTokens = s => [...new Set(normTok(s).match(/[a-z]{4,}/g) || [])];
 const VW = { svg:null, nodes:[], full:null };   // drawing viewer state
 function locate(spec){
+  // "a || b": a row that carries several separate values (envelope = diameter and length)
+  if(String(spec).includes('||')){
+    const parts = String(spec).split('||').map(x=>locate(x.trim()));
+    const nodes = [...new Set(parts.flatMap(r=>r.nodes))];
+    const rank = ['none','mail','dwg'];
+    const worst = parts.filter(r=>r.kind!=='na').map(r=>r.kind).sort((a,b)=>rank.indexOf(a)-rank.indexOf(b))[0];
+    return {kind: worst || 'na', nodes};
+  }
   const want = new Set(valueTokens(spec));
   if(!want.size) return {kind:'na', nodes:[]};
   let hit = VW.nodes.filter(n=>{
     const h = n.tokens.filter(x=>want.has(x)).length;
-    return h>0 && (h===n.tokens.length || h>=2);
+    // every number of the callout is in the value, or two shared numbers, or
+    // the value is a single token the callout contains ("Ø40" in "Ø40 m6")
+    return h>0 && (h===n.tokens.length || h>=2 || h===want.size);
   });
   if(!hit.length){
     // A value quoted inside a longer note ("… Bearing seats ground, Ra 0.4"):
@@ -1253,7 +1272,7 @@ function rCard(){
       <tr><th style="width:32%">${t('th_part')}</th><td>${ed(0,'card.part_name')}</td><th style="width:14%">${t('th_drawing')}</th><td class="mono">${esc(c.drawing_no)} Rev. ${esc(c.revision)}</td></tr>
       <tr><th>${t('th_customer')}</th><td>${esc(c.customer)}</td><th>${t('th_qty')}</th><td class="mono">${ed(0,'card.quantities.0')} + ${ed(0,'card.quantities.1')}/yr ${conf('quantities')}</td></tr>
       <tr data-loc="${esc(c.material)}"><th>${t('th_material')}</th><td>${ed(0,'card.material')} ${conf('material')}${provChip(c.material)}</td><th>${t('th_gtol')}</th><td class="mono">${esc(c.general_tolerances)}</td></tr>
-      <tr data-loc="${esc(c.length_mm)}"><th>${t('th_envelope')}</th><td class="mono">Ø${ed(0,'card.max_dia_mm')} × ${ed(0,'card.length_mm')} mm ${conf('max_dia_mm')}</td><th>${t('th_type')}</th><td class="mono">
+      <tr data-loc="Ø${esc(c.max_dia_mm)} || ${esc(c.length_mm)}"><th>${t('th_envelope')}</th><td class="mono">Ø${ed(0,'card.max_dia_mm')} × ${ed(0,'card.length_mm')} mm ${conf('max_dia_mm')}</td><th>${t('th_type')}</th><td class="mono">
         <select class="mini" id="famSel"${familyOk()?'':' style="border-color:var(--red);background:var(--red-soft)"'}>
           ${familyOk()?'':`<option value="">${esc(c.part_type)} — ${t('fam_unknown')}</option>`}
           ${FAMILIES.map(f=>`<option value="${esc(f.key)}"${c.part_type===f.key?' selected':''} title="${esc(f.label)}">${esc(f.key)}</option>`).join('')}
@@ -1492,7 +1511,7 @@ function rBomRouting(){
       return `<tr id="op-row-${o.op}" class="${off?'row-off':''}${o._added?' row-added':''}${o._rule?' row-rule':''}${low&&!off&&!ack?' needs-ack':''}"><td class="mono">${o.op}</td>
       <td>${ed(0,`routing.routing.${i}.operation`)}${o._added?`<span class="tag-added">${t('tag_added')}</span>`:''}${o._rule?`<span class="tag-rule">${t('tag_rule')(esc(o._rule))}</span>`:''}${
         o._added?`<div style="margin-top:5px"><select class="mini op-type" data-i="${i}"><option value="">${t('optype_ph')}</option>${
-          OPTYPES.map(x=>`<option value="${esc(x.key)}"${o._op_type===x.key?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>`:''}</td>
+          OPTYPES.map(x=>`<option value="${esc(x.key)}"${o._op_type===x.key?' selected':''}>${esc(opLabel(x))}</option>`).join('')}</select></div>`:''}</td>
       <td class="mono">${ed(0,`routing.routing.${i}.workcenter`)}</td>
       <td class="num">${ed(0,`routing.routing.${i}.setup_min`)}</td><td class="num">${ed(0,`routing.routing.${i}.cycle_min_per_pc`)}</td>
       <td style="white-space:nowrap">${chip(o)}${

@@ -1,6 +1,6 @@
 # QuoteMind — AI RFQ→Quotation Agent
 
-> IndustrialMind.ai Solution Design Challenge · Option B prototype
+> Solution design challenge · prototype
 > Scenario: PrecisionMotion GmbH (fictional customer) · Full solution design: [docs/solution-design.md](docs/solution-design.md)
 > 中文版：[README.zh.md](README.zh.md)
 

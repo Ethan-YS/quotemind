@@ -1,6 +1,6 @@
 # PrecisionMotion GmbH — AI Engineering Platform: Solution Design
 
-> Solution Design Challenge · Candidate: Ethan (Yi Sang)
+> Design notes for the prototype · Ethan (Yi Sang)
 > Working prototype: **QuoteMind** — an AI RFQ→Quotation pipeline.
 > Code and setup: https://github.com/Ethan-YS/quotemind (demo mode runs the full flow with no API key or model configuration)
 > Every claim marked *"implemented in the prototype"* can be run and verified in that repository.

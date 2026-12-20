@@ -1,12 +1,14 @@
-# QuoteMind — AI RFQ→Quotation Agent
+# QuoteMind — a quoting agent that learns from corrections, and asks first
 
-> Solution design challenge · prototype
-> Scenario: PrecisionMotion GmbH (fictional customer) · Full solution design: [docs/solution-design.md](docs/solution-design.md)
+> Working prototype on synthetic data; PrecisionMotion GmbH and its customers are fictional · [MIT licence](LICENSE)
+> Design notes: [docs/solution-design.md](docs/solution-design.md)
 > 中文版：[README.zh.md](README.zh.md)
 
-One decision, taken end to end: **what do we quote for this RFQ, and against which past jobs?** Customer RFQ + engineering drawing → part feature card → comparable-part retrieval → BOM draft → routing draft → cost breakdown + quotation letter. Every stage is a human-in-the-loop gate: the next stage only runs on what the engineer has reviewed — including their corrections.
+**Correct it twice and it asks: "should I always do this?" Say yes and it becomes a rule, with your name on it, that you can revoke at any time.** No model training, no prompt edits.
 
-**Since the July submission: the engineer's feedback now comes back.** The review of the first version named one gap — how the engineer's feedback is collected after use, and how the data is presented in an industrial setting. Until now the "engineer decisions" lived in the browser tab and were gone on reload. This version persists them and closes three loops, none of which touches model weights or prompts:
+QuoteMind drafts quotations for machined parts. One decision, taken end to end: **what do we quote for this RFQ, and against which past jobs?** Customer RFQ + engineering drawing → part feature card → comparable-part retrieval → BOM draft → routing draft → cost breakdown + quotation letter. Every stage is a human-in-the-loop gate: the next stage only runs on what the engineer has reviewed — including their corrections.
+
+**The engineer's feedback comes back.** A correction that lives in a browser tab is gone on reload. QuoteMind keeps it and closes three loops, none of which touches model weights or prompts:
 
 | Loop | The engineer does this once | What the next RFQ sees |
 |---|---|---|
@@ -17,6 +19,19 @@ One decision, taken end to end: **what do we quote for this RFQ, and against whi
 And one place to read whether any of it helps — the **pilot scoreboard** (`/feedback.html`): net time saved after the engineer's own review time is subtracted, how much of each draft the engineer still had to change, what the draft was missing, whether the model's confidence labels mean anything, estimate error once actuals exist, and a control item that must stay at zero (quotes released without a sign-off on every stage). Every figure shows its n. **Nothing on the board is pre-filled**: it reports what happened on this machine, so on first run it is empty. With a handful of quotes over synthetic part history it demonstrates the measuring instrument, not a proven effect — the board says so itself.
 
 Three minutes, three RFQs: run `2026-0847`, exclude a reference with a standing note and add an operation the draft missed; run `2026-0861`, watch the note come back, add the same operation again; approve the rule candidate on the scoreboard page; run `2026-0873` and find the operation already in the draft, labelled with its rule. Then record the first job's actual cost.
+
+## Use the pattern in your own agent
+
+The idea does not need this codebase. Paste this into the instructions you give Claude, Codex or any other agent that keeps notes between sessions:
+
+```text
+When I correct your work, save the correction together with the reason.
+When I make the same correction a second time, ask me: "Should I always do this?"
+Only if I say yes, write it down as a rule: when it applies, who approved it, and when.
+Tell me whenever a rule was used. If I revoke one, stop using it.
+```
+
+Why the second time: one correction may be a one-off; two of the same kind are worth a question.
 
 ## Quick start
 
@@ -139,4 +154,4 @@ docs/solution-design.md   # full Part 1–5 solution design
 - Locating a value on the drawing works on the vector sample drawings (text elements); for an uploaded raster drawing the check falls back to the RFQ text only
 - The reviewer name and the rule approver are self-declared — there is no role check behind "a named person approves"
 - Cost rates and assumptions are hard-coded in the prompts; a production system reads them from ERP master data
-- No authentication, no concurrency control — this is a challenge prototype, not a product
+- No authentication, no concurrency control — this is a prototype, not a product

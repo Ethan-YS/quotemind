@@ -1,6 +1,6 @@
 # PrecisionMotion GmbH · AI 工程平台方案设计
 
-> Solution Design Challenge · 候选人：Ethan (Yi Sang)
+> 原型的方案设计 · Ethan (Yi Sang)
 > 配套原型：**QuoteMind** —— AI RFQ→Quotation 流水线，可运行代码与说明见
 > https://github.com/Ethan-YS/quotemind（demo 模式无需 API key 或模型配置即可跑通全流程）
 > 文中凡标注"原型已实现"处，均可在该仓库中运行验证。
